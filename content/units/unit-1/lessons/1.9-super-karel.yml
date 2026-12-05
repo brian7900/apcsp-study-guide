@@ -1,0 +1,182 @@
+id: "1.9"
+number: "1.9"
+title: Super Karel
+blurb: Super Karel's built-in turnRight and turnAround, APIs, and documentation.
+bigIdeas: [AAP]
+ced: ["3.14", "3.13"]
+
+summary: |
+  - **Super Karel** already knows `turnRight();` and `turnAround();`, so you can call them without defining them.
+  - Super Karel's six commands: `move();` `turnLeft();` `turnRight();` `turnAround();` `putBall();` `takeBall();`
+  - An **API** (application programming interface) is a set of tools for building programs, along with the rules for using them. Karel is an API built in JavaScript: it hides the complicated details of drawing a dog moving across the screen.
+  - **Documentation** tells programmers how to use an API. In CodeHS, it's the Docs tab.
+  - A **library** is a collection of pre-written code, such as procedures, that you can use in your own programs.
+  - Companies such as Google Maps and Spotify offer APIs so other apps can use their features and data.
+
+terms:
+  - term: Super Karel
+    def: A version of Karel that already knows turnRight() and turnAround().
+  - term: API
+    def: An application programming interface. A set of tools, such as procedures, for building programs, along with how to use them.
+    short: A set of tools for building programs, with rules for using them.
+  - term: Documentation
+    def: A description of what an API's or library's procedures do and how to use them.
+  - term: Library
+    def: A collection of pre-written code, such as procedures, that can be used in new programs.
+
+examples:
+  - title: Super Karel and the AP robot
+    intro: No turnRight definition needed. The AP robot has no turn-around command, so it turns left twice.
+    world: |
+      . . .
+      . . .
+      > . .
+    who: Karel
+    js: |
+      function start() {
+          move();
+          turnLeft();
+          move();
+          turnRight();
+          move();
+          turnAround();
+      }
+    jsLang: karel
+    ap: |
+      MOVE_FORWARD()
+      ROTATE_LEFT()
+      MOVE_FORWARD()
+      ROTATE_RIGHT()
+      MOVE_FORWARD()
+      ROTATE_LEFT()
+      ROTATE_LEFT()
+    endWorld: |
+      . . .
+      . . <
+      . . .
+    explain: "Both end in the middle row, right column, facing west. Super Karel's turnAround does the same job as two ROTATE_LEFT calls."
+
+misconceptions:
+  - wrong: "Super Karel can do anything you ask, like `jump();`."
+    right: "Super Karel knows exactly six commands. Anything else still needs a function you write."
+  - wrong: "Using an API is cheating, because you didn't write the code."
+    right: "Programmers use APIs all the time. They let you build on tested code instead of rewriting it."
+  - wrong: "The AP robot has a turn-around command too."
+    right: "It only has ROTATE_LEFT and ROTATE_RIGHT. Turning around takes two rotations."
+
+check:
+  - id: u1.l9.c1
+    prompt: Does Super Karel need you to define turnRight?
+    choices:
+      A: { text: "Yes", why: "Super Karel already knows turnRight." }
+      B: { text: "No", why: "Right. turnRight and turnAround are built in." }
+    answer: B
+  - id: u1.l9.c2
+    prompt: Where do you find out what an API's procedures do?
+    choices:
+      A: { text: "Its documentation", why: "Right. In CodeHS, that's the Docs tab." }
+      B: { text: "By guessing names until one works", why: "Documentation is much faster and more reliable." }
+    answer: A
+
+quiz:
+  - id: u1.l9.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.14"
+    prompt: Which commands does Super Karel know that basic Karel doesn't?
+    choices:
+      A: { text: "`putBall();` and `takeBall();`", why: "Basic Karel already knows those." }
+      B: { text: "`turnRight();` and `turnAround();`", why: "Correct. They're built into Super Karel." }
+      C: { text: "`turnLeft();` and `move();`", why: "Basic Karel already knows those." }
+      D: { text: "`paint();` and `colorIs();`", why: "Those belong to Ultra Karel, in Lesson 1.17." }
+    answer: B
+    verify: none
+
+  - id: u1.l9.q2
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.14"
+    prompt: What is an API?
+    choices:
+      A: { text: "A kind of loop", why: "Loops repeat code. An API is a set of tools." }
+      B: { text: "A bug that crashes programs", why: "An API isn't an error." }
+      C: { text: "A set of tools, such as procedures, for building programs, with rules for using them", why: "Correct. Karel itself is an API built in JavaScript." }
+      D: { text: "A variable that stores a number", why: "An API is a collection of procedures, not a single value." }
+    answer: C
+    verify: none
+
+  - id: u1.l9.q3
+    difficulty: application
+    type: single
+    lang: robot
+    ced: "3.3"
+    prompt: "The robot starts in the bottom-left square, facing up. Where does it end up?"
+    world: |
+      . . .
+      . . .
+      ^ . .
+    worldCaption: Starting position
+    code: |
+      MOVE_FORWARD()
+      ROTATE_RIGHT()
+      MOVE_FORWARD()
+      MOVE_FORWARD()
+      ROTATE_RIGHT()
+    choices:
+      A:
+        world: |
+          . . .
+          . . v
+          . . .
+        why: "Correct. Up one square, turn to face right, move two squares, then turn to face down."
+      B:
+        world: |
+          . . .
+          . . >
+          . . .
+        why: "The last ROTATE_RIGHT turns the robot from facing right to facing down."
+      C:
+        world: |
+          . . v
+          . . .
+          . . .
+        why: "The robot moves up only once, so it's in the middle row."
+      D:
+        world: |
+          . . .
+          v . .
+          . . .
+        why: "After the first turn, the robot moves right two squares before turning again."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.l9.q4
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.14"
+    prompt: Where should you look to find out how to use an API's commands?
+    choices:
+      A: { text: "Your old programs", why: "They might help, but they only show what you've already used." }
+      B: { text: "The error messages you get", why: "Error messages tell you something went wrong, not how to use the API." }
+      C: { text: "A friend's code", why: "Copying isn't the same as understanding, and it might be wrong." }
+      D: { text: "The API's documentation", why: "Correct. Documentation describes what each command does and how to call it." }
+    answer: D
+    verify: none
+
+  - id: u1.l9.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.14"
+    prompt: "A weather app shows a map by using a mapping company's API. Which **two** statements are true?"
+    choices:
+      A: { text: "The app's programmers had to write their own map-drawing code.", why: "The API provides that code, so they don't have to." }
+      B: { text: "The programmers use the API's procedures without writing them.", why: "Correct. That's what an API is for." }
+      C: { text: "Because of the API, the app needs no code at all.", why: "The app still needs code to call the API and do everything else." }
+      D: { text: "The API's documentation tells them how to call its procedures.", why: "Correct. Documentation explains what each procedure does and needs." }
+    answer: [B, D]
+    verify: none

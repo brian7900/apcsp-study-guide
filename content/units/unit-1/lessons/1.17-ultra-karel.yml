@@ -1,0 +1,131 @@
+id: "1.17"
+number: "1.17"
+title: Ultra Karel
+blurb: Painting with paint(color), checking colors with colorIs, and what a parameter is.
+bigIdeas: [AAP]
+ced: ["3.12", "3.13"]
+
+summary: |
+  - Suppose Karel needs to move 3 times in one place, 4 times in another and 7 in another. Writing `moveThreeTimes()`, `moveFourTimes()` and so on would take a separate function for every number. **Parameters** fix that: they're inputs that tell a function exactly what to do.
+  - **Ultra Karel** knows all of Super Karel's commands, plus one more: `paint(color);`, which paints Karel's square.
+  - `paint` needs one input, the color, inside its parentheses: `paint(Color.red);`. Commands like `move();` need no input.
+  - Capital letters matter: it's `Color` with a capital C, a period, then the color in lowercase. The colors include `Color.red`, `Color.green`, `Color.blue`, `Color.yellow`, `Color.orange`, `Color.purple`, `Color.cyan`, `Color.gray`, `Color.white` and `Color.black`. `Color.random()` picks one at random, and it's the only one that needs its own parentheses.
+  - Ultra Karel also has a new condition, `colorIs(color)`: `if (colorIs(Color.red)) { move(); }` moves only if the square is red.
+  - In Unit 5, you'll write your own functions with parameters.
+
+terms:
+  - term: Parameter
+    def: An input to a function that tells it exactly what to do. paint has one parameter, the color.
+    short: An input to a function, like the color for paint.
+  - term: Ultra Karel
+    def: Super Karel plus the ability to paint squares with paint(color) and check them with colorIs(color).
+
+examples:
+  - title: Painting and checking colors
+    intro: paint takes a color as its input, and colorIs asks about the color of Karel's square.
+    js: |
+      function start() {
+          paint(Color.red);
+          move();
+          paint(Color.blue);
+          move();
+          paint(Color.random());
+          if (colorIs(Color.blue)) {
+              turnLeft();
+          }
+      }
+    jsLang: karel
+    explain: "Karel paints her first square red and her second blue, then paints the third a random color. If the random color happens to be blue, colorIs(Color.blue) is true and she turns left."
+
+misconceptions:
+  - wrong: "`paint(Color.Red);` and `isColor(Color.red)` work too."
+    right: "Spelling and capitals must be exact: the color is lowercase, `paint(Color.red);`, and the condition is `colorIs(Color.red)`."
+  - wrong: "`Color.random` works like the other colors."
+    right: "random picks a color, so it's called with parentheses: `Color.random()`."
+  - wrong: "You need a different function for every number of moves."
+    right: "That's exactly the problem parameters solve: one function, with an input that changes what it does."
+
+check:
+  - id: u1.l17.c1
+    prompt: How many inputs does `paint` need?
+    choices:
+      A: { text: "None", why: "paint needs to know which color to use." }
+      B: { text: "One: the color", why: "Right. For example, `paint(Color.green);`." }
+    answer: B
+  - id: u1.l17.c2
+    prompt: Which condition checks whether Karel's square is red?
+    choices:
+      A: { text: "`colorIs(Color.red)`", why: "Right." }
+      B: { text: "`isColor(Color.red)`", why: "The condition is spelled colorIs." }
+    answer: A
+
+quiz:
+  - id: u1.l17.q1
+    difficulty: recall
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: Which command paints Karel's square red?
+    choices:
+      A: { text: "`paint(red);`", why: "The color needs `Color.` in front: `Color.red`." }
+      B: { text: "`paint(Color.Red);`", why: "The color name is lowercase: `Color.red`." }
+      C: { text: "`Paint(Color.red);`", why: "Command names start with a lowercase letter: `paint`." }
+      D: { text: "`paint(Color.red);`", why: "Correct. A lowercase command, with `Color.red` as its input." }
+    answer: D
+    verify: none
+
+  - id: u1.l17.q2
+    difficulty: recall
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "In `paint(Color.blue);`, what is `Color.blue`?"
+    choices:
+      A: { text: "The name of the command", why: "The command's name is paint." }
+      B: { text: "The input value sent to paint", why: "Correct. It's the value that fills paint's parameter, so paint knows which color to use." }
+      C: { text: "A condition", why: "A condition is a true-or-false question, like colorIs(Color.blue)." }
+      D: { text: "A comment", why: "Comments start with // or /*." }
+    answer: B
+    verify: none
+
+  - id: u1.l17.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.6"
+    prompt: Which condition checks whether Karel's square is green?
+    choices:
+      A: { text: "`colorIs(Color.green)`", why: "Correct. colorIs takes a color and answers true or false." }
+      B: { text: "`isColor(Color.green)`", why: "The condition is spelled colorIs." }
+      C: { text: "`colorIs(green)`", why: "The color needs `Color.` in front of it." }
+      D: { text: "`Color.green()`", why: "That isn't a condition. Only Color.random() takes parentheses." }
+    answer: A
+    verify: none
+
+  - id: u1.l17.q4
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.13"
+    prompt: Why are parameters useful?
+    choices:
+      A: { text: "They make Karel move faster", why: "Parameters don't change speed." }
+      B: { text: "They replace loops", why: "Loops repeat code. Parameters give a function an input." }
+      C: { text: "One function can do different things depending on the value passed in", why: "Correct. One paint command can paint any color." }
+      D: { text: "They hide errors", why: "Parameters don't hide anything. They make functions reusable." }
+    answer: C
+    verify: none
+
+  - id: u1.l17.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    ced: "3.12"
+    prompt: "Which **two** lines are written correctly for Ultra Karel?"
+    choices:
+      A: { text: "`paint(Color.random());`", why: "Correct. random picks a color, so it has its own parentheses." }
+      B: { text: "`paint(Color.random);`", why: "Color.random needs parentheses to pick a color: `Color.random()`." }
+      C: { text: "`if (colorIs(Color.red)) { move(); }`", why: "Correct. colorIs is a condition, so it goes inside the if's parentheses." }
+      D: { text: "`paint(Color.Red);`", why: "The color name must be lowercase." }
+    answer: [A, C]
+    verify: none

@@ -1,0 +1,212 @@
+id: "1.14"
+number: "1.14"
+title: Control Structures
+blurb: Choosing and combining for loops, while loops, if and if/else to solve any world.
+bigIdeas: [AAP]
+ced: ["3.6", "3.8", "3.9"]
+
+summary: |
+  - **Control structures** decide which code runs and how many times. You now have four:
+
+    | Control structure | What it does | Use it when |
+    |---|---|---|
+    | for loop | repeats a fixed number of times | you know the count |
+    | while loop | repeats while a condition is true | you know when to stop, not how many times |
+    | if statement | runs code only if a condition is true | something might or might not need doing |
+    | if/else | runs one block or the other | you need to pick between two actions |
+
+  - Combine them. A loop with an if inside lets Karel check every square of a row, whatever its length.
+  - Watch the last square: a `while (frontIsClear())` loop stops **before** handling the square Karel ends on, so you may need one more check after the loop.
+  - Your AP Create task needs these too: a procedure with a parameter that uses selection (an if) and iteration (a loop).
+
+terms:
+  - term: Control structure
+    def: Code that changes the order statements run in, or how many times they run, such as a loop or an if statement.
+  - term: Nesting
+    def: Putting one control structure inside another, such as an if statement inside a while loop.
+
+examples:
+  - title: Clean up a row of any length
+    intro: A while loop walks the row, and an if inside it checks each square. The extra if after the loop handles the last square.
+    world: |
+      >1 . 1 . 1
+    who: Karel
+    js: |
+      function start() {
+          while (frontIsClear()) {
+              if (ballsPresent()) {
+                  takeBall();
+              }
+              move();
+          }
+          if (ballsPresent()) {
+              takeBall();
+          }
+      }
+    jsLang: karel
+    endWorld: |
+      . . . . >
+    explain: "The loop stops when Karel reaches the last square, before checking it. Without the final if, the last ball would be left behind."
+
+misconceptions:
+  - wrong: "If my program works in one world, it works in all of them."
+    right: "Test it in different worlds: bigger, smaller, with and without balls. That's what control structures are for."
+  - wrong: "A while loop handles every square Karel visits, including the last one."
+    right: "The loop ends as soon as Karel reaches the wall, before running the body again. Check the last square after the loop."
+  - wrong: "You can only use one control structure at a time."
+    right: "They nest: an if can go inside a loop, a loop inside an if, or a loop inside a loop."
+
+check:
+  - id: u1.l14.c1
+    prompt: "Karel must put exactly 7 balls on a square. Which control structure fits best?"
+    choices:
+      A: { text: "A for loop", why: "Right. You know the count: 7." }
+      B: { text: "A while loop", why: "A while loop is for when you don't know the count." }
+    answer: A
+  - id: u1.l14.c2
+    prompt: Can an if statement go inside a loop?
+    choices:
+      A: { text: "Yes", why: "Right. Then the condition is checked on every pass." }
+      B: { text: "No", why: "Control structures can be nested inside each other." }
+    answer: A
+
+quiz:
+  - id: u1.l14.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.8"
+    prompt: "Karel must climb a staircase that always has exactly 5 steps. Which control structure fits best?"
+    choices:
+      A: { text: "A while loop", why: "A while loop works, but a for loop is the natural fit when the count is known." }
+      B: { text: "An if/else statement", why: "if/else picks between two actions. It doesn't repeat." }
+      C: { text: "A for loop", why: "Correct. You know the count, 5, so a for loop fits." }
+      D: { text: "An if statement", why: "An if runs at most once. Climbing 5 steps needs repetition." }
+    answer: C
+    verify: none
+
+  - id: u1.l14.q2
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.8"
+    prompt: "Karel must move until she reaches a wall, in worlds of different sizes. Which control structure fits best?"
+    choices:
+      A: { text: "A while loop", why: "Correct. It repeats while the front is clear, however far that is." }
+      B: { text: "A for loop", why: "A for loop needs to know how many moves ahead of time." }
+      C: { text: "An if statement", why: "An if would move her at most once." }
+      D: { text: "An if/else statement", why: "if/else chooses once between two actions. It doesn't repeat." }
+    answer: A
+    verify: none
+
+  - id: u1.l14.q3
+    difficulty: analysis
+    type: single
+    lang: karel
+    ced: "3.9"
+    prompt: "Karel starts on the left, facing east. This program is supposed to pick up every ball. Which world shows what it actually does?"
+    world: |
+      >1 1 . 1
+    worldCaption: Starting world
+    code: |
+      while (frontIsClear()) {
+          if (ballsPresent()) {
+              takeBall();
+          }
+          move();
+      }
+    choices:
+      A:
+        world: |
+          . . . >
+        why: "The loop ends when Karel reaches the last square, before checking it, so the last ball stays."
+      B:
+        world: |
+          1 1 . >1
+        why: "Karel checks the squares as she goes, so she picks up the balls on the first two squares."
+      C:
+        world: |
+          . . >1 .
+        why: "The loop keeps moving until the front is blocked, so Karel ends on the last square."
+      D:
+        world: |
+          . . . >1
+        why: "Correct. She clears the first three squares, but the loop stops on the last square without checking it."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l14.q4
+    difficulty: analysis
+    type: single
+    lang: robot
+    ced: "3.6"
+    prompt: "On each of 6 turns, the robot should move forward if it can, and otherwise rotate left. Which code segment does that?"
+    choices:
+      A:
+        code: |
+          REPEAT 6 TIMES
+          {
+             IF (CAN_MOVE(forward))
+             {
+                MOVE_FORWARD()
+             }
+             ROTATE_LEFT()
+          }
+        why: "ROTATE_LEFT is outside the IF, so the robot turns on every pass, even after moving."
+      B:
+        code: |
+          REPEAT 6 TIMES
+          {
+             IF (CAN_MOVE(forward))
+             {
+                MOVE_FORWARD()
+             }
+             ELSE
+             {
+                ROTATE_LEFT()
+             }
+          }
+        why: "Correct. Each pass does exactly one thing: move if it can, otherwise turn."
+      C:
+        code: |
+          IF (CAN_MOVE(forward))
+          {
+             REPEAT 6 TIMES
+             {
+                MOVE_FORWARD()
+             }
+          }
+          ELSE
+          {
+             ROTATE_LEFT()
+          }
+        why: "This checks only once, then moves 6 times without checking again, so it can run into a wall."
+      D:
+        code: |
+          REPEAT UNTIL (CAN_MOVE(forward))
+          {
+             ROTATE_LEFT()
+          }
+          MOVE_FORWARD()
+        why: "This turns until it can move and then moves once. It doesn't take 6 turns."
+    answer: B
+    verify:
+      program: |
+        const world = '. . .\n. . .\n> . .';
+        const want = runKarel('for (var i = 0; i < 6; i++) { if (frontIsClear()) { move(); } else { turnLeft(); } }', world).api.text();
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, world); return !r.error && !r.halted && r.api.text() === want; }));
+
+  - id: u1.l14.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.8"
+    prompt: "Which **two** statements about control structures are true?"
+    choices:
+      A: { text: "A for loop repeats a fixed number of times.", why: "Correct. The count is set by its header." }
+      B: { text: "An if statement can repeat its code many times.", why: "An if runs its block at most once each time it's reached." }
+      C: { text: "A while loop checks its condition before each pass.", why: "Correct. That's how it knows when to stop." }
+      D: { text: "An if/else statement can run both of its blocks.", why: "Exactly one block runs." }
+    answer: [A, C]
+    verify: none

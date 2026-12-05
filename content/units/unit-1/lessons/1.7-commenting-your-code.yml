@@ -1,0 +1,178 @@
+id: "1.7"
+number: "1.7"
+title: Commenting Your Code
+blurb: Writing comments, preconditions and postconditions, and commenting out code to debug.
+bigIdeas: [CRD]
+ced: ["1.3", "1.4"]
+
+summary: |
+  - It isn't enough for a program to work. It also needs **good style**: sensible decomposition and code that other people can understand.
+  - **Comments** are notes in plain English that explain what your code does. The computer ignores them. Code is run by computers, but read by people.
+  - Two ways to write a comment:
+    - `// a single-line comment`
+    - `/* a multi-line comment that ends here */`
+  - A function's comment should give its:
+    - **precondition**: what must be true **before** the function is called;
+    - **postcondition**: what will be true **after** it runs.
+  - **Commenting out** code turns it into a comment so it won't run. Use it to switch off a line you think is buggy, or a call to a function you haven't written yet, so you can keep testing.
+
+terms:
+  - term: Comment
+    def: A note in the code that explains what's going on. The computer ignores it.
+  - term: Precondition
+    def: What must be true before a function is called, such as "Karel is facing north."
+    short: What must be true before a function is called.
+  - term: Postcondition
+    def: What will be true after a function runs, such as "Karel is on top of the tower."
+  - term: Commenting out
+    def: Turning lines of code into a comment so they don't run, usually while debugging.
+
+examples:
+  - title: Comments that explain, and a call that's commented out
+    intro: The comment above buildTower gives its precondition and postcondition. The comeDown call is commented out because that function isn't written yet.
+    world: |
+      .
+      .
+      >
+    who: Karel
+    js: |
+      /* Builds a tower of 3 balls.
+         Precondition: Karel faces north at the bottom of an empty column.
+         Postcondition: Karel is on top of the tower, facing north. */
+      function buildTower() {
+          putBall();
+          move();
+          putBall();
+          move();
+          putBall();
+      }
+
+      function start() {
+          turnLeft();     // face north
+          buildTower();
+          // comeDown();  not written yet
+      }
+    jsLang: karel
+    endWorld: |
+      ^1
+      1
+      1
+    explain: "The computer skips every comment, so the program runs as if comeDown's line weren't there. Karel meets the precondition after turnLeft, and the postcondition is true when buildTower ends."
+
+misconceptions:
+  - wrong: "Comments change what the program does."
+    right: "The computer ignores comments completely. They're only for people."
+  - wrong: "If the code works, comments are a waste of time."
+    right: "Programs are read far more often than they're written, often by a teammate or by you weeks later. Comments save that time."
+  - wrong: "To switch off a line while debugging, you have to delete it."
+    right: "Comment it out with `//`. Then it's easy to switch back on."
+
+check:
+  - id: u1.l7.c1
+    prompt: What does the computer do with a comment?
+    choices:
+      A: { text: "Ignores it", why: "Right. Comments are only for people reading the code." }
+      B: { text: "Runs it like any other line", why: "Comments never run." }
+    answer: A
+  - id: u1.l7.c2
+    prompt: A postcondition describes what's true...
+    choices:
+      A: { text: "before a function is called", why: "That's a precondition." }
+      B: { text: "after a function runs", why: "Right. Post means after." }
+    answer: B
+
+quiz:
+  - id: u1.l7.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "1.3"
+    prompt: Which starts a single-line comment in JavaScript?
+    choices:
+      A: { text: "`<!--`", why: "That's an HTML comment, not JavaScript." }
+      B: { text: "`#`", why: "Some languages use #, but JavaScript doesn't." }
+      C: { text: "`//`", why: "Correct. Everything after // on that line is a comment." }
+      D: { text: "`**`", why: "That isn't a comment marker in JavaScript." }
+    answer: C
+    verify: none
+
+  - id: u1.l7.q2
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "1.3"
+    prompt: "The precondition is: Karel is on 1st avenue, facing east. After `move(); move();`, what is the postcondition?"
+    choices:
+      A: { text: "Karel is on 3rd avenue, facing east", why: "Correct. Two moves east take her from 1st avenue to 3rd, and she still faces east." }
+      B: { text: "Karel is on 3rd avenue, facing north", why: "move never changes which way Karel faces." }
+      C: { text: "Karel is on 2nd avenue, facing east", why: "There are two moves, so she goes two avenues." }
+      D: { text: "Karel is on 1st avenue, facing west", why: "move takes her forward without turning her." }
+    answer: A
+    verify: none
+
+  - id: u1.l7.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "1.3"
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          move();
+          // putBall();
+          move();
+          /* turnLeft();
+          move(); */
+          putBall();
+      }
+    choices:
+      A:
+        world: |
+          . 1 >1 .
+        why: "The first putBall is commented out, so it never runs."
+      B:
+        world: |
+          . . . >1
+        why: "There are only two moves that run. The third move is inside the /* */ comment."
+      C:
+        world: |
+          . 1 > .
+        why: "The putBall at the end isn't commented out, so it runs on Karel's final square."
+      D:
+        world: |
+          . . >1 .
+        why: "Correct. Only move, move and the last putBall run. Everything in comments is skipped."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l7.q4
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "1.4"
+    prompt: Why might you comment out a call to a function you haven't written yet?
+    choices:
+      A: { text: "So the program runs faster", why: "Speed isn't the reason." }
+      B: { text: "So the program can still run while you test the parts that are finished", why: "Correct. Calling a function that doesn't exist yet would stop the program with an error." }
+      C: { text: "To delete the call for good", why: "Commenting out is temporary. You can switch the line back on later." }
+      D: { text: "So the computer writes the function for you", why: "The computer never writes code from a comment." }
+    answer: B
+    verify: none
+
+  - id: u1.l7.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "1.3"
+    prompt: "Which **two** belong in a comment above a function?"
+    choices:
+      A: { text: "The names of everyone in your class", why: "Comments should explain the code." }
+      B: { text: "What must be true before the function is called (its precondition)", why: "Correct. It tells callers how to set up for the function." }
+      C: { text: "What will be true after the function runs (its postcondition)", why: "Correct. It tells callers what to expect afterward." }
+      D: { text: "A second copy of all the code in the function", why: "The code is already there. A comment explains it in plain words." }
+    answer: [B, C]
+    verify: none

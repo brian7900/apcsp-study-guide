@@ -1,0 +1,226 @@
+id: "1.10"
+number: "1.10"
+title: For Loops
+blurb: Repeating code a fixed number of times, counting from zero, and AP REPEAT n TIMES.
+bigIdeas: [AAP]
+ced: ["3.8"]
+
+summary: |
+  - To put down 100 balls, you don't write `putBall();` 100 times. A **for loop** repeats code a **fixed number of times**.
+    ```
+    for (var i = 0; i < count; i++) {
+        // code to run count times
+    }
+    ```
+  - `i` starts at 0. Before each pass, the loop checks `i < count`. After each pass, `i++` adds 1. When the check is false, the loop ends.
+  - We almost always count from **zero**: `for (var i = 0; i < 3; i++)` runs with i = 0, 1 and 2, which is **3** times.
+  - A loop is an example of **iteration**: repeating part of an algorithm a set number of times, or until a condition is met.
+  - On the AP exam, the same loop is `REPEAT 3 TIMES { ... }`.
+
+terms:
+  - term: For loop
+    def: A loop that repeats a block of code a fixed number of times, using a counter like i.
+    ap: "`REPEAT n TIMES`"
+    short: A loop that repeats a fixed number of times.
+  - term: Loop counter
+    def: The variable, usually i, that a for loop uses to count its passes.
+  - term: Iteration
+    def: Repeating part of an algorithm a specified number of times or until a condition is met.
+
+examples:
+  - title: A row of balls
+    intro: The loop body runs three times, so Karel puts a ball and moves three times.
+    world: |
+      > . . .
+    who: Karel
+    js: |
+      function start() {
+          for (var i = 0; i < 3; i++) {
+              putBall();
+              move();
+          }
+      }
+    jsLang: karel
+    endWorld: |
+      1 1 1 >
+    explain: "i is 0, then 1, then 2. When i becomes 3, `i < 3` is false and the loop stops, so Karel has made exactly three passes."
+  - title: The same loop for the AP robot
+    intro: "`REPEAT 3 TIMES` does the job of `for (var i = 0; i < 3; i++)`."
+    world: |
+      . . . .
+      > . . .
+    js: |
+      for (var i = 0; i < 3; i++) {
+          move();
+      }
+      turnLeft();
+    jsLang: karel
+    ap: |
+      REPEAT 3 TIMES
+      {
+         MOVE_FORWARD()
+      }
+      ROTATE_LEFT()
+    endWorld: |
+      . . . .
+      . . . ^
+    explain: "Both versions move three squares and then turn to face up. The turn is after the loop, so it happens only once."
+
+misconceptions:
+  - wrong: "`for (var i = 0; i < 3; i++)` runs 4 times, because it goes from 0 to 3."
+    right: "It stops as soon as i reaches 3, so it runs for i = 0, 1 and 2: three times."
+  - wrong: "Everything after the loop repeats too."
+    right: "Only the code inside the loop's curly braces repeats."
+  - wrong: "`i <= 3` and `i < 3` do the same thing."
+    right: "`i <= 3` also runs when i is 3, so starting from 0 it runs 4 times."
+
+check:
+  - id: u1.l10.c1
+    prompt: "Which AP pseudocode matches `for (var i = 0; i < 4; i++)`?"
+    choices:
+      A: { text: "`REPEAT 4 TIMES`", why: "Right. Both repeat exactly four times." }
+      B: { text: "`REPEAT UNTIL (4)`", why: "REPEAT UNTIL needs a condition, not a count." }
+    answer: A
+  - id: u1.l10.c2
+    prompt: "In `for (var i = 0; i < 5; i++)`, what is i on the first pass?"
+    choices:
+      A: { text: "0", why: "Right. The loop starts counting at 0." }
+      B: { text: "1", why: "This loop starts at 0, because of `var i = 0`." }
+    answer: A
+
+quiz:
+  - id: u1.l10.q1
+    difficulty: recall
+    type: single
+    lang: karel
+    prompt: "How many times does `for (var i = 0; i < 4; i++)` repeat its body?"
+    choices:
+      A: { text: "3", why: "i takes the values 0, 1, 2 and 3. That's four passes." }
+      B: { text: "4", why: "Correct. i is 0, 1, 2 and 3, then `4 < 4` is false." }
+      C: { text: "5", why: "The loop stops when i reaches 4, so it never runs a fifth time." }
+      D: { text: "It depends on Karel's world", why: "A for loop repeats a fixed number of times, no matter what's in the world." }
+    answer: B
+    verify:
+      program: |
+        const r = runKarel('for (var i = 0; i < 4; i++) { putBall(); }', '> .');
+        answerByText(String(r.api.balls()));
+
+  - id: u1.l10.q2
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . .
+    worldCaption: Starting world
+    code: |
+      for (var i = 0; i < 2; i++) {
+          putBall();
+          putBall();
+          move();
+      }
+    choices:
+      A:
+        world: |
+          1 1 >
+        why: "Each pass puts down two balls, not one."
+      B:
+        world: |
+          4 > .
+        why: "Karel moves at the end of each pass, so the balls are spread over two squares."
+      C:
+        world: |
+          2 >2 .
+        why: "The move comes after the putBalls in each pass, so the second pair goes on the second square and Karel moves past it."
+      D:
+        world: |
+          2 2 >
+        why: "Correct. Each of the two passes puts 2 balls down and then moves."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l10.q3
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts facing right. Which code segment moves it to the gray square without trying to leave the grid?"
+    world: |
+      . . . *
+      > . . .
+    worldCaption: Starting position
+    choices:
+      A:
+        code: |
+          REPEAT 3 TIMES
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+        why: "Correct. Three moves reach the right column, then it turns to face up and moves into the gray square."
+      B:
+        code: |
+          REPEAT 4 TIMES
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+        why: "The fourth move would leave the grid, so the robot stays put and the program ends."
+      C:
+        code: |
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          REPEAT 3 TIMES
+          {
+             MOVE_FORWARD()
+          }
+        why: "After moving up, the robot is still facing up, so the loop tries to move it off the top of the grid."
+      D:
+        code: |
+          REPEAT 3 TIMES
+          {
+             MOVE_FORWARD()
+             ROTATE_LEFT()
+          }
+        why: "The turn is inside the loop, so the robot turns after every move and never travels in a straight line."
+    answer: A
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, q.world); const { r: row, c } = r.api.world.robot; return !r.error && !r.halted && r.api.world.cells[row][c].goal; }));
+
+  - id: u1.l10.q4
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: How many balls does Karel put down?
+    code: |
+      for (var i = 0; i <= 3; i++) {
+          putBall();
+      }
+    choices:
+      A: { text: "3", why: "`<=` also runs when i equals 3, so there's one more pass." }
+      B: { text: "0", why: "`0 <= 3` is true, so the loop runs." }
+      C: { text: "4", why: "Correct. i takes the values 0, 1, 2 and 3." }
+      D: { text: "1", why: "putBall is inside the loop, so it runs on every pass." }
+    answer: C
+    verify:
+      program: |
+        const r = runKarel(q.code, '> .');
+        answerByText(String(r.api.balls()));
+
+  - id: u1.l10.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    prompt: "Each loop has the body `{ putBall(); }`. Which **two** put down exactly 5 balls?"
+    choices:
+      A: { text: "`for (var i = 0; i < 5; i++)`", why: "Correct. i goes 0, 1, 2, 3, 4: five passes." }
+      B: { text: "`for (var i = 1; i < 5; i++)`", why: "Starting at 1 gives 1, 2, 3, 4: only four passes." }
+      C: { text: "`for (var i = 0; i <= 5; i++)`", why: "0 through 5 is six passes." }
+      D: { text: "`for (var i = 1; i <= 5; i++)`", why: "Correct. i goes 1, 2, 3, 4, 5: five passes." }
+    answer: [A, D]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runKarel(strip(choices[L].text) + ' { putBall(); }', '> .'); return !r.error && r.api.balls() === 5; }));

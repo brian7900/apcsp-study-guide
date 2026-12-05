@@ -1,0 +1,85 @@
+id: 1
+title: Introduction to Programming with Karel the Dog
+tagline: Commands, functions, loops and if statements with Karel the Dog, plus the AP exam's robot that works the same way.
+bigIdeas: [AAP, CRD]
+
+overview: |
+  Karel is a dog who lives in a grid world and does exactly what you tell her. With just four commands (`move`, `turnLeft`, `putBall` and `takeBall`), you learn what programming really is: giving a computer precise, step-by-step instructions.
+
+  You teach Karel new words with **functions**, organize programs with the `start` function, **top-down design** and **comments**, and see how **abstraction** hides details. Then Super Karel arrives with `turnRight` and `turnAround` built in, and you add **for loops**, **if** and **if/else statements**, and **while loops**, so one program can solve many different worlds. The unit ends with debugging, algorithms, and Ultra Karel, whose `paint` command takes a **parameter**.
+
+why: |
+  Everything in Karel carries straight into JavaScript: the same loops, if statements and functions, just working on numbers and text instead of tennis balls. Sequencing, selection and iteration, the three building blocks of every algorithm, all start here.
+
+  Karel also prepares you for the AP exam's **robot** questions. The robot lives in a grid like Karel's and uses `MOVE_FORWARD()`, `ROTATE_LEFT()`, `ROTATE_RIGHT()` and `CAN_MOVE(direction)`. If you can trace Karel, you can trace the robot.
+
+objectives:
+  - Write Karel programs with exact syntax using `move`, `turnLeft`, `putBall` and `takeBall`, and predict the world after a program runs.
+  - Define and call functions such as `turnRight` and `turnAround`, name them well, and organize a program with `start`.
+  - Use top-down design, decomposition and comments (including preconditions and postconditions) to make code readable.
+  - Explain abstraction, procedural abstraction and APIs, using Karel and Super Karel as examples.
+  - Use for loops, while loops, if and if/else statements with Karel's conditions, and choose the right one for a problem.
+  - Tell syntax, runtime and logic errors apart, and use error messages and indentation to debug.
+  - Describe algorithms in terms of sequencing, selection and iteration.
+  - Translate Karel code into AP robot code and trace robot programs on a grid.
+
+lessons:
+  - 1.1-intro-to-karel.yml
+  - 1.2-more-basic-karel.yml
+  - 1.3-karel-cant-turn-right.yml
+  - 1.4-functions-in-karel.yml
+  - 1.5-start-function.yml
+  - 1.6-top-down-design.yml
+  - 1.7-commenting-your-code.yml
+  - 1.8-abstraction.yml
+  - 1.9-super-karel.yml
+  - 1.10-for-loops.yml
+  - 1.11-if-statements.yml
+  - 1.12-if-else-statements.yml
+  - 1.13-while-loops.yml
+  - 1.14-control-structures.yml
+  - 1.15-debugging.yml
+  - 1.16-karel-algorithms.yml
+  - 1.17-ultra-karel.yml
+
+printSheet:
+  ideas:
+    - lesson: "1.1–1.4"
+      title: Karel basics and functions
+      points:
+        - "Four commands: `move();` `turnLeft();` `putBall();` `takeBall();`. Exact spelling and capitals, ending in `();`."
+        - "Rows are streets, columns are avenues. turnLeft turns 90° without moving."
+        - "Define once: `function turnRight() { turnLeft(); turnLeft(); turnLeft(); }`. Call as often as you like: `turnRight();`."
+    - lesson: "1.5–1.9"
+      title: Organizing programs
+      points:
+        - "`start` runs when you click Run. Programs should read like a story."
+        - "Decomposition breaks a problem into smaller functions (top-down design)."
+        - "`//` and `/* */` comments; preconditions are true before a call, postconditions after."
+        - "Abstraction hides details. Super Karel's API adds `turnRight();` and `turnAround();`."
+    - lesson: "1.10–1.14"
+      title: Loops and conditions
+      points:
+        - "`for (var i = 0; i < 3; i++)` repeats exactly 3 times. `while (frontIsClear())` repeats until the condition is false."
+        - "`if` runs a block only when true; `if/else` runs exactly one of two blocks."
+        - "Conditions: `frontIsClear()`, `ballsPresent()`, `facingEast()` and their opposites."
+    - lesson: "1.15–1.17"
+      title: Debugging, algorithms, parameters
+      points:
+        - "Syntax error: won't run. Runtime error: crashes while running. Logic error: runs, but the result is wrong."
+        - "Every algorithm is built from sequencing, selection and iteration."
+        - "Ultra Karel: `paint(Color.red);` takes a parameter; `colorIs(Color.red)` is a condition."
+  syntax:
+    - ["move();", "MOVE_FORWARD()"]
+    - ["turnLeft();   turnRight();", "ROTATE_LEFT()   ROTATE_RIGHT()"]
+    - ["frontIsClear()", "CAN_MOVE(forward)"]
+    - ["for (var i = 0; i < 3; i++) { }", "REPEAT 3 TIMES { }"]
+    - ["while (frontIsClear()) { }", "REPEAT UNTIL (NOT CAN_MOVE(forward)) { }"]
+    - ["function climb() { }", "PROCEDURE climb() { }"]
+  terms: [Function, Decomposition, Precondition, Abstraction, API, Iteration, Condition, Logic error]
+  watchOut:
+    - "Karel can't turn right until you define `turnRight` (or use Super Karel)."
+    - "Defining a function doesn't run it. Calling it does."
+    - "`for (var i = 0; i < 3; i++)` runs 3 times (i = 0, 1, 2), not 4."
+    - "A while loop whose condition never becomes false never stops."
+    - "The AP robot stays put and the program ends if it's told to move into a blocked square or off the grid."

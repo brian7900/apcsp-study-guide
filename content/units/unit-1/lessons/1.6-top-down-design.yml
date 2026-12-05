@@ -1,0 +1,189 @@
+id: "1.6"
+number: "1.6"
+title: Top Down Design and Decomposition
+blurb: Breaking a big problem into smaller functions, starting from the big picture.
+bigIdeas: [AAP, CRD]
+ced: ["3.12", "1.1"]
+
+summary: |
+  - **Decomposition** means breaking a big problem into small, manageable parts that are easy to understand. Big problem → smaller problems → even smaller problems.
+  - **Top-down design** is a way to do it:
+    1. Start with the big picture: write `start` as a short list of big steps.
+    2. Make each step a function with a clear name, such as `buildTower()`.
+    3. Write each function. If one is still big, break it down again.
+  - We use functions to break the program into parts, avoid repeated code, and make the program readable.
+  - Top-down design also helps teams. Each person can solve a different part (a **subproblem**) on their own.
+
+terms:
+  - term: Decomposition
+    def: Breaking a program or problem into smaller parts that are easier to understand and solve.
+    short: Breaking a problem into smaller parts.
+  - term: Top-down design
+    def: Designing a program by starting with the big steps in start, then writing a function for each step and breaking big steps down further.
+  - term: Subproblem
+    def: A smaller part of a big problem that can be solved on its own, usually with its own function.
+
+examples:
+  - title: Two towers, decomposed
+    intro: start tells the big story. buildTower, comeDown and turnRight each handle one part.
+    world: |
+      . . . .
+      . . . .
+      > . . .
+    who: Karel
+    js: |
+      function start() {
+          move();
+          buildTower();
+          comeDown();
+          move();
+          buildTower();
+          turnRight();
+      }
+
+      function buildTower() {
+          turnLeft();
+          putBall();
+          move();
+          putBall();
+      }
+
+      function comeDown() {
+          turnRight();
+          move();
+          turnRight();
+          move();
+          turnLeft();
+      }
+
+      function turnRight() {
+          turnLeft();
+          turnLeft();
+          turnLeft();
+      }
+    jsLang: karel
+    endWorld: |
+      . . . .
+      . 1 . >1
+      . 1 . 1
+    explain: "Each tower is two balls tall. After the first tower, comeDown takes Karel over and down to the ground facing east. She ends on top of the second tower, facing east."
+
+misconceptions:
+  - wrong: "Top-down design means writing the first line of code first and working down the file."
+    right: "It means starting with the big picture (the main steps) and filling in the details afterward."
+  - wrong: "Breaking a program into functions makes it longer and harder to follow."
+    right: "Each function is short and has one job, so the whole program is easier to read, test and fix."
+  - wrong: "Decomposition only matters for huge programs."
+    right: "Even a small Karel program is easier to get right when each step has its own function."
+
+check:
+  - id: u1.l6.c1
+    prompt: Top-down design starts with...
+    choices:
+      A: { text: "the big picture, broken into a few main steps", why: "Right. The details come later, one step at a time." }
+      B: { text: "the smallest detail, like a single move", why: "That's bottom-up. Top-down starts with the main steps." }
+    answer: A
+  - id: u1.l6.c2
+    prompt: What is a subproblem?
+    choices:
+      A: { text: "A bug hidden in a function", why: "A subproblem isn't a mistake." }
+      B: { text: "A smaller part of the big problem that can be solved on its own", why: "Right. Each one usually becomes a function." }
+    answer: B
+
+quiz:
+  - id: u1.l6.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.12"
+    prompt: What is decomposition?
+    choices:
+      A: { text: "Removing bugs from a program", why: "That's debugging." }
+      B: { text: "Breaking a problem into smaller parts", why: "Correct. Each smaller part is easier to understand and solve." }
+      C: { text: "Hiding details you don't need to see", why: "That's abstraction (Lesson 1.8)." }
+      D: { text: "Running code from top to bottom", why: "That's sequential programming." }
+    answer: B
+    verify: none
+
+  - id: u1.l6.q2
+    difficulty: application
+    type: single
+    lang: none
+    ced: "1.1"
+    prompt: "Karel needs to clean up three piles of balls along a hallway and then come back. Using top-down design, what should you write first?"
+    choices:
+      A: { text: "The exact commands to pick up the first ball", why: "That's a detail. Top-down design saves details for later." }
+      B: { text: "A list of every single move Karel makes", why: "Listing every move is the opposite of breaking the problem into big steps." }
+      C: { text: "The turnRight function", why: "You might need it, but it's a small helper, not the big picture." }
+      D: { text: "A start function listing the big steps, like cleanPile(); goToNextPile(); comeBack();", why: "Correct. Start with the big steps, then write each function." }
+    answer: D
+    verify: none
+
+  - id: u1.l6.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          hop();
+          hop();
+      }
+
+      function hop() {
+          putBall();
+          move();
+          move();
+      }
+    choices:
+      A:
+        world: |
+          1 . 1 . >
+        why: "Correct. Each hop puts a ball down and moves two squares, so balls land on the first and third squares."
+      B:
+        world: |
+          1 1 . . >
+        why: "Each hop moves two squares after its putBall, so the second ball lands on the third square."
+      C:
+        world: |
+          1 . 1 >1 .
+        why: "hop is called only twice, so there are only two balls, and Karel moves 4 squares in all."
+      D:
+        world: |
+          . 1 . 1 >
+        why: "putBall comes before the moves in hop, so the first ball goes on the starting square."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.l6.q4
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "1.1"
+    prompt: How does top-down design help a team of programmers?
+    choices:
+      A: { text: "It makes the program use fewer commands", why: "The goal is clarity and teamwork, not fewer commands." }
+      B: { text: "It means the program never needs testing", why: "Every program needs testing." }
+      C: { text: "Each person can write and test a different subproblem on their own", why: "Correct. The functions can be split up and combined later." }
+      D: { text: "Only one person can work on the program at a time", why: "It's the opposite: decomposition lets people work in parallel." }
+    answer: C
+    verify: none
+
+  - id: u1.l6.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.12"
+    prompt: "Which **two** are signs of good decomposition?"
+    choices:
+      A: { text: "Each function does one clear job.", why: "Correct. Small, focused functions are easy to read and fix." }
+      B: { text: "start contains every command in the program.", why: "That's no decomposition at all." }
+      C: { text: "One function named doEverything does all the work.", why: "That just moves the problem into one giant function." }
+      D: { text: "The function names describe the steps, so start reads like a story.", why: "Correct. Good names show how the problem was broken down." }
+    answer: [A, D]
+    verify: none

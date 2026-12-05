@@ -1,0 +1,210 @@
+id: "1.5"
+number: "1.5"
+title: The Start Function
+blurb: Where every program begins, and writing start so it reads like a story.
+bigIdeas: [AAP]
+ced: ["3.12", "1.3"]
+
+summary: |
+  - Until now, Karel ran commands from the top of the program down, one line at a time. That's **sequential programming**.
+  - From now on, every program has a **start function**. When you click Run, CodeHS calls `start` automatically.
+    ```
+    function start() {
+        // your code goes here
+    }
+    ```
+  - All the code goes inside functions. Outside of them, there are only function definitions.
+  - `start` should **read like a story**: `goToPile(); pickUpPile(); comeBackToStart();` tells anyone what the program does, even before they read the other functions.
+  - The order you **define** functions in doesn't matter. The order `start` **calls** them in does.
+
+terms:
+  - term: Start function
+    def: The function CodeHS calls automatically when you click Run. Every program begins there.
+    short: The function that runs when you click Run.
+  - term: Read like a story
+    def: Code whose start function is a list of well-named function calls, so the steps are easy to follow. It's a sign of good decomposition.
+
+examples:
+  - title: A program with start
+    intro: start tells the story; makeStack holds the details.
+    world: |
+      > . . . .
+    who: Karel
+    js: |
+      function start() {
+          move();
+          makeStack();
+          move();
+          move();
+          makeStack();
+      }
+
+      function makeStack() {
+          putBall();
+          putBall();
+          putBall();
+      }
+    jsLang: karel
+    endWorld: |
+      . 3 . >3 .
+    explain: "CodeHS calls start. Each makeStack call puts three balls on Karel's square. Karel ends up standing on the second stack."
+
+misconceptions:
+  - wrong: "Functions run in the order they're written in the file."
+    right: "Only start runs automatically. Every other function runs when it's called, in the order the calls happen."
+  - wrong: "`start` has to be at the top of the file."
+    right: "It can be anywhere. CodeHS finds it and calls it when you click Run."
+  - wrong: "Putting every command in start is the best way to write it."
+    right: "It works, but it's hard to read. A start that's a list of named steps reads like a story."
+
+check:
+  - id: u1.l5.c1
+    prompt: In a program with a start function, where do the commands go?
+    choices:
+      A: { text: "Inside functions", why: "Right. Outside the functions there are only definitions." }
+      B: { text: "Anywhere in the file", why: "Commands outside a function won't be part of the story start tells." }
+    answer: A
+  - id: u1.l5.c2
+    prompt: What does it mean for a program to read like a story?
+    choices:
+      A: { text: "start is a list of well-named function calls that describe the steps", why: "Right. You can tell what the program does just by reading start." }
+      B: { text: "The program prints a story when it runs", why: "It's about how the code reads, not what it prints." }
+    answer: A
+
+quiz:
+  - id: u1.l5.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.12"
+    prompt: When you click Run in CodeHS, which function is called automatically?
+    choices:
+      A: { text: "`start`", why: "Correct. Every CodeHS program begins by calling start." }
+      B: { text: "`main`", why: "Some languages use main, but CodeHS JavaScript uses start." }
+      C: { text: "The first function in the file", why: "Position in the file doesn't matter. CodeHS looks for start." }
+      D: { text: "Every function, in order", why: "Other functions run only when they're called." }
+    answer: A
+    verify: none
+
+  - id: u1.l5.q2
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: Which command runs first?
+    code: |
+      function goHome() {
+          turnLeft();
+          turnLeft();
+          move();
+      }
+
+      function start() {
+          putBall();
+          goHome();
+      }
+    choices:
+      A: { text: "`turnLeft();`", why: "goHome is written first, but it runs only when start calls it, after putBall." }
+      B: { text: "`move();`", why: "move is the last line of goHome, which runs second." }
+      C: { text: "`putBall();`", why: "Correct. CodeHS calls start, and putBall is start's first line." }
+      D: { text: "Nothing runs, because goHome comes before start", why: "The order of definitions doesn't matter." }
+    answer: C
+    verify: none
+
+  - id: u1.l5.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          dropTwo();
+          move();
+          move();
+          dropTwo();
+      }
+
+      function dropTwo() {
+          putBall();
+          putBall();
+      }
+    choices:
+      A:
+        world: |
+          2 . 2 >
+        why: "Karel moves twice, so she's on the third square, not the fourth."
+      B:
+        world: |
+          2 >2 . .
+        why: "There are two moves between the dropTwo calls, not one."
+      C:
+        world: |
+          . 2 . >2
+        why: "dropTwo is called before Karel moves, so the first two balls go on the starting square."
+      D:
+        world: |
+          2 . >2 .
+        why: "Correct. Two balls on the first square, two moves, two balls on the third square."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l5.q4
+    difficulty: analysis
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: Which start function reads most like a story?
+    choices:
+      A:
+        code: |
+          function start() {
+              move();
+              turnLeft();
+              move();
+              takeBall();
+              takeBall();
+          }
+        why: "This works, but a reader has to trace every command to figure out what it's for."
+      B:
+        code: |
+          function start() {
+              goToPile();
+              pickUpPile();
+              comeBackToStart();
+          }
+        why: "Correct. Each call names a step, so anyone can read what the program does."
+      C:
+        code: |
+          function start() {
+              doIt();
+              stuff();
+              thing2();
+          }
+        why: "These names don't say what each step does."
+      D:
+        code: |
+          function start() {
+              solveEverything();
+          }
+        why: "One giant function hides the steps instead of showing them."
+    answer: B
+    verify: none
+
+  - id: u1.l5.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.12"
+    prompt: "A program has a start function and a function named climb. Which **two** statements are true?"
+    choices:
+      A: { text: "climb runs automatically when the program starts.", why: "Only start runs automatically." }
+      B: { text: "climb runs only when it's called, for example from start.", why: "Correct. A function runs when something calls it." }
+      C: { text: "start is called automatically when you click Run.", why: "Correct. That's what makes it special." }
+      D: { text: "climb must be defined above start in the file.", why: "Functions can be defined in any order." }
+    answer: [B, C]
+    verify: none

@@ -1,0 +1,267 @@
+id: "1.13"
+number: "1.13"
+title: While Loops
+blurb: Repeating as long as a condition is true, infinite loops, and AP REPEAT UNTIL.
+bigIdeas: [AAP]
+ced: ["3.8"]
+
+summary: |
+  - A for loop is great when you know how many times to repeat. But how many moves does it take to reach a wall in a world you haven't seen?
+  - A **while loop** repeats its block **as long as** its condition is true:
+    ```
+    while (frontIsClear()) {
+        move();
+    }
+    ```
+    This reaches the wall in any size world.
+  - The condition is checked **before every pass**. When it's false, the loop ends and the program moves on.
+  - Something in the loop has to make the condition false eventually. If nothing does, you get an **infinite loop** that never stops.
+  - **For or while?** Use a for loop when you know the count. Use a while loop when you don't know how many times, but you know when to stop.
+  - The AP exam uses `REPEAT UNTIL (condition)`, which stops when the condition becomes **true**. So `while (frontIsClear())` becomes `REPEAT UNTIL (NOT CAN_MOVE(forward))`.
+
+terms:
+  - term: While loop
+    def: A loop that repeats its block as long as its condition is true, checking the condition before each pass.
+    ap: "`REPEAT UNTIL (condition)`, which stops when the condition is true"
+  - term: Infinite loop
+    def: A loop whose condition never becomes false, so it never stops.
+  - term: REPEAT UNTIL
+    def: The AP loop that repeats until its condition becomes true. It's the opposite of while.
+
+examples:
+  - title: To the wall, in any size world
+    intro: The same code works whether the world is 3 squares wide or 30.
+    world: |
+      . . . . .
+      > . . . .
+    js: |
+      while (frontIsClear()) {
+          move();
+      }
+      turnLeft();
+    jsLang: karel
+    ap: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ROTATE_LEFT()
+    endWorld: |
+      . . . . .
+      . . . . ^
+    explain: "Karel keeps moving while the front is clear. The robot keeps moving until it can't. Both stop at the last square and turn to face up."
+  - title: Picking up a whole pile
+    intro: Karel doesn't know how many balls are in the pile, so a while loop fits.
+    world: |
+      >4 .
+    who: Karel
+    js: |
+      while (ballsPresent()) {
+          takeBall();
+      }
+    jsLang: karel
+    endWorld: |
+      > .
+    explain: "Each pass takes one ball. After the fourth, ballsPresent() is false and the loop stops."
+
+misconceptions:
+  - wrong: "A while loop always runs at least once."
+    right: "The condition is checked first. If it's false at the start, the loop body never runs."
+  - wrong: "`REPEAT UNTIL (CAN_MOVE(forward))` is the AP version of `while (frontIsClear())`."
+    right: "REPEAT UNTIL stops when its condition is true, so you flip the condition: `REPEAT UNTIL (NOT CAN_MOVE(forward))`."
+  - wrong: "An infinite loop means the computer is broken."
+    right: "It means nothing in the loop ever makes the condition false, like `while (ballsPresent()) { turnLeft(); }`."
+
+check:
+  - id: u1.l13.c1
+    prompt: "Which loop fits best when Karel must move to a wall in worlds of different sizes?"
+    choices:
+      A: { text: "A for loop", why: "A for loop needs to know the count ahead of time." }
+      B: { text: "A while loop", why: "Right. It repeats until the front is no longer clear." }
+    answer: B
+  - id: u1.l13.c2
+    prompt: "`REPEAT UNTIL (NOT CAN_MOVE(forward))` stops when..."
+    choices:
+      A: { text: "the robot can't move forward", why: "Right. That's when NOT CAN_MOVE(forward) becomes true." }
+      B: { text: "the robot can move forward", why: "It keeps going while it can move, and stops when it can't." }
+    answer: A
+
+quiz:
+  - id: u1.l13.q1
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: When is a while loop a better choice than a for loop?
+    choices:
+      A: { text: "When you know exactly how many times to repeat", why: "That's when a for loop fits best." }
+      B: { text: "Never; for loops can do everything while loops can", why: "A for loop needs a count. A while loop handles unknown counts naturally." }
+      C: { text: "When there's no condition to check", why: "A while loop is built around a condition." }
+      D: { text: "When you don't know how many times to repeat, but you know when to stop", why: "Correct. Like moving until you reach a wall." }
+    answer: D
+    verify: none
+
+  - id: u1.l13.q2
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. A number shows how many balls are on a square. Which world shows the result?"
+    world: |
+      >3 2 . 1
+    worldCaption: Starting world
+    code: |
+      while (ballsPresent()) {
+          takeBall();
+      }
+      move();
+      while (ballsPresent()) {
+          takeBall();
+      }
+    choices:
+      A:
+        world: |
+          . >1 . 1
+        why: "The second while loop keeps going until the square is empty, so both balls are taken."
+      B:
+        world: |
+          . > . 1
+        why: "Correct. The first loop empties the first square, Karel moves once, and the second loop empties the second square."
+      C:
+        world: |
+          2 >1 . 1
+        why: "Each while loop keeps taking balls until none are left, not just one."
+      D:
+        world: |
+          . > . .
+        why: "Karel moves only once, so she never reaches the ball on the last square."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u1.l13.q3
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts facing right. Dark squares are blocked. Where does it end up?"
+    world: |
+      . . . .
+      . . . .
+      > . # .
+    worldCaption: Starting position
+    code: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ROTATE_LEFT()
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+    choices:
+      A:
+        world: |
+          . ^ . .
+          . . . .
+          . . # .
+        why: "Correct. It moves right until the blocked square stops it, turns to face up, and moves up until the top edge stops it."
+      B:
+        world: |
+          . . . .
+          . ^ . .
+          . . # .
+        why: "The second loop keeps moving until the robot can't move, so it goes all the way to the top row."
+      C:
+        world: |
+          . . . ^
+          . . . .
+          . . # .
+        why: "The robot can't pass the blocked square, so it never reaches the last column."
+      D:
+        world: |
+          ^ . . .
+          . . . .
+          . . # .
+        why: "The first loop moves the robot one square right before the blocked square stops it."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.l13.q4
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: "Karel starts on a square with balls, facing east, with an open square ahead of her. Which loop never ends?"
+    choices:
+      A:
+        code: |
+          while (ballsPresent()) {
+              takeBall();
+          }
+        why: "Each pass takes a ball, so the balls run out and the loop ends."
+      B:
+        code: |
+          while (frontIsClear()) {
+              move();
+          }
+        why: "Each move brings Karel closer to the wall, so the front stops being clear."
+      C:
+        code: |
+          while (ballsPresent()) {
+              turnLeft();
+          }
+        why: "Correct. Turning doesn't change the balls, so ballsPresent() stays true forever."
+      D:
+        code: |
+          for (var i = 0; i < 3; i++) {
+              putBall();
+          }
+        why: "A for loop with a counter always ends. This one runs 3 times."
+    answer: C
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runKarel(choices[L].code, '>2 . .').timedOut));
+
+  - id: u1.l13.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: robot
+    prompt: "The robot faces right in this world. Which **two** code segments move it forward until the next square is blocked, without ever trying to move into a blocked square?"
+    world: |
+      > . . # .
+    worldCaption: Starting position
+    choices:
+      A:
+        code: |
+          REPEAT UNTIL (CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+        why: "The robot can move at the start, so the condition is already true and it never moves."
+      B:
+        code: |
+          REPEAT UNTIL (NOT CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+        why: "Correct. It keeps moving until the square ahead is blocked."
+      C:
+        code: |
+          REPEAT 10 TIMES
+          {
+             IF (CAN_MOVE(forward))
+             {
+                MOVE_FORWARD()
+             }
+          }
+        why: "Correct. It checks before every move, so once it reaches the blocked square it just stops moving. The world is only 5 squares wide, so 10 passes is plenty."
+      D:
+        code: |
+          REPEAT 4 TIMES
+          {
+             MOVE_FORWARD()
+          }
+        why: "The third move tries to enter the blocked square, so the program ends there."
+    answer: [B, C]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, q.world); return !r.error && !r.halted && !r.timedOut && r.api.world.robot.c === 2; }));

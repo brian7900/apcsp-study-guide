@@ -1,0 +1,217 @@
+id: "1.2"
+number: "1.2"
+title: More Basic Karel
+blurb: Karel's world of streets and avenues, directions, walls, and debugging.
+bigIdeas: [AAP, CRD]
+ced: ["3.3", "1.4"]
+
+summary: |
+  - A **computer** is an electronic device that stores and processes data. **Computing** is using it. **Programming** is writing a series of instructions for it.
+  - Karel's world is a grid. **Rows are streets**, numbered from the bottom. **Columns are avenues**, numbered from the left. The bottom-left corner is 1st street and 1st avenue.
+  - **Walls** block Karel, and the edge of the world counts as a wall.
+  - Karel faces one of four directions: **north** (up), **east** (right), **south** (down) or **west** (left). She usually starts facing east.
+  - `turnLeft();` turns counterclockwise: east → north → west → south → east.
+  - A mistake in a program is a **bug**. Finding and fixing it is **debugging**.
+
+terms:
+  - term: Street
+    def: A row in Karel's world. Streets are numbered from the bottom, starting at 1.
+  - term: Avenue
+    def: A column in Karel's world. Avenues are numbered from the left, starting at 1.
+  - term: Bug
+    def: A mistake in a program that makes it crash or behave in a way you didn't intend.
+  - term: Debugging
+    def: Finding and fixing the mistakes (bugs) in a program.
+    short: Finding and fixing mistakes in code.
+
+examples:
+  - title: Build a tower
+    intro: Karel builds a tower of three balls and ends up on top of it, facing east. Without a turnRight command, she turns left three times.
+    world: |
+      . .
+      . .
+      . .
+      > .
+    who: Karel
+    js: |
+      move();
+      turnLeft();
+      putBall();
+      move();
+      putBall();
+      move();
+      putBall();
+      move();
+      turnLeft();
+      turnLeft();
+      turnLeft();
+    jsLang: karel
+    endWorld: |
+      . >
+      . 1
+      . 1
+      . 1
+    explain: "After the first move, Karel turns to face north and alternates putBall and move up the column. Three left turns take her from north to west to south to east."
+
+misconceptions:
+  - wrong: "Streets go up and down, like columns."
+    right: "Streets are the rows (left to right). Avenues are the columns (up and down)."
+  - wrong: "Karel can walk off the edge of the world."
+    right: "The edge of the world is a wall. Moving into it makes Karel crash."
+  - wrong: "A program with a bug is ruined and has to be started over."
+    right: "Bugs are normal, even for professionals. Debugging means finding the one line that's wrong and fixing it."
+
+check:
+  - id: u1.l2.c1
+    prompt: What is debugging?
+    choices:
+      A: { text: "Finding and fixing mistakes in a program", why: "Right. A mistake is a bug, and fixing it is debugging." }
+      B: { text: "Writing a brand-new program", why: "That's programming. Debugging is fixing what's broken." }
+    answer: A
+  - id: u1.l2.c2
+    prompt: Karel faces east and turns left once. Which way does she face?
+    choices:
+      A: { text: "North", why: "Right. Turning left from east points her up." }
+      B: { text: "South", why: "That's a right turn from east." }
+    answer: A
+
+quiz:
+  - id: u1.l2.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.3"
+    prompt: In Karel's world, what is a street?
+    choices:
+      A: { text: "A column", why: "Columns are avenues." }
+      B: { text: "A row", why: "Correct. Streets run left to right and are numbered from the bottom." }
+      C: { text: "A wall", why: "Walls block Karel. Streets are rows she can travel along." }
+      D: { text: "A pile of balls", why: "Balls sit on squares. A street is a whole row." }
+    answer: B
+    verify: none
+
+  - id: u1.l2.q2
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel is facing north. Which way is she facing after `turnLeft();`?"
+    choices:
+      A: { text: "West", why: "Correct. Turning left goes counterclockwise: north to west." }
+      B: { text: "East", why: "East is a right turn from north." }
+      C: { text: "South", why: "That would take two left turns." }
+      D: { text: "North", why: "turnLeft always changes her direction by 90°." }
+    answer: A
+    verify:
+      program: |
+        const r = runKarel('turnLeft();', '^ .');
+        answerByText({ N: 'North', E: 'East', S: 'South', W: 'West' }[r.api.world.robot.dir]);
+
+  - id: u1.l2.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel starts in the bottom-left corner, facing east. Which world shows where she ends up?"
+    world: |
+      . . .
+      . . .
+      > . .
+    worldCaption: Starting world
+    code: |
+      turnLeft();
+      move();
+      move();
+      turnLeft();
+      turnLeft();
+      turnLeft();
+      move();
+    choices:
+      A:
+        world: |
+          . . .
+          . > .
+          . . .
+        why: "Karel moves up twice before she turns, so she's in the top row when she moves east."
+      B:
+        world: |
+          ^ . .
+          . . .
+          . . .
+        why: "After reaching the top, she turns three times (to face east) and moves once more."
+      C:
+        world: |
+          . . .
+          . . .
+          . . >
+        why: "She goes up the left side first, then one square to the right along the top."
+      D:
+        world: |
+          . > .
+          . . .
+          . . .
+        why: "Correct. She faces north, moves up two rows, turns left three times to face east, and moves one square right."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l2.q4
+    difficulty: analysis
+    type: single
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel starts on 1st street and 1st avenue (the bottom-left corner), facing east. After `move(); move(); turnLeft(); move();`, where is she?"
+    choices:
+      A: { text: "3rd street, 2nd avenue", why: "Streets and avenues are swapped. She moved right twice (avenues) and up once (streets)." }
+      B: { text: "2nd street, 2nd avenue", why: "She moves right twice, not once, so she's on 3rd avenue." }
+      C: { text: "2nd street, 3rd avenue", why: "Correct. Two moves east put her on 3rd avenue, and one move north puts her on 2nd street." }
+      D: { text: "1st street, 3rd avenue", why: "After turning left she moves once more, up to 2nd street." }
+    answer: C
+    verify:
+      program: |
+        const r = runKarel('move(); move(); turnLeft(); move();', '. . . .\n. . . .\n. . . .\n> . . .');
+        if (r.error) throw r.error;
+        const rows = r.api.world.cells.length, { r: row, c: col } = r.api.world.robot;
+        const nth = n => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
+        answerByText(nth(rows - row) + ' street, ' + nth(col + 1) + ' avenue');
+
+  - id: u1.l2.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel starts in the bottom-left corner of this empty world, facing east. Which **two** programs make her crash?"
+    world: |
+      . . .
+      . . .
+      > . .
+    worldCaption: Starting world
+    choices:
+      A:
+        code: |
+          turnLeft();
+          move();
+          move();
+          move();
+        why: "Correct. The world is only 3 rows tall. After two moves north she's at the top, so the third move hits the edge."
+      B:
+        code: |
+          move();
+          move();
+        why: "Two moves east take her to the right edge without going past it."
+      C:
+        code: |
+          turnLeft();
+          turnLeft();
+          move();
+        why: "Correct. Two left turns point her west, and she's already at the left edge."
+      D:
+        code: |
+          turnLeft();
+          move();
+          move();
+        why: "Two moves north take her to the top row, which is still inside the world."
+    answer: [A, C]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runKarel(choices[L].code, q.world); return r.error && /crashed/.test(r.error.message); }));

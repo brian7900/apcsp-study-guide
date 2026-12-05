@@ -1,0 +1,188 @@
+id: "1.15"
+number: "1.15"
+title: Debugging Strategies and Indenting Code
+blurb: Syntax, runtime and logic errors, reading error messages, and indenting so structure shows.
+bigIdeas: [CRD]
+ced: ["1.4"]
+
+summary: |
+  - Debugging takes two habits:
+    - **Attention to detail.** Tiny typos break code: a lowercase letter, a missing `)` or `}`, or a misspelled name.
+    - **Questioning assumptions.** The computer does exactly what you told it to. If the result is wrong, something you were sure of probably isn't true.
+  - Three kinds of errors:
+    - **Syntax error:** the code breaks the language's rules, such as a missing brace, so the program can't run.
+    - **Runtime error:** the program starts but crashes while running, such as "Karel crashed into a wall."
+    - **Logic error:** the program runs without any message, but the result isn't what you wanted.
+  - Error messages help. Look for a **line number**, a **function name**, or a hint. A misspelled command like `turnRigth();` stops the program with a "not defined" message.
+  - Strategies that work:
+    - reread the problem;
+    - check your pre- and postconditions;
+    - trace the code by hand;
+    - explain it line by line to a partner, or to a rubber duck;
+    - comment out code to find the broken part.
+  - **Indent** everything inside a function, loop, if or else one level further in. Indenting shows the structure and makes a missing brace easy to spot.
+
+terms:
+  - term: Runtime error
+    def: An error that happens while the program is running and makes it crash, such as Karel crashing into a wall.
+    short: The program starts, then crashes while running.
+  - term: Error message
+    def: A message the computer shows when a program can't run or crashes. It often names the line or function where the problem is.
+  - term: Indentation
+    def: Spaces at the start of a line that show which function, loop or if statement the line belongs to.
+
+examples:
+  - title: Fixing a crash
+    intro: |
+      This program was meant to build a tower of 3 balls in a column 3 squares tall, but Karel crashed into the top wall:
+      ```
+      turnLeft();
+      for (var i = 0; i < 3; i++) {
+          putBall();
+          move();
+      }
+      ```
+      Tracing it shows the problem: after the third ball, Karel still moves. The fixed version puts the last ball down outside the loop.
+    world: |
+      .
+      .
+      >
+    who: Karel
+    js: |
+      function start() {
+          turnLeft();
+          for (var i = 0; i < 2; i++) {
+              putBall();
+              move();
+          }
+          putBall();
+      }
+    jsLang: karel
+    endWorld: |
+      ^1
+      1
+      1
+    explain: "Three balls but only two moves: the loop does put-and-move twice, then one last putBall finishes the tower without moving into the wall."
+  - title: Indentation shows the structure
+    intro: Each level of indenting is one level deeper inside a function, loop or if.
+    js: |
+      function start() {
+          while (frontIsClear()) {
+              if (ballsPresent()) {
+                  takeBall();
+              }
+              move();
+          }
+      }
+    jsLang: karel
+    explain: "`takeBall();` is inside the if, which is inside the while, which is inside start. `move();` lines up with the if, so it's inside the loop but not inside the if. Each closing brace lines up with the line that opened it."
+
+misconceptions:
+  - wrong: "No error message means no bugs."
+    right: "Logic errors don't produce messages. Check the result against what the problem asks for."
+  - wrong: "The computer must have made a mistake."
+    right: "Computers follow instructions exactly. The bug is almost always in an assumption we made."
+  - wrong: "Indenting changes what the code does."
+    right: "In JavaScript, the braces decide the structure. Indenting is for people, so they can see that structure at a glance."
+
+check:
+  - id: u1.l15.c1
+    prompt: "A program runs with no error message, but Karel ends in the wrong spot. What kind of error is it?"
+    choices:
+      A: { text: "A logic error", why: "Right. It runs, but it doesn't do what you meant." }
+      B: { text: "A syntax error", why: "A syntax error stops the program from running at all." }
+    answer: A
+  - id: u1.l15.c2
+    prompt: What does indenting code do?
+    choices:
+      A: { text: "Changes the order the code runs in", why: "Indenting doesn't change what the code does." }
+      B: { text: "Shows people which lines are inside which function, loop or if", why: "Right. It makes the structure easy to see." }
+    answer: B
+
+quiz:
+  - id: u1.l15.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "1.4"
+    prompt: "Karel stops with the message \"Karel crashed into a wall.\" What kind of error is this?"
+    choices:
+      A: { text: "A syntax error", why: "The program did start running, so its syntax was fine." }
+      B: { text: "A runtime error", why: "Correct. The program crashed while it was running." }
+      C: { text: "A logic error", why: "A logic error doesn't stop the program or show a message." }
+      D: { text: "It isn't an error", why: "A crash is definitely an error." }
+    answer: B
+    verify: none
+
+  - id: u1.l15.q2
+    difficulty: application
+    type: single
+    lang: none
+    ced: "1.4"
+    prompt: A program is missing a closing `}`. What happens when you try to run it?
+    choices:
+      A: { text: "It runs, but Karel goes the wrong way", why: "That's a logic error. A missing brace stops the program from running at all." }
+      B: { text: "Karel crashes into a wall halfway through", why: "That's a runtime error. This program can't even start." }
+      C: { text: "It runs normally", why: "Missing braces break the rules of the language." }
+      D: { text: "It can't run at all, because it has a syntax error", why: "Correct. The computer can't make sense of code that breaks the rules." }
+    answer: D
+    verify: none
+
+  - id: u1.l15.q3
+    difficulty: analysis
+    type: single
+    lang: karel
+    ced: "1.4"
+    prompt: "This Super Karel program should leave Karel on top of a 2-ball tower, facing east. Instead she ends up facing west. Which change fixes it?"
+    code: |
+      function start() {
+          turnLeft();
+          putBall();
+          move();
+          putBall();
+          turnLeft();
+      }
+    choices:
+      A: { text: "Line 6: change `turnLeft();` to `turnRight();`", why: "Correct. Karel faces north on top of the tower, and turning right faces her east." }
+      B: { text: "Line 2: change `turnLeft();` to `turnRight();`", why: "Then Karel faces south at the start and builds downward, into the wall." }
+      C: { text: "Line 3: change `putBall();` to `takeBall();`", why: "The square starts empty, so takeBall would crash." }
+      D: { text: "Line 4: change `move();` to `turnAround();`", why: "Then both balls go on the same square and Karel never climbs." }
+    answer: A
+    verify:
+      program: |
+        const lines = q.code.split('\n');
+        const fixes = { A: [5, 'turnRight();'], B: [1, 'turnRight();'], C: [2, 'takeBall();'], D: [3, 'turnAround();'] };
+        answer(Object.keys(fixes).filter(L => {
+          const c = lines.slice(); const [n, cmd] = fixes[L]; c[n] = '    ' + cmd;
+          const r = runKarel(c.join('\n'), '.\n>');
+          const w = r.api.world;
+          return !r.error && w.robot.dir === 'E' && w.robot.r === 0 && w.cells[0][0].balls === 1 && w.cells[1][0].balls === 1;
+        }));
+
+  - id: u1.l15.q4
+    difficulty: application
+    type: single
+    lang: none
+    ced: "1.4"
+    prompt: "Your program runs with no error message, but Karel builds the tower one square too far to the left. What kind of error is it, and what's a good first step?"
+    choices:
+      A: { text: "A syntax error; look for a missing brace", why: "With a syntax error, the program wouldn't run at all." }
+      B: { text: "A runtime error; read the error message", why: "There's no crash and no message, so it isn't a runtime error." }
+      C: { text: "A logic error; trace the code by hand and question your assumptions", why: "Correct. The code runs, so the bug is in the steps themselves." }
+      D: { text: "No error; the program is fine", why: "It doesn't do what it's supposed to, so it has a bug." }
+    answer: C
+    verify: none
+
+  - id: u1.l15.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "1.4"
+    prompt: "Which **two** are good debugging strategies?"
+    choices:
+      A: { text: "Explain your code line by line to a partner, or to a rubber duck", why: "Correct. Saying each step out loud often reveals the one that's wrong." }
+      B: { text: "Change random lines until it works", why: "Random changes can add new bugs and don't teach you what was wrong." }
+      C: { text: "Delete the whole program and start over at the first bug", why: "Most bugs are small. Find the one line instead of losing your work." }
+      D: { text: "Read the error message for a line number or function name", why: "Correct. It often points right at the problem." }
+    answer: [A, D]
+    verify: none

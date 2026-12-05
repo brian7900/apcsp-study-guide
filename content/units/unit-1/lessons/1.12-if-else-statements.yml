@@ -1,0 +1,272 @@
+id: "1.12"
+number: "1.12"
+title: If/Else Statements
+blurb: Running one block or the other, handling different worlds, and the two-ifs logic error.
+bigIdeas: [AAP]
+ced: ["3.6"]
+
+summary: |
+  - An **if/else statement** runs one block when the condition is true and the other block when it's false. Every time, **exactly one** block runs.
+    ```
+    if (frontIsClear()) {
+        move();
+    } else {
+        turnLeft();
+    }
+    ```
+  - If and if/else statements let Karel handle different kinds of worlds. Instead of solving one specific world, your program can solve a **general** problem.
+  - Watch out for a logic error: two separate if statements are **both** checked, so both can run. If you mean "one or the other," use if/else.
+  - AP pseudocode writes it `IF (condition) { ... } ELSE { ... }`.
+
+terms:
+  - term: If/else statement
+    def: A control structure that runs one block of code when the condition is true and a different block when it's false. Exactly one block runs.
+    ap: "`IF (condition) { ... } ELSE { ... }`"
+  - term: General solution
+    def: A program that works for many different worlds or inputs, not just one specific case.
+
+examples:
+  - title: One or the other
+    intro: On each square, Karel either takes a ball or puts one down, never both.
+    world: |
+      >1 .
+    who: Karel
+    js: |
+      function start() {
+          if (ballsPresent()) {
+              takeBall();
+          } else {
+              putBall();
+          }
+          move();
+          if (ballsPresent()) {
+              takeBall();
+          } else {
+              putBall();
+          }
+      }
+    jsLang: karel
+    endWorld: |
+      . >1
+    explain: "The first square has a ball, so Karel takes it. The second square is empty, so the else runs and she puts a ball down."
+  - title: The two-ifs logic error
+    intro: "This looks like it does the same thing, but the two ifs are checked separately."
+    world: |
+      >1
+    who: Karel
+    js: |
+      if (ballsPresent()) {
+          takeBall();
+      }
+      if (noBallsPresent()) {
+          putBall();
+      }
+    jsLang: karel
+    endWorld: |
+      >1
+    explain: "Karel takes the ball. Now the square is empty, so the second if is true too, and she puts a ball right back. Nothing changes. An if/else would run only one of the two blocks."
+  - title: If/else for the AP robot
+    intro: When the way ahead is blocked, the ELSE block runs.
+    world: |
+      > #
+    js: |
+      if (frontIsClear()) {
+          move();
+      } else {
+          turnLeft();
+      }
+    jsLang: karel
+    ap: |
+      IF (CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ELSE
+      {
+         ROTATE_LEFT()
+      }
+    endWorld: |
+      ^ #
+    explain: "The square ahead is blocked, so the condition is false and the robot turns left instead of moving."
+
+misconceptions:
+  - wrong: "Two if statements in a row work the same as an if/else."
+    right: "Separate ifs are each checked, so both can run. An if/else always runs exactly one block."
+  - wrong: "The else needs its own condition."
+    right: "else has no condition. It runs whenever the if's condition is false."
+  - wrong: "An if/else might run neither block."
+    right: "The condition is either true or false, so one of the blocks always runs."
+
+check:
+  - id: u1.l12.c1
+    prompt: When does the else block run?
+    choices:
+      A: { text: "When the if's condition is false", why: "Right. Otherwise the if block runs." }
+      B: { text: "After the if block, every time", why: "Only one of the two blocks runs." }
+    answer: A
+  - id: u1.l12.c2
+    prompt: "Two separate if statements both have true conditions. How many of their blocks run?"
+    choices:
+      A: { text: "One", why: "That's an if/else. Separate ifs are each checked on their own." }
+      B: { text: "Both", why: "Right. That's why separate ifs can cause logic errors." }
+    answer: B
+
+quiz:
+  - id: u1.l12.q1
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Each time an if/else statement runs, how many of its blocks run?
+    choices:
+      A: { text: "Exactly one", why: "Correct. The if block when the condition is true, otherwise the else block." }
+      B: { text: "Both", why: "Only one block runs. Two separate ifs can both run." }
+      C: { text: "None or one", why: "The condition is always true or false, so one block always runs." }
+      D: { text: "It depends on how many conditions are true", why: "An if/else has one condition and always runs exactly one block." }
+    answer: A
+    verify: none
+
+  - id: u1.l12.q2
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      >1 . 2
+    worldCaption: Starting world
+    code: |
+      for (var i = 0; i < 2; i++) {
+          if (ballsPresent()) {
+              takeBall();
+          } else {
+              putBall();
+          }
+          move();
+      }
+    choices:
+      A:
+        world: |
+          . . >2
+        why: "The second square starts empty, so the else runs there and Karel puts a ball down."
+      B:
+        world: |
+          1 1 >2
+        why: "The first square has a ball, so Karel takes it instead of adding one."
+      C:
+        world: |
+          . 1 >2
+        why: "Correct. She takes the ball on square 1, puts one on empty square 2, and ends on square 3."
+      D:
+        world: |
+          . 1 >1
+        why: "The loop runs only twice, so Karel never touches the balls on the third square."
+    answer: C
+    verify:
+      expect: world
+
+  - id: u1.l12.q3
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts facing right. Dark squares are blocked. Where does it end up?"
+    world: |
+      . . .
+      > # .
+    worldCaption: Starting position
+    code: |
+      IF (CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ELSE
+      {
+         ROTATE_LEFT()
+         MOVE_FORWARD()
+      }
+    choices:
+      A:
+        world: |
+          . . .
+          > # .
+        why: "The square ahead is blocked, so the ELSE block runs and the robot turns and moves."
+      B:
+        world: |
+          ^ . .
+          . # .
+        why: "Correct. It can't move forward, so it turns left to face up and moves up one square."
+      C:
+        world: |
+          . . .
+          ^ # .
+        why: "The ELSE block also has a MOVE_FORWARD, so the robot moves up after turning."
+      D:
+        world: |
+          . . .
+          . # >
+        why: "The robot can't pass through a blocked square."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u1.l12.q4
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: "Karel stands on a square with 1 ball. How many balls are on the square after this code runs?"
+    code: |
+      if (ballsPresent()) {
+          takeBall();
+      }
+      if (noBallsPresent()) {
+          putBall();
+      }
+    choices:
+      A: { text: "0", why: "After the take, the square is empty, so the second if is true and Karel puts a ball back." }
+      B: { text: "2", why: "Karel takes one ball before putting one down." }
+      C: { text: "None; Karel crashes", why: "There's a ball to take, so nothing goes wrong." }
+      D: { text: "1", why: "Correct. Both ifs run: she takes the ball, then the empty square makes the second if true." }
+    answer: D
+    verify:
+      program: |
+        const r = runKarel(q.code, '>1');
+        if (r.error) throw r.error;
+        answerByText(String(r.api.balls()));
+
+  - id: u1.l12.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    prompt: "Karel faces east, and the square ahead might or might not be blocked. Which **two** code segments always leave her facing north?"
+    choices:
+      A:
+        code: |
+          if (frontIsClear()) {
+              turnLeft();
+          } else {
+              turnLeft();
+          }
+        why: "Correct. Whichever block runs, she turns left once, from east to north."
+      B:
+        code: |
+          if (frontIsClear()) {
+              turnLeft();
+          }
+        why: "If the way ahead is blocked, nothing runs and she still faces east."
+      C:
+        code: |
+          if (frontIsBlocked()) {
+              turnLeft();
+          } else {
+              move();
+          }
+        why: "When the way is clear, she moves instead of turning, so she still faces east."
+      D:
+        code: |
+          if (frontIsClear()) {
+              move();
+          }
+          turnLeft();
+        why: "Correct. She might move, but the turnLeft after the if always runs."
+    answer: [A, D]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => ['> .', '> #'].every(w => { const r = runKarel(choices[L].code, w); return !r.error && r.api.world.robot.dir === 'N'; })));

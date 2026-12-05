@@ -1,0 +1,173 @@
+id: "1.16"
+number: "1.16"
+title: Karel Algorithms
+blurb: What an algorithm is, flowcharts, and the three building blocks of every algorithm.
+bigIdeas: [AAP]
+ced: ["3.9", "3.3"]
+
+summary: |
+  - An **algorithm** is a step-by-step set of instructions for solving a problem. Recipes, directions and programs are all algorithms.
+  - A **program** puts an algorithm into a form a computer can run. The same algorithm can be written in English, as a **flowchart**, in JavaScript or in AP pseudocode.
+  - Every algorithm can be built from just three building blocks:
+    - **Sequencing:** doing steps in order. `move(); turnLeft();`
+    - **Selection:** using a condition to decide which steps to do. `if (ballsPresent()) { takeBall(); } else { move(); }`
+    - **Iteration:** repeating steps a set number of times or until a condition is met. `for` and `while` loops.
+  - In a flowchart, boxes are steps, diamonds are yes-or-no questions, and arrows show the order.
+
+terms:
+  - term: Algorithm
+    def: A step-by-step set of instructions for solving a problem or completing a task.
+    short: Step-by-step instructions that solve a problem.
+  - term: Sequencing
+    def: Running steps one after another, in the order they're written.
+  - term: Selection
+    def: Using a condition to decide which part of an algorithm runs. If and if/else statements are selection.
+  - term: Flowchart
+    def: A drawing of an algorithm, with boxes for steps, diamonds for yes-or-no questions, and arrows for the order.
+
+examples:
+  - title: One algorithm, two ways
+    intro: |
+      **In English:** Keep moving forward until you can't. Then turn left and move forward once.
+
+      **As AP pseudocode for the robot:**
+    world: |
+      . . *
+      > . .
+    ap: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ROTATE_LEFT()
+      MOVE_FORWARD()
+    endWorld: |
+      . . ^*
+      . . .
+    explain: "The loop is iteration, the moves and turn after it are sequencing, and the loop's check before each pass is the condition that decides when to stop. The robot finishes on the gray square."
+
+misconceptions:
+  - wrong: "An algorithm has to be written in code."
+    right: "An algorithm is the idea, the steps. Code is one way to write it down; English and flowcharts are others."
+  - wrong: "Selection and iteration are the same thing, because both use conditions."
+    right: "Selection chooses which steps run (once). Iteration repeats steps."
+  - wrong: "Complicated programs need more than three building blocks."
+    right: "Every algorithm, however complicated, can be built from sequencing, selection and iteration."
+
+check:
+  - id: u1.l16.c1
+    prompt: "`for (var i = 0; i < 3; i++) { move(); }` is an example of..."
+    choices:
+      A: { text: "iteration", why: "Right. It repeats a step." }
+      B: { text: "selection", why: "Selection chooses between steps. This repeats one." }
+    answer: A
+  - id: u1.l16.c2
+    prompt: In a flowchart, what does a diamond shape stand for?
+    choices:
+      A: { text: "A yes-or-no question", why: "Right. Its two arrows lead to different steps." }
+      B: { text: "The end of the program", why: "Diamonds are decisions." }
+    answer: A
+
+quiz:
+  - id: u1.l16.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.9"
+    prompt: What is an algorithm?
+    choices:
+      A: { text: "A programming language", why: "A language is one way to write an algorithm, not the algorithm itself." }
+      B: { text: "A kind of error", why: "An algorithm is a plan for solving a problem." }
+      C: { text: "A step-by-step set of instructions for solving a problem", why: "Correct. Recipes, directions and programs are all algorithms." }
+      D: { text: "The binary code a computer runs", why: "Binary is how the hardware runs programs. An algorithm is the set of steps." }
+    answer: C
+    verify: none
+
+  - id: u1.l16.q2
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.9"
+    prompt: "`if (ballsPresent()) { takeBall(); } else { putBall(); }` is an example of which building block?"
+    choices:
+      A: { text: "Selection", why: "Correct. A condition decides which step runs." }
+      B: { text: "Sequencing", why: "Sequencing is steps in order. This chooses between two steps." }
+      C: { text: "Iteration", why: "Nothing repeats here." }
+      D: { text: "Abstraction", why: "Abstraction is hiding details, not one of the three building blocks." }
+    answer: A
+    verify: none
+
+  - id: u1.l16.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.9"
+    prompt: "Which building block does `while (frontIsClear()) { move(); }` show?"
+    choices:
+      A: { text: "Sequencing", why: "The loop repeats a step, which is more than just doing steps in order." }
+      B: { text: "Selection", why: "The condition decides when to stop repeating. Repeating is iteration." }
+      C: { text: "Decomposition", why: "Decomposition is breaking a problem into parts." }
+      D: { text: "Iteration", why: "Correct. The loop repeats move until a condition is met." }
+    answer: D
+    verify: none
+
+  - id: u1.l16.q4
+    difficulty: application
+    type: single
+    lang: robot
+    ced: "3.8"
+    prompt: "The algorithm is: repeat 2 times: move forward twice, then rotate right. The robot starts in the top-left corner, facing right. Where does it end up?"
+    world: |
+      > . .
+      . . .
+      . . .
+    worldCaption: Starting position
+    code: |
+      REPEAT 2 TIMES
+      {
+         MOVE_FORWARD()
+         MOVE_FORWARD()
+         ROTATE_RIGHT()
+      }
+    choices:
+      A:
+        world: |
+          . . .
+          . . .
+          . . v
+        why: "On the second pass, the robot also rotates right at the end, so it faces left."
+      B:
+        world: |
+          . . .
+          . . .
+          . . <
+        why: "Correct. Pass 1 goes right two squares and turns to face down. Pass 2 goes down two squares and turns to face left."
+      C:
+        world: |
+          . . v
+          . . .
+          . . .
+        why: "The loop runs twice, so the robot also travels down two squares."
+      D:
+        world: |
+          . . .
+          . . .
+          < . .
+        why: "After moving down, the robot turns to face left but doesn't move again."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u1.l16.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.9"
+    prompt: "Which **two** statements about algorithms are true?"
+    choices:
+      A: { text: "An algorithm can only be written in a programming language.", why: "Algorithms can also be written in English or drawn as flowcharts." }
+      B: { text: "Every algorithm can be built from sequencing, selection and iteration.", why: "Correct. Those three building blocks are enough for any algorithm." }
+      C: { text: "The same algorithm can be written in English, as a flowchart, or in code.", why: "Correct. The steps stay the same; only the way they're written changes." }
+      D: { text: "The order of an algorithm's steps doesn't matter.", why: "Order matters. That's what sequencing is about." }
+    answer: [B, C]
+    verify: none

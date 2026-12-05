@@ -1,0 +1,489 @@
+# Unit 1 review quiz: Karel and the AP robot, mixing every lesson in the unit.
+questions:
+  - id: u1.r1
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . . . . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          for (var i = 0; i < 3; i++) {
+              putBall();
+              hop();
+          }
+      }
+
+      function hop() {
+          move();
+          move();
+      }
+    choices:
+      A:
+        world: |
+          1 . 1 . 1 . >
+        why: "Correct. Each pass puts a ball down and then hops two squares, three times."
+      B:
+        world: |
+          1 1 1 . . . >
+        why: "hop moves two squares, so the balls are two squares apart."
+      C:
+        world: |
+          . 1 . 1 . 1 >
+        why: "putBall comes before hop in each pass, so the first ball is on the starting square."
+      D:
+        world: |
+          1 . 1 . >1 . .
+        why: "The loop runs three times, not two, and Karel hops after the last ball too."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.r2
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts facing right. Dark squares are blocked. Where does it end up?"
+    world: |
+      . . .
+      > . #
+    worldCaption: Starting position
+    code: |
+      REPEAT 3 TIMES
+      {
+         IF (CAN_MOVE(forward))
+         {
+            MOVE_FORWARD()
+         }
+         ELSE
+         {
+            ROTATE_LEFT()
+         }
+      }
+    choices:
+      A:
+        world: |
+          . . .
+          . ^ #
+        why: "On the third pass the robot can move up, so it does."
+      B:
+        world: |
+          . ^ .
+          . . #
+        why: "Correct. Pass 1 moves right, pass 2 finds the block and turns left, pass 3 moves up."
+      C:
+        world: |
+          ^ . .
+          . . #
+        why: "The robot moves right on the first pass, before turning."
+      D:
+        world: |
+          . . .
+          . > #
+        why: "When the robot can't move, the ELSE turns it to face up, and the next pass moves it."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u1.r3
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: robot
+    codeLang: karel
+    prompt: Which AP code does the same thing as this Karel code?
+    code: |
+      while (frontIsClear()) {
+          move();
+      }
+      turnRight();
+    choices:
+      A:
+        code: |
+          REPEAT UNTIL (CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_RIGHT()
+        why: "REPEAT UNTIL stops when its condition is true. If the robot can move, it stops right away without moving."
+      B:
+        code: |
+          REPEAT UNTIL (NOT CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_LEFT()
+        why: "The loop is right, but the turn should be ROTATE_RIGHT."
+      C:
+        code: |
+          REPEAT UNTIL (NOT CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_RIGHT()
+        why: "Correct. It keeps moving until it can't, then turns right, just like the Karel code."
+      D:
+        code: |
+          IF (CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_RIGHT()
+        why: "An IF moves at most once. The while loop keeps going until the wall."
+    answer: C
+    verify:
+      program: |
+        const world = '. . . .\n> . . .';
+        const want = runKarel(q.code, world).api.text();
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, world); return !r.error && !r.halted && r.api.text() === want; }));
+
+  - id: u1.r4
+    ced: "3.3"
+    difficulty: recall
+    type: single
+    lang: karel
+    prompt: "Which of these is **not** one of basic Karel's four commands?"
+    choices:
+      A: { text: "`move();`", why: "move is one of the four." }
+      B: { text: "`takeBall();`", why: "takeBall is one of the four." }
+      C: { text: "`turnLeft();`", why: "turnLeft is one of the four." }
+      D: { text: "`turnRight();`", why: "Correct. Basic Karel can't turn right. You define it, or use Super Karel." }
+    answer: D
+    verify: none
+
+  - id: u1.r5
+    ced: "3.6"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      >1 . 1 .
+    worldCaption: Starting world
+    code: |
+      for (var i = 0; i < 3; i++) {
+          if (ballsPresent()) {
+              move();
+          } else {
+              putBall();
+              move();
+          }
+      }
+    choices:
+      A:
+        world: |
+          1 1 1 >
+        why: "Correct. Squares with a ball are skipped, and the empty second square gets a ball."
+      B:
+        world: |
+          . 1 . >
+        why: "When there's a ball, Karel just moves. She never takes any balls."
+      C:
+        world: |
+          1 1 1 >1
+        why: "The loop runs three times, so Karel never checks the last square."
+      D:
+        world: |
+          2 1 2 >
+        why: "Karel puts a ball down only where there isn't one already."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.r6
+    ced: "3.12"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Breaking a program into smaller functions, each with one job, is called..."
+    choices:
+      A: { text: "abstraction", why: "Abstraction is hiding details. Breaking a problem into parts is decomposition." }
+      B: { text: "iteration", why: "Iteration is repeating steps." }
+      C: { text: "decomposition", why: "Correct. Top-down design is one way to do it." }
+      D: { text: "debugging", why: "Debugging is finding and fixing mistakes." }
+    answer: C
+    verify: none
+
+  - id: u1.r7
+    ced: "3.3"
+    difficulty: analysis
+    type: selectTwo
+    lang: robot
+    prompt: "The robot starts in the bottom-right corner, facing up. Which **two** code segments move it to the gray square without trying to leave the grid or enter a blocked square?"
+    world: |
+      * . . .
+      . . # .
+      . . . ^
+    worldCaption: Starting position
+    choices:
+      A:
+        code: |
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          REPEAT 3 TIMES
+          {
+             MOVE_FORWARD()
+          }
+        why: "Correct. Up the right side to the top row, then left along the top to the gray square."
+      B:
+        code: |
+          ROTATE_LEFT()
+          REPEAT 3 TIMES
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_RIGHT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "Correct. Left along the bottom row, then up the left side to the gray square."
+      C:
+        code: |
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          ROTATE_RIGHT()
+          MOVE_FORWARD()
+        why: "After one move left, moving up runs into the blocked square, so the program ends."
+      D:
+        code: |
+          REPEAT 2 TIMES
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_RIGHT()
+          REPEAT 3 TIMES
+          {
+             MOVE_FORWARD()
+          }
+        why: "At the top, ROTATE_RIGHT points the robot off the right edge of the grid."
+    answer: [A, B]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, q.world); const { r: row, c } = r.api.world.robot; return !r.error && !r.halted && r.api.world.cells[row][c].goal; }));
+
+  - id: u1.r8
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left square of this world, facing east. Which program makes her crash?"
+    world: |
+      > . . . .
+    worldCaption: Starting world
+    choices:
+      A:
+        code: |
+          for (var i = 0; i < 4; i++) {
+              move();
+          }
+        why: "Four moves take Karel from the first square to the fifth, the last one, without crashing."
+      B:
+        code: |
+          while (frontIsClear()) {
+              move();
+          }
+        why: "The loop stops when the front is blocked, so Karel never moves into the wall."
+      C:
+        code: |
+          for (var i = 0; i <= 4; i++) {
+              move();
+          }
+        why: "Correct. `i <= 4` runs 5 times, but there are only 4 squares to move into."
+      D:
+        code: |
+          if (frontIsClear()) {
+              move();
+          }
+        why: "Karel moves only if the front is clear, and only once."
+    answer: C
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runKarel(choices[L].code, q.world); return r.error && /crashed/.test(r.error.message); }));
+
+  - id: u1.r9
+    ced: "3.13"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Calling `turnAround();` without thinking about the two `turnLeft();` calls inside it is an example of..."
+    choices:
+      A: { text: "procedural abstraction", why: "Correct. You use the function knowing what it does, not how." }
+      B: { text: "a logic error", why: "Nothing is wrong. This is how functions are meant to be used." }
+      C: { text: "sequencing", why: "Sequencing is running steps in order. Using a function without its details is abstraction." }
+      D: { text: "a postcondition", why: "A postcondition describes what's true after a function runs." }
+    answer: A
+    verify: none
+
+  - id: u1.r10
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          drop();
+          move();
+          drop();
+          drop();
+      }
+
+      function drop() {
+          putBall();
+          move();
+      }
+    choices:
+      A:
+        world: |
+          1 1 1 . >
+        why: "drop moves Karel after each ball, and start adds another move between the first two drops."
+      B:
+        world: |
+          1 . 1 1 >
+        why: "Correct. A ball on square 1, an extra move, then balls on squares 3 and 4."
+      C:
+        world: |
+          1 . 2 . >
+        why: "Each drop moves Karel after its ball, so the last two balls land on different squares."
+      D:
+        world: |
+          1 1 . 1 >
+        why: "The extra move in start comes after the first drop, so square 2 is skipped."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u1.r11
+    ced: "1.4"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Karel builds the right shape, but one row too low, and there's no error message. What kind of error is this?"
+    choices:
+      A: { text: "A syntax error", why: "A syntax error would stop the program from running." }
+      B: { text: "A runtime error", why: "Nothing crashed." }
+      C: { text: "It isn't an error", why: "The program doesn't do what it's supposed to, so it has a bug." }
+      D: { text: "A logic error", why: "Correct. It runs, but the steps aren't quite right." }
+    answer: D
+    verify: none
+
+  - id: u1.r12
+    ced: "3.3"
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts facing up. Which way is it facing after this code runs?"
+    code: |
+      REPEAT 3 TIMES
+      {
+         ROTATE_RIGHT()
+      }
+    choices:
+      A: { text: "Left", why: "Correct. Up, then right, then down, then left." }
+      B: { text: "Right", why: "That's after one turn. There are three." }
+      C: { text: "Down", why: "That's after two turns." }
+      D: { text: "Up", why: "It would take four turns to face up again." }
+    answer: A
+    verify:
+      program: |
+        const r = runRobot(q.code, '^ .');
+        answerByText({ N: 'Up', E: 'Right', S: 'Down', W: 'Left' }[r.api.world.robot.dir]);
+
+  - id: u1.r13
+    ced: "1.3"
+    difficulty: recall
+    type: single
+    lang: karel
+    prompt: Which line does the computer ignore?
+    choices:
+      A: { text: "`turnLeft();`", why: "That's a command. It runs." }
+      B: { text: "`// turn around here`", why: "Correct. Anything after // is a comment." }
+      C: { text: "`move();`", why: "That's a command. It runs." }
+      D: { text: "`function start() {`", why: "That starts the start function, which CodeHS calls." }
+    answer: B
+    verify: none
+
+  - id: u1.r14
+    ced: "3.9"
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: "Karel starts at the left end of a row, facing east. Which program picks up **every** ball in the row, for a row of any length, without crashing?"
+    choices:
+      A:
+        code: |
+          while (frontIsClear()) {
+              takeBall();
+              move();
+          }
+        why: "On a square with no ball, takeBall makes Karel crash."
+      B:
+        code: |
+          while (frontIsClear()) {
+              if (ballsPresent()) {
+                  takeBall();
+              }
+              move();
+          }
+        why: "The loop stops on the last square before checking it, so a ball there is left behind."
+      C:
+        code: |
+          while (frontIsClear()) {
+              if (ballsPresent()) {
+                  takeBall();
+              }
+              move();
+          }
+          if (ballsPresent()) {
+              takeBall();
+          }
+        why: "Correct. The loop handles every square but the last, and the final if handles the last one."
+      D:
+        code: |
+          for (var i = 0; i < 4; i++) {
+              if (ballsPresent()) {
+                  takeBall();
+              }
+              move();
+          }
+        why: "This only works for one row length. A shorter row makes Karel crash, and a longer one leaves balls behind."
+    answer: C
+    verify:
+      program: |
+        const worlds = ['>1 . 1 1', '>1 1', '> . 1 . . 1', '>1 . . . . . 1'];
+        answer(['A', 'B', 'C', 'D'].filter(L => worlds.every(w => { const r = runKarel(choices[L].code, w); return !r.error && r.api.world.cells.flat().every(c => c.balls === 0); })));
+
+  - id: u1.r15
+    ced: "3.12"
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    prompt: "Which **two** statements about functions in Karel are true?"
+    choices:
+      A: { text: "start runs automatically when you click Run.", why: "Correct." }
+      B: { text: "A function runs as soon as it's defined.", why: "A function runs only when it's called." }
+      C: { text: "A function can be called many times.", why: "Correct. Define once, call as often as you like." }
+      D: { text: "Every function must be defined above start.", why: "Functions can be defined in any order." }
+    answer: [A, C]
+    verify: none
+
+  - id: u1.r16
+    ced: "3.3"
+    difficulty: recall
+    type: single
+    lang: robot
+    prompt: "The AP robot is told to `MOVE_FORWARD()` into a blocked square. What happens?"
+    choices:
+      A: { text: "It moves anyway", why: "The robot can't enter a blocked square." }
+      B: { text: "It turns around", why: "The robot only turns when told to with ROTATE_LEFT or ROTATE_RIGHT." }
+      C: { text: "It skips that command and keeps going", why: "The program doesn't keep going. That's the AP rule." }
+      D: { text: "It stays where it is, and the program ends", why: "Correct. The same happens if it's told to move off the grid." }
+    answer: D
+    verify: none

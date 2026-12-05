@@ -1,0 +1,224 @@
+id: "1.3"
+number: "1.3"
+title: Karel Can't Turn Right
+blurb: Teaching Karel turnRight with a function, the function body, and syntax versus logic errors.
+bigIdeas: [AAP]
+ced: ["3.12", "3.13", "1.4"]
+
+summary: |
+  - Basic Karel only knows `turnLeft();`. But three left turns face the same way as one right turn.
+  - A **function** teaches Karel a new word. CodeHS calls it a function; the AP exam calls it a **procedure**.
+  - Define it once:
+    ```
+    function turnRight() {
+        turnLeft();
+        turnLeft();
+        turnLeft();
+    }
+    ```
+    `turnRight` is the name. Everything between the curly braces is the **function body**.
+  - Then **call** it whenever you need it: `turnRight();`. A call runs the body.
+  - A **syntax error** breaks the language's rules (a missing brace or semicolon), so the code can't run. A **logic error** runs fine but does the wrong thing.
+  - The AP robot has `ROTATE_RIGHT()` built in, so it doesn't need this function.
+
+terms:
+  - term: Function
+    def: A named set of commands that teaches Karel a new word. You define it once and call it whenever you need it.
+    ap: "`PROCEDURE name()`"
+  - term: Function body
+    def: The commands between a function's curly braces. They run each time the function is called.
+  - term: Function call
+    def: "A command that runs the code in a function, such as `turnRight();`."
+  - term: Syntax error
+    def: A mistake that breaks the rules of the language, such as a missing brace or semicolon, so the program can't run.
+  - term: Logic error
+    def: A mistake in the algorithm. The program runs, but it doesn't do what it's supposed to.
+    short: The program runs but does the wrong thing.
+
+examples:
+  - title: Defining and calling turnRight
+    intro: The definition teaches Karel the word. Nothing happens until the last two lines call it.
+    world: |
+      . .
+      > .
+    who: Karel
+    js: |
+      function turnRight() {
+          turnLeft();
+          turnLeft();
+          turnLeft();
+      }
+
+      turnLeft();
+      move();
+      turnRight();
+      move();
+    jsLang: karel
+    ap: |
+      ROTATE_LEFT()
+      MOVE_FORWARD()
+      ROTATE_RIGHT()
+      MOVE_FORWARD()
+    endWorld: |
+      . >
+      . .
+    explain: "Karel turns to face north, moves up, turns right (three lefts) to face east, and moves. The AP robot does the same with its built-in ROTATE_RIGHT."
+
+misconceptions:
+  - wrong: "Writing the turnRight function makes Karel turn right."
+    right: "The definition only teaches the word. Karel turns when the program calls `turnRight();`."
+  - wrong: "If the program runs without an error message, it's correct."
+    right: "A logic error runs without complaint but gives the wrong result. Check the ending world, not just whether it ran."
+  - wrong: "Two left turns make a right turn."
+    right: "Two lefts turn Karel around (180°). It takes three lefts to face right."
+
+check:
+  - id: u1.l3.c1
+    prompt: How many left turns face Karel the same way as one right turn?
+    choices:
+      A: { text: "2", why: "Two lefts turn her all the way around." }
+      B: { text: "3", why: "Right. Three quarter-turns to the left end up a quarter-turn to the right." }
+    answer: B
+  - id: u1.l3.c2
+    prompt: "After the turnRight function is defined, what makes Karel actually turn right?"
+    choices:
+      A: { text: "Calling it with `turnRight();`", why: "Right. A call runs the function body." }
+      B: { text: "Defining it a second time", why: "Defining it again doesn't run it, and a second definition isn't needed." }
+    answer: A
+
+quiz:
+  - id: u1.l3.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.12"
+    prompt: What does the AP exam call a function?
+    choices:
+      A: { text: "A loop", why: "A loop repeats code. A function is a named set of commands." }
+      B: { text: "A variable", why: "A variable stores a value." }
+      C: { text: "A procedure", why: "Correct. AP pseudocode defines functions with the word PROCEDURE." }
+      D: { text: "A command line", why: "That isn't an AP term for a function." }
+    answer: C
+    verify: none
+
+  - id: u1.l3.q2
+    difficulty: recall
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: In this definition, what is the function body?
+    code: |
+      function turnRight() {
+          turnLeft();
+          turnLeft();
+          turnLeft();
+      }
+    choices:
+      A: { text: "The three `turnLeft();` lines between the curly braces", why: "Correct. The body is everything inside the braces." }
+      B: { text: "The word `function`", why: "That word starts a definition. It's not the body." }
+      C: { text: "The name `turnRight`", why: "That's the function's name." }
+      D: { text: "The parentheses `()`", why: "The parentheses come after the name. The body is inside the braces." }
+    answer: A
+    verify: none
+
+  - id: u1.l3.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel starts in the bottom-left corner, facing east. Which world shows where she ends up?"
+    world: |
+      . . .
+      . . .
+      > . .
+    worldCaption: Starting world
+    code: |
+      function turnRight() {
+          turnLeft();
+          turnLeft();
+          turnLeft();
+      }
+
+      move();
+      turnLeft();
+      move();
+      turnRight();
+      move();
+    choices:
+      A:
+        world: |
+          . . .
+          . ^ .
+          . . .
+        why: "After moving up, Karel calls turnRight, which faces her east before the last move."
+      B:
+        world: |
+          . . .
+          < . .
+          . . .
+        why: "turnRight faces her east, not west, so the last move goes right."
+      C:
+        world: |
+          . . >
+          . . .
+          . . .
+        why: "Karel moves up only once, so she stays in the middle row."
+      D:
+        world: |
+          . . .
+          . . >
+          . . .
+        why: "Correct. Karel moves right, turns to face north and moves up, turns right to face east, and moves right."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l3.q4
+    difficulty: analysis
+    type: single
+    lang: none
+    ced: "1.4"
+    prompt: Which of these is a **logic error**?
+    choices:
+      A: { text: "Typing `turnleft();` with a lowercase l", why: "The computer stops with an error message because it doesn't know a command called turnleft. A logic error runs without any message." }
+      B: { text: "Karel builds her tower one square too far to the right, and the program runs with no error message", why: "Correct. The code runs, but the algorithm does the wrong thing." }
+      C: { text: "Forgetting the closing `}` of a function", why: "That's a syntax error. The program can't run at all." }
+      D: { text: "Leaving off the `()` after a command's name", why: "That breaks the rules for calling a command. A logic error follows the rules but gets the wrong result." }
+    answer: B
+    verify: none
+
+  - id: u1.l3.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel is facing east. Which **two** code segments leave her facing south?"
+    choices:
+      A:
+        code: |
+          turnLeft();
+        why: "One left turn from east faces north."
+      B:
+        code: |
+          turnLeft();
+          turnLeft();
+          turnLeft();
+        why: "Correct. East, north, west, south."
+      C:
+        code: |
+          turnLeft();
+          turnLeft();
+        why: "Two left turns from east face west."
+      D:
+        code: |
+          function turnRight() {
+              turnLeft();
+              turnLeft();
+              turnLeft();
+          }
+          turnRight();
+        why: "Correct. The function is defined and then called, so Karel turns left three times."
+    answer: [B, D]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runKarel(choices[L].code, '> .'); return !r.error && r.api.world.robot.dir === 'S'; }));

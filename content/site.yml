@@ -7,7 +7,7 @@ units:
   - id: 1
     title: Introduction to Programming with Karel the Dog
     folder: unit-1
-    ready: false
+    ready: true
   - id: 2
     title: Katas (Mojo Dojo Coding House)
     folder: unit-2

@@ -1,0 +1,239 @@
+id: "1.1"
+number: "1.1"
+title: Introduction to Karel
+blurb: Meet Karel the Dog and her four commands, and why code has to be exact.
+bigIdeas: [AAP]
+ced: ["3.3", "1.1"]
+
+summary: |
+  - Karel is a dog who listens to your commands. **Programming** is giving commands to a computer, a lot like giving commands to a dog.
+  - Karel lives in a grid world. She can move onto the dots and put down or pick up tennis balls.
+  - Karel knows exactly four commands:
+    - `move();` moves one square forward, in the direction she's facing.
+    - `turnLeft();` turns 90° to the left. She stays on the same square.
+    - `putBall();` puts one tennis ball on her square.
+    - `takeBall();` picks up one tennis ball from her square.
+  - Commands must be exact: no spaces, the same capital letters, and every command ends with `();`.
+  - Karel does exactly what you say, in order, top to bottom. If you tell her to move into a wall, she crashes.
+  - The AP exam has a robot that works the same way: `MOVE_FORWARD()` and `ROTATE_LEFT()`.
+
+terms:
+  - term: Karel
+    def: A dog who lives in a grid world and follows your commands. Programming Karel is how you learn to give a computer exact instructions.
+  - term: Command
+    def: "An instruction the computer knows how to do, such as `move();` or `putBall();`."
+  - term: Syntax
+    def: "The rules for how code must be written: spelling, capital letters, parentheses and semicolons."
+    short: The spelling and punctuation rules of a programming language.
+  - term: Program
+    def: A set of instructions, in order, that a computer carries out.
+
+examples:
+  - title: Karel's first program
+    intro: Karel starts on the left, facing east (to the right). Each command runs in order.
+    world: |
+      > . . .
+    who: Karel
+    js: |
+      move();
+      putBall();
+      move();
+      putBall();
+    jsLang: karel
+    endWorld: |
+      . 1 >1 .
+    explain: "Karel moves to the second square and puts a ball there, then moves to the third square and puts another ball down. She ends up standing on that second ball."
+  - title: The AP robot does the same thing
+    intro: "On the AP exam, the robot is a triangle that points the way it faces. `MOVE_FORWARD()` and `ROTATE_LEFT()` work like `move();` and `turnLeft();`."
+    world: |
+      . . .
+      > . .
+    js: |
+      move();
+      turnLeft();
+      move();
+    jsLang: karel
+    ap: |
+      MOVE_FORWARD()
+      ROTATE_LEFT()
+      MOVE_FORWARD()
+    endWorld: |
+      . ^ .
+      . . .
+    explain: "Both versions move one square right, turn to face up, and move up one square."
+
+misconceptions:
+  - wrong: "`Move();` or `turn left();` will work, because the computer knows what I mean."
+    right: "Computers follow syntax exactly. The command is `move();` with a lowercase m, and `turnLeft();` has no space and a capital L."
+  - wrong: "`turnLeft();` moves Karel one square to the left."
+    right: "It only turns her 90° to the left. She stays on the same square until she's told to move."
+  - wrong: "If Karel's path is blocked, she'll go around."
+    right: "Karel never decides anything on her own. Telling her to move into a wall makes her crash."
+
+check:
+  - id: u1.l1.c1
+    prompt: How many commands does basic Karel know?
+    choices:
+      A: { text: "4", why: "Right: move, turnLeft, putBall and takeBall." }
+      B: { text: "6", why: "Super Karel knows 6, later in the unit. Basic Karel knows 4." }
+      C: { text: "As many as she likes", why: "Karel knows only the commands she's been taught." }
+    answer: A
+  - id: u1.l1.c2
+    prompt: "What does `turnLeft();` do?"
+    choices:
+      A: { text: "Moves Karel one square to the left", why: "turnLeft doesn't move her at all." }
+      B: { text: "Turns Karel 90° to the left without moving", why: "Right. She faces a new direction on the same square." }
+    answer: B
+
+quiz:
+  - id: u1.l1.q1
+    difficulty: recall
+    type: single
+    lang: karel
+    ced: "1.1"
+    prompt: Which Karel command is written correctly?
+    choices:
+      A: { text: "`Move();`", why: "Capital letters matter. The command is spelled with a lowercase m." }
+      B: { text: "`move();`", why: "Correct. Lowercase, no spaces, and it ends with `();`." }
+      C: { text: "`move;`", why: "Without the parentheses, the command isn't actually called, so Karel doesn't move." }
+      D: { text: "`turn left();`", why: "Commands can't have spaces. It's `turnLeft();`." }
+    answer: B
+    verify: none
+
+  - id: u1.l1.q2
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel starts on the left, facing east. Which world shows the result after this code runs? A number shows how many balls are on a square."
+    world: |
+      > . . .
+    worldCaption: Starting world
+    code: |
+      move();
+      putBall();
+      putBall();
+      move();
+    choices:
+      A:
+        world: |
+          2 . > .
+        why: "Karel moves before she puts any balls down, so the balls go on the second square."
+      B:
+        world: |
+          . 1 > .
+        why: "putBall runs twice, so there are 2 balls on that square."
+      C:
+        world: |
+          . > 2 .
+        why: "After putting the balls down, Karel moves one more square to the right."
+      D:
+        world: |
+          . 2 > .
+        why: "Correct. Karel moves, puts 2 balls on the second square, then moves to the third."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l1.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel is facing east. Which way is she facing after `turnLeft(); turnLeft(); turnLeft();`?"
+    choices:
+      A: { text: "North", why: "That's after one turnLeft. There are three." }
+      B: { text: "West", why: "That's after two turnLefts. The third turns her once more." }
+      C: { text: "South", why: "Correct. East, then north, then west, then south. Three lefts make a right." }
+      D: { text: "East", why: "Four turnLefts would bring her back to east." }
+    answer: C
+    verify:
+      program: |
+        const r = runKarel(q.prompt.match(/`([^`]+)`/)[1], '> .');
+        if (r.error) throw r.error;
+        const dir = { N: 'North', E: 'East', S: 'South', W: 'West' }[r.api.world.robot.dir];
+        answerByText(dir);
+
+  - id: u1.l1.q4
+    difficulty: application
+    type: single
+    lang: robot
+    ced: "3.3"
+    prompt: "The robot starts facing right. Where does it end up after this AP code runs?"
+    world: |
+      . . .
+      > . .
+    worldCaption: Starting position
+    code: |
+      MOVE_FORWARD()
+      ROTATE_LEFT()
+      MOVE_FORWARD()
+    choices:
+      A:
+        world: |
+          . ^ .
+          . . .
+        why: "Correct. It moves one square right, turns to face up, and moves up one square."
+      B:
+        world: |
+          ^ . .
+          . . .
+        why: "The robot moves right first, so it turns in the second column, not the first."
+      C:
+        world: |
+          . . .
+          . ^ .
+        why: "After turning, the robot moves forward again, which takes it up one row."
+      D:
+        world: |
+          . < .
+          . . .
+        why: "ROTATE_LEFT turns the robot from facing right to facing up, not left."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.l1.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    ced: "3.3"
+    prompt: "Karel starts facing east on the left square of an empty world. Which **two** programs end with exactly one ball in the world, on the starting square, without crashing?"
+    world: |
+      > . .
+    worldCaption: Starting world
+    choices:
+      A:
+        code: |
+          putBall();
+          putBall();
+          takeBall();
+        why: "Correct. Two balls go down and one is picked up, leaving one on the starting square."
+      B:
+        code: |
+          takeBall();
+          putBall();
+        why: "The square starts empty, so takeBall has nothing to pick up and Karel crashes."
+      C:
+        code: |
+          putBall();
+          move();
+          putBall();
+        why: "That leaves a ball on the starting square and a second one on the next square."
+      D:
+        code: |
+          move();
+          turnLeft();
+          turnLeft();
+          move();
+          putBall();
+        why: "Correct. Karel moves away, turns around with two lefts, comes back, and puts one ball down."
+    answer: [A, D]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => {
+          const r = runKarel(choices[L].code, q.world);
+          if (r.error) return false;
+          const cells = r.api.world.cells.flat();
+          return cells.reduce((s, c) => s + c.balls, 0) === 1 && r.api.world.cells[0][0].balls === 1;
+        }));

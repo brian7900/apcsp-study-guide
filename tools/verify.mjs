@@ -176,6 +176,18 @@ for (const u of site.units) {
     for (const t of L.terms || []) if (!t.term || !t.def) fails.push(`${f}: a term is missing term or def`);
     // Worked examples: run each version and compare with the output the page shows.
     for (const [n, x] of (L.examples || []).entries()) {
+      // A Karel or robot example with an ending world: run the code and compare the final world.
+      if (x.world && x.endWorld) {
+        const want = worldToText(parseWorld(x.endWorld));
+        for (const [code, run, label] of [[x.js, runKarel, 'Karel'], [x.ap, runRobot, 'AP robot']]) {
+          if (!code) continue;
+          const r = run(code, x.world);
+          const got = worldToText(r.api.world);
+          if (r.error || r.timedOut || got !== want) fails.push(`${f} example ${n + 1} (${label}): ending world doesn't match.\nShows:\n${want}\nCode gives:\n${got}${r.error ? '\n' + r.error.message : ''}`);
+          else verifiedExamples++;
+        }
+        continue;
+      }
       if (x.output == null) continue;
       const want = String(x.output);
       if (x.js) {

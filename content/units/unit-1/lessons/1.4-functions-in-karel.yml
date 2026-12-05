@@ -1,0 +1,187 @@
+id: "1.4"
+number: "1.4"
+title: Functions in Karel
+blurb: Why we write functions, how to name them, and defining versus calling.
+bigIdeas: [AAP]
+ced: ["3.12", "3.13"]
+
+summary: |
+  - Functions let you:
+    - break a program into smaller parts,
+    - make the program easier to understand, and
+    - avoid repeating the same code over and over.
+  - Every function looks like this: `function name() { /* code goes here */ }`.
+  - Name functions well:
+    - start with a letter, and use no spaces;
+    - use lowerCamelCase, where each new word starts with a capital: `buildTower`;
+    - start with an action verb, so it sounds like a command;
+    - say what the function does: `buildPyramid` beats `blahblah`.
+  - **Defining** a function writes out the instructions for the new command. You define a function **once**.
+  - **Calling** a function makes Karel actually do it. You can call it as many times as you like.
+  - Example: `function turnAround() { turnLeft(); turnLeft(); }` and then `turnAround();` wherever Karel needs to turn around.
+
+terms:
+  - term: Defining a function
+    def: Writing out the instructions for a new command, once, with the word function, a name and a body.
+  - term: Calling a function
+    def: "Using the function's name followed by `();` to make it run. A function can be called many times."
+    short: Running a function by name, as many times as you like.
+
+examples:
+  - title: turnAround, defined once and called once
+    intro: Karel walks to the third square, turns around and walks back one square to drop a ball.
+    world: |
+      > . .
+    who: Karel
+    js: |
+      function turnAround() {
+          turnLeft();
+          turnLeft();
+      }
+
+      move();
+      move();
+      turnAround();
+      move();
+      putBall();
+    jsLang: karel
+    endWorld: |
+      . <1 .
+    explain: "turnAround turns Karel from east to west. She moves back one square and puts a ball there, so she ends up standing on it, facing west."
+
+misconceptions:
+  - wrong: "You have to define a function again each time you want to use it."
+    right: "Define it once. After that, call it as many times as you want."
+  - wrong: "A short name like `t()` is fine, because it saves typing."
+    right: "Names are for the people reading the code. `turnAround` tells everyone what the function does."
+  - wrong: "`turnAround;` calls the function."
+    right: "A call needs the parentheses: `turnAround();`. Without them, nothing happens."
+
+check:
+  - id: u1.l4.c1
+    prompt: How many times should a function be defined?
+    choices:
+      A: { text: "Once", why: "Right. Then it can be called as often as you like." }
+      B: { text: "Once for every time it's called", why: "One definition is enough for any number of calls." }
+    answer: A
+  - id: u1.l4.c2
+    prompt: Which function name follows the naming rules?
+    choices:
+      A: { text: "`climbStairs`", why: "Right. It starts with a verb, has no spaces, and uses lowerCamelCase." }
+      B: { text: "`Climb stairs`", why: "Names can't contain spaces." }
+    answer: A
+
+quiz:
+  - id: u1.l4.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.12"
+    prompt: Which is the best name for a function that builds a tower of balls?
+    choices:
+      A: { text: "`5balls`", why: "A name can't start with a digit, and it doesn't say what the function does." }
+      B: { text: "`tower`", why: "It should start with an action verb so it sounds like a command." }
+      C: { text: "`build tower`", why: "Function names can't contain spaces." }
+      D: { text: "`buildTower`", why: "Correct. It starts with a verb, describes the job, and uses lowerCamelCase." }
+    answer: D
+    verify: none
+
+  - id: u1.l4.q2
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel faces east with plenty of room. How many squares does she move in all?"
+    code: |
+      function moveTwice() {
+          move();
+          move();
+      }
+
+      moveTwice();
+      move();
+      moveTwice();
+    choices:
+      A: { text: "3", why: "That counts the calls. Each moveTwice call moves Karel 2 squares." }
+      B: { text: "5", why: "Correct. 2 + 1 + 2 = 5." }
+      C: { text: "4", why: "Don't forget the single move() between the two calls." }
+      D: { text: "2", why: "moveTwice is called two times, and there's also a move() in between." }
+    answer: B
+    verify:
+      program: |
+        const r = runKarel(q.code, '> . . . . . . .');
+        if (r.error) throw r.error;
+        answerByText(String(r.api.world.robot.c));
+
+  - id: u1.l4.q3
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . .
+    worldCaption: Starting world
+    code: |
+      function turnAround() {
+          turnLeft();
+          turnLeft();
+      }
+
+      move();
+      move();
+      putBall();
+      turnAround();
+      move();
+    choices:
+      A:
+        world: |
+          . < 1 .
+        why: "Correct. Karel puts a ball on the third square, turns around, and moves back one square."
+      B:
+        world: |
+          . . <1 .
+        why: "After turning around, Karel moves one more square, so she isn't on the ball."
+      C:
+        world: |
+          < . 1 .
+        why: "She moves back only one square, to the second square."
+      D:
+        world: |
+          . > 1 .
+        why: "turnAround turns her to face west, so the arrow points left."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.l4.q4
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.13"
+    prompt: Which is a good reason to write functions?
+    choices:
+      A: { text: "Functions make Karel move faster", why: "Karel moves at the same speed either way." }
+      B: { text: "A program with functions doesn't need any commands", why: "Functions are built out of commands." }
+      C: { text: "They break a program into smaller parts and avoid repeating code", why: "Correct. They also make the program easier for people to read." }
+      D: { text: "Karel can't run commands unless they're in a function", why: "Karel can run commands outside functions (though starting in Lesson 1.5, programs put them in start)." }
+    answer: C
+    verify: none
+
+  - id: u1.l4.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    ced: "3.12"
+    prompt: "A program defines `turnAround` correctly, but when it runs, Karel never turns around. Which **two** could be the bug?"
+    choices:
+      A: { text: "The program never calls `turnAround();`", why: "Correct. A definition alone doesn't make Karel do anything." }
+      B: { text: "The function's name is in lowerCamelCase", why: "lowerCamelCase is the correct naming style." }
+      C: { text: "The call is written `turnAround;` with no parentheses", why: "Correct. Without `()`, the function isn't called." }
+      D: { text: "The function body has two `turnLeft();` commands", why: "Two left turns are exactly what turning around takes." }
+    answer: [A, C]
+    verify:
+      program: |
+        const def = 'function turnAround() {\n turnLeft();\n turnLeft();\n}\n';
+        const tries = { A: def, B: def + 'turnAround();', C: def + 'turnAround;', D: def + 'turnAround();' };
+        answer(Object.keys(tries).filter(L => { const r = runKarel(tries[L], '> .'); return !r.error && r.api.world.robot.dir === 'E'; }));

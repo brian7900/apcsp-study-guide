@@ -1,0 +1,249 @@
+id: "1.11"
+number: "1.11"
+title: If Statements
+blurb: Asking Karel questions with conditions and running code only when the answer is true.
+bigIdeas: [AAP]
+ced: ["3.6", "3.5"]
+
+summary: |
+  - If Karel moves into a wall, she crashes. That's a bug. **If statements** let her check first.
+  - A **condition** is a true-or-false question about Karel's world. Karel's conditions come in pairs:
+    - `frontIsClear()` / `frontIsBlocked()`
+    - `leftIsClear()` / `leftIsBlocked()` and `rightIsClear()` / `rightIsBlocked()`
+    - `ballsPresent()` / `noBallsPresent()`
+    - `facingNorth()`, `facingEast()`, `facingSouth()`, `facingWest()`
+  - Left, right and front depend on the way Karel is facing, not on the page.
+  - An if statement runs its code **only if** the condition is true:
+    ```
+    if (frontIsClear()) {
+        move();
+    }
+    ```
+    If the condition is false, the code inside is skipped and the program goes on.
+  - Conditions need their parentheses: `frontIsClear()`.
+  - AP robot version: `IF (CAN_MOVE(forward)) { MOVE_FORWARD() }`.
+
+terms:
+  - term: Condition
+    def: "A true-or-false question that controls an if statement or a loop, such as `frontIsClear()`."
+    short: A true-or-false question, like frontIsClear().
+  - term: If statement
+    def: Code that asks a question and runs its block only if the answer is true.
+    ap: "`IF (condition) { ... }`"
+  - term: CAN_MOVE
+    def: "The AP robot's condition. `CAN_MOVE(forward)` is true when the square ahead is open and on the grid. It also checks left, right and backward."
+
+examples:
+  - title: Check before you act
+    intro: Each if statement checks its condition before doing anything.
+    world: |
+      > 1 #
+    who: Karel
+    js: |
+      function start() {
+          if (frontIsClear()) {
+              move();
+          }
+          if (ballsPresent()) {
+              takeBall();
+          }
+          if (frontIsClear()) {
+              move();
+          }
+      }
+    jsLang: karel
+    endWorld: |
+      . > #
+    explain: "The front is clear, so Karel moves onto the ball and picks it up. Now the square ahead is blocked, so the last move is skipped and she doesn't crash."
+  - title: The same check for the AP robot
+    intro: "`CAN_MOVE(forward)` asks the same question as `frontIsClear()`."
+    world: |
+      > . #
+    js: |
+      if (frontIsClear()) {
+          move();
+      }
+      if (frontIsClear()) {
+          move();
+      }
+    jsLang: karel
+    ap: |
+      IF (CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      IF (CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+    endWorld: |
+      . > #
+    explain: "The first check is true, so it moves. The second check is false because the next square is blocked, so it stays put."
+
+misconceptions:
+  - wrong: "An if statement repeats until its condition is false."
+    right: "An if statement checks once and runs its block at most once. Repeating is what loops do."
+  - wrong: "`leftIsClear()` checks the left side of the screen."
+    right: "Left means Karel's left, which depends on which way she's facing."
+  - wrong: "`if (frontIsClear)` works without the parentheses."
+    right: "Conditions are functions, so they need `()` to be called: `if (frontIsClear())`."
+
+check:
+  - id: u1.l11.c1
+    prompt: What happens to the code inside an if statement when its condition is false?
+    choices:
+      A: { text: "It's skipped", why: "Right. The program moves on to the next line after the if." }
+      B: { text: "It runs anyway", why: "It runs only when the condition is true." }
+    answer: A
+  - id: u1.l11.c2
+    prompt: Which if statement is written correctly?
+    choices:
+      A: { text: "`if (frontIsClear()) { move(); }`", why: "Right. The condition has its parentheses, inside the if's parentheses." }
+      B: { text: "`if frontIsClear() { move(); }`", why: "The condition must go inside parentheses after if." }
+    answer: A
+
+quiz:
+  - id: u1.l11.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.5"
+    prompt: "What kind of answer does a Karel condition, such as `frontIsClear()`, give?"
+    choices:
+      A: { text: "A number", why: "Conditions answer yes or no, not how many." }
+      B: { text: "A direction", why: "facingEast() checks a direction, but its answer is still true or false." }
+      C: { text: "True or false", why: "Correct. Every condition is a true-or-false question." }
+      D: { text: "The number of balls on the square", why: "ballsPresent() tells you whether there are any balls, as true or false." }
+    answer: C
+    verify: none
+
+  - id: u1.l11.q2
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. A number shows how many balls are on a square. Which world shows the result?"
+    world: |
+      > 2 1
+    worldCaption: Starting world
+    code: |
+      move();
+      if (ballsPresent()) {
+          takeBall();
+      }
+      move();
+      if (ballsPresent()) {
+          takeBall();
+      }
+    choices:
+      A:
+        world: |
+          . 1 >
+        why: "Correct. Karel takes one of the two balls on the middle square, then takes the only ball on the last square."
+      B:
+        world: |
+          . . >
+        why: "takeBall picks up only one ball, so one is left on the middle square."
+      C:
+        world: |
+          . 2 >1
+        why: "There are balls on both squares Karel visits, so both if statements run."
+      D:
+        world: |
+          . 1 >1
+        why: "There's a ball on the last square, so the second if statement runs and Karel takes it."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u1.l11.q3
+    difficulty: application
+    type: single
+    lang: robot
+    ced: "3.6"
+    prompt: "The robot starts facing right. Dark squares are blocked. Where does it end up?"
+    world: |
+      . # .
+      > . .
+    worldCaption: Starting position
+    code: |
+      MOVE_FORWARD()
+      ROTATE_LEFT()
+      IF (CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ROTATE_RIGHT()
+      MOVE_FORWARD()
+    choices:
+      A:
+        world: |
+          . # .
+          . > .
+        why: "After the turns, the last MOVE_FORWARD takes the robot one more square to the right."
+      B:
+        world: |
+          . # >
+          . . .
+        why: "The square above the robot is blocked, so the IF skips that move. The robot never goes up."
+      C:
+        world: |
+          . # .
+          . ^ .
+        why: "ROTATE_RIGHT turns it back to face right, and then it moves."
+      D:
+        world: |
+          . # .
+          . . >
+        why: "Correct. It moves right, turns up, finds the square blocked and skips the move, turns right, and moves right."
+    answer: D
+    verify:
+      expect: world
+
+  - id: u1.l11.q4
+    difficulty: recall
+    type: single
+    lang: karel
+    prompt: Which condition is true when there's a wall directly in front of Karel?
+    choices:
+      A: { text: "`frontIsClear()`", why: "That's true when the way ahead is open." }
+      B: { text: "`frontIsBlocked()`", why: "Correct. It's the opposite of frontIsClear()." }
+      C: { text: "`ballsPresent()`", why: "That checks for balls on Karel's square, not walls." }
+      D: { text: "`facingEast()`", why: "That checks her direction, not what's in front of her." }
+    answer: B
+    verify:
+      program: |
+        const api = runKarel('', '> #').api;
+        answer(['A', 'B', 'C', 'D'].filter(L => { const name = strip(choices[L].text).replace('()', ''); return name !== 'facingEast' && api.karel[name](); }));
+
+  - id: u1.l11.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    prompt: "Karel might or might not be facing a wall. Which **two** programs can never make her crash?"
+    choices:
+      A:
+        code: |
+          move();
+        why: "If there's a wall ahead, Karel crashes."
+      B:
+        code: |
+          if (frontIsClear()) {
+              move();
+          }
+        why: "Correct. She moves only when the way ahead is clear."
+      C:
+        code: |
+          if (frontIsBlocked()) {
+              turnLeft();
+          }
+        why: "Correct. Turning never causes a crash, and there's no move."
+      D:
+        code: |
+          if (frontIsBlocked()) {
+              move();
+          }
+        why: "This moves exactly when there's a wall ahead, so it always crashes when it moves."
+    answer: [B, C]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => ['> .', '> #'].every(w => !runKarel(choices[L].code, w).error)));

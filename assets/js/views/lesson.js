@@ -6,9 +6,10 @@ import { questionHTML, picked, revealFeedback, isCorrect, runPractice } from '..
 
 function exampleHTML(x, k) {
   const panels = [];
-  if (x.world) panels.push(worldFigure(x.world, { caption: x.worldCaption || '', who: x.who || 'The robot' }));
+  if (x.world) panels.push(worldFigure(x.world, { caption: x.worldCaption || (x.endWorld ? 'Starting world' : ''), who: x.who || 'The robot' }));
   if (x.js) panels.push(codePanel(x.js, x.jsLang || 'js'));
-  if (x.ap) panels.push(codePanel(x.ap, 'ap'));
+  if (x.ap) panels.push(codePanel(x.ap, x.world ? 'robot' : 'ap'));
+  if (x.endWorld) panels.push(worldFigure(x.endWorld, { caption: 'Ending world', who: x.who || 'The robot' }));
   return `<article class="example" aria-labelledby="ex${k}">
     <h3 id="ex${k}">${esc(x.title)}</h3>${md(x.intro)}
     <div class="ex-panels${panels.length > 1 ? ' two' : ''}">${panels.join('')}</div>

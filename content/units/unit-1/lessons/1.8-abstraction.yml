@@ -1,0 +1,145 @@
+id: "1.8"
+number: "1.8"
+title: Abstraction
+blurb: Hiding details to manage complexity, and procedural abstraction.
+bigIdeas: [AAP, CSN]
+ced: ["3.13", "2.1"]
+
+summary: |
+  - **Abstraction** is managing complexity by hiding details, so you can focus on what matters right now.
+  - Think of describing a soccer game:
+    - **High level:** "We won 2–1."
+    - **Lower:** "Maya passed to Jordan, who shot from the left side…"
+    - **Lowest:** "Maya's leg muscles contracted while…"
+    Each level is true, but you pick the level that fits what you need.
+  - Computers only understand **binary**: 1s and 0s. When you write `move();`, it's translated into lower-level code and finally into binary. The programming language hides all of that from you.
+  - **Procedural abstraction** gives a process a name, so you can use the procedure knowing only **what** it does, not **how** it does it. When start calls `turnRight();`, the reader doesn't need to see the three left turns.
+  - Every function you write is an abstraction: once it works, you can use it without thinking about its insides.
+
+terms:
+  - term: Abstraction
+    def: Managing complexity by hiding details that don't matter right now, so you can focus on the ones that do.
+    short: Hiding details to manage complexity.
+  - term: Procedural abstraction
+    def: Giving a process a name so the procedure can be used by knowing what it does, without knowing how it does it.
+  - term: Binary
+    def: The language of 1s and 0s (on and off) that computer hardware actually runs. All code is eventually translated into it.
+
+examples:
+  - title: turnRight as an abstraction
+    intro: start reads at a high level. The details of turnRight are tucked away in its own function.
+    world: |
+      . .
+      > .
+    who: Karel
+    js: |
+      function start() {
+          turnLeft();
+          move();
+          turnRight();
+          move();
+      }
+
+      function turnRight() {
+          turnLeft();
+          turnLeft();
+          turnLeft();
+      }
+    jsLang: karel
+    endWorld: |
+      . >
+      . .
+    explain: "Someone reading start sees turn left, move, turn right, move. They don't need to know how turnRight works, only what it does. That's procedural abstraction."
+
+misconceptions:
+  - wrong: "Abstraction means leaving out information, so the program is less accurate."
+    right: "Nothing is lost. The details are still there, hidden inside a function or a lower level, so you can focus on the big picture."
+  - wrong: "The computer understands JavaScript directly."
+    right: "JavaScript is translated, step by step, into binary that the hardware runs."
+  - wrong: "To use a function, you need to understand every line inside it."
+    right: "You only need to know what it does and what it needs. That's the point of procedural abstraction."
+
+check:
+  - id: u1.l8.c1
+    prompt: What does abstraction help you do?
+    choices:
+      A: { text: "Manage complexity by hiding details", why: "Right. You focus on what matters at the moment." }
+      B: { text: "Write every detail out by hand", why: "That's the opposite of abstraction." }
+    answer: A
+  - id: u1.l8.c2
+    prompt: What does computer hardware actually run?
+    choices:
+      A: { text: "JavaScript", why: "JavaScript is translated before the hardware runs it." }
+      B: { text: "Binary: 1s and 0s", why: "Right. Every program ends up as binary." }
+    answer: B
+
+quiz:
+  - id: u1.l8.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.13"
+    prompt: What is abstraction?
+    choices:
+      A: { text: "Managing complexity by hiding details so you can focus on what matters", why: "Correct." }
+      B: { text: "Writing out every step in full detail", why: "Abstraction hides detail rather than spelling it all out." }
+      C: { text: "Translating code into binary", why: "That happens behind the scenes, and it's one thing abstraction hides from you." }
+      D: { text: "Finding and fixing errors", why: "That's debugging." }
+    answer: A
+    verify: none
+
+  - id: u1.l8.q2
+    difficulty: application
+    type: single
+    lang: none
+    ced: "3.13"
+    prompt: Which description of a soccer game is at the highest level of abstraction?
+    choices:
+      A: { text: "Maya's leg muscles contracted and her foot struck the ball", why: "This is the most detailed, lowest level." }
+      B: { text: "Maya passed to Jordan, who shot from the left side", why: "This is in the middle: it still describes individual plays." }
+      C: { text: "Jordan took six steps and kicked with his right foot", why: "This is a low-level description of one moment." }
+      D: { text: "Our team won 2–1", why: "Correct. It hides all the details and gives only the big picture." }
+    answer: D
+    verify: none
+
+  - id: u1.l8.q3
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "2.1"
+    prompt: What does computer hardware ultimately run?
+    choices:
+      A: { text: "JavaScript", why: "JavaScript is a high-level language. It's translated before the hardware runs it." }
+      B: { text: "Binary: 1s and 0s", why: "Correct. Every program is eventually translated into binary." }
+      C: { text: "English", why: "Computers don't run plain English. Code has to be exact." }
+      D: { text: "Karel commands", why: "Karel's commands are JavaScript, which is translated further down." }
+    answer: B
+    verify: none
+
+  - id: u1.l8.q4
+    difficulty: application
+    type: single
+    lang: none
+    ced: "3.13"
+    prompt: "Ari's start function calls `climbStairs();`, which a teammate wrote. Ari knows it moves Karel up one step, but has never read its code. This is an example of..."
+    choices:
+      A: { text: "Decomposition", why: "Decomposition is breaking the problem up. Using a procedure without knowing its insides is abstraction." }
+      B: { text: "A syntax error", why: "Nothing is wrong with the code." }
+      C: { text: "Procedural abstraction", why: "Correct. Ari uses climbStairs by knowing what it does, not how." }
+      D: { text: "A postcondition", why: "A postcondition describes what's true after a function runs." }
+    answer: C
+    verify: none
+
+  - id: u1.l8.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.13"
+    prompt: "Which **two** are everyday examples of abstraction?"
+    choices:
+      A: { text: "Driving a car by pressing the gas pedal, without knowing how the engine works", why: "Correct. The pedal hides the engine's details." }
+      B: { text: "Taking an engine apart to see how every piece fits", why: "That's digging into the details, the opposite of hiding them." }
+      C: { text: "Sending a text without knowing how the phone network delivers it", why: "Correct. The Send button hides all the networking details." }
+      D: { text: "Counting every single step you take in a day", why: "That's tracking detail, not hiding it." }
+    answer: [A, C]
+    verify: none
