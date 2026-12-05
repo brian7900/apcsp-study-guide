@@ -1,0 +1,20 @@
+# Runs the content checker (tools/verify.mjs) whenever content changes.
+# A red X on a commit means a content file has a problem; open the run to see which file and why.
+name: Check content
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every content file and answer key
+        run: node tools/verify.mjs

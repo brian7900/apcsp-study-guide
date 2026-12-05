@@ -187,9 +187,11 @@ To add a new file, go to the folder and click **Add file → Create new file** (
 
 **With GitHub Desktop:** edit the files on your computer, write a short summary, click **Commit to main**, then **Push origin**.
 
-## Check your work (optional)
+## Check your work
 
-If you have Node.js installed, open a terminal in the repository folder and run:
+Every time you commit a change, GitHub runs the content checker automatically (the **Check content** workflow). A green check mark next to your commit means everything passed. A red X means a file has a problem: click the X, then **Details**, to see which file and question, and why. GitHub also emails you when a check fails.
+
+If you have Node.js installed, you can run the same check on your own computer. Open a terminal in the repository folder and run:
 
 ```
 node tools/verify.mjs
