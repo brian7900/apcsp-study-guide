@@ -1,0 +1,335 @@
+# Unit 2 kata challenge: harder multi-step practice with Karel and the AP robot.
+questions:
+  - id: u2.r1
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . .
+    worldCaption: Starting world
+    code: |
+      for (var i = 0; i < 2; i++) {
+          for (var j = 0; j < 3; j++) {
+              putBall();
+          }
+          move();
+      }
+    choices:
+      A:
+        world: |
+          3 3 >
+        why: "Correct. The inner loop puts 3 balls down, then Karel moves; that happens twice."
+      B:
+        world: |
+          6 > .
+        why: "Karel moves after each set of 3, so the balls are split between two squares."
+      C:
+        world: |
+          1 1 >
+        why: "The inner loop runs 3 times on each square, so each square gets 3 balls, not 1."
+      D:
+        world: |
+          3 >3 .
+        why: "The move comes after the inner loop on both passes, so Karel moves past the second set."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u2.r2
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts in the bottom-left square, facing up. Where does it end up?"
+    world: |
+      . .
+      ^ .
+    worldCaption: Starting position
+    code: |
+      REPEAT 4 TIMES
+      {
+         MOVE_FORWARD()
+         ROTATE_RIGHT()
+      }
+    choices:
+      A:
+        world: |
+          . .
+          > .
+        why: "The fourth ROTATE_RIGHT turns the robot back to facing up."
+      B:
+        world: |
+          . .
+          ^ .
+        why: "Correct. It travels around the 2×2 square, up, right, down, left, and ends where it started, facing up."
+      C:
+        world: |
+          ^ .
+          . .
+        why: "That's after the first pass. The loop runs four times."
+      D:
+        world: |
+          . .
+          . <
+        why: "The fourth move takes the robot from the bottom-right square back to the bottom-left."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u2.r3
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left, facing east. A number shows how many balls are on a square. Which world shows the result?"
+    world: |
+      >1 2 . 1
+    worldCaption: Starting world
+    code: |
+      while (ballsPresent()) {
+          takeBall();
+          if (frontIsClear()) {
+              move();
+          }
+      }
+    choices:
+      A:
+        world: |
+          . . > .
+        why: "Each pass takes only one ball before moving on, so one of the two balls on the second square is still there."
+      B:
+        world: |
+          . 1 . >
+        why: "The loop stops as soon as Karel lands on a square with no balls: the third square."
+      C:
+        world: |
+          . 1 > 1
+        why: "Correct. She takes 1 and moves, takes 1 of 2 and moves, then finds no balls and stops."
+      D:
+        world: |
+          >1 2 . 1
+        why: "There's a ball on the starting square, so the loop runs."
+    answer: C
+    verify:
+      expect: world
+
+  - id: u2.r4
+    ced: "1.1"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: What's the first step of the kata routine?
+    choices:
+      A: { text: "Start typing commands", why: "Planning first saves time debugging later." }
+      B: { text: "Run the program to see what happens", why: "There's nothing to run until you've planned and written something." }
+      C: { text: "Pick a loop", why: "You choose control structures after you understand the goal." }
+      D: { text: "Read the goal and compare the starting and ending worlds", why: "Correct. Know exactly what has to change before you write any code." }
+    answer: D
+    verify: none
+
+  - id: u2.r5
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Super Karel starts in the bottom-left corner, facing east. Which world shows where she ends up?"
+    world: |
+      . . .
+      . . .
+      > . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          for (var i = 0; i < 2; i++) {
+              climbStep();
+          }
+      }
+
+      function climbStep() {
+          turnLeft();
+          move();
+          turnRight();
+          move();
+      }
+    choices:
+      A:
+        world: |
+          . . >
+          . . .
+          . . .
+        why: "Correct. Each step goes up one and right one, so two steps reach the top-right corner, facing east."
+      B:
+        world: |
+          . > .
+          . . .
+          . . .
+        why: "Each climbStep also moves right after turning, so Karel ends in the last column."
+      C:
+        world: |
+          . . ^
+          . . .
+          . . .
+        why: "climbStep ends with turnRight and a move, so Karel faces east."
+      D:
+        world: |
+          . . .
+          . . >
+          . . .
+        why: "climbStep runs twice, so Karel climbs two rows."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u2.r6
+    ced: "3.6"
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot starts facing right. Dark squares are blocked. Where does it end up?"
+    world: |
+      . # .
+      > . .
+    worldCaption: Starting position
+    code: |
+      MOVE_FORWARD()
+      IF (CAN_MOVE(left))
+      {
+         ROTATE_LEFT()
+         MOVE_FORWARD()
+      }
+      ELSE
+      {
+         MOVE_FORWARD()
+      }
+    choices:
+      A:
+        world: |
+          . # .
+          . ^ .
+        why: "The square to the robot's left (above it) is blocked, so the ELSE runs instead."
+      B:
+        world: |
+          . # .
+          . . >
+        why: "Correct. Above the robot is blocked, so CAN_MOVE(left) is false and it moves forward instead."
+      C:
+        world: |
+          . ^ .
+          . . .
+        why: "The robot can't move into the blocked square."
+      D:
+        world: |
+          . # .
+          . > .
+        why: "The ELSE block has a MOVE_FORWARD, so the robot moves one more square."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u2.r7
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: karel
+    prompt: "Karel starts on a square with one ball, facing east, with open squares ahead. Which loop never ends?"
+    choices:
+      A:
+        code: |
+          while (ballsPresent()) {
+              takeBall();
+          }
+        why: "The one ball gets taken, so the loop ends."
+      B:
+        code: |
+          while (frontIsClear()) {
+              move();
+          }
+        why: "Karel eventually reaches the wall, so the loop ends."
+      C:
+        code: |
+          while (ballsPresent()) {
+              putBall();
+          }
+        why: "Correct. Adding balls keeps ballsPresent() true forever."
+      D:
+        code: |
+          while (noBallsPresent()) {
+              putBall();
+          }
+        why: "There's already a ball, so the condition is false and the loop never even starts."
+    answer: C
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runKarel(choices[L].code, '>1 . .').timedOut));
+
+  - id: u2.r8
+    ced: "1.4"
+    difficulty: analysis
+    type: single
+    lang: none
+    prompt: "Your kata works in World 1, but Karel crashes in World 2, which is shorter. What's the most likely cause?"
+    choices:
+      A: { text: "A comment in the wrong place", why: "Comments are ignored, so they can't cause a crash." }
+      B: { text: "A function name that isn't descriptive enough", why: "Names matter to people, not to whether the code runs." }
+      C: { text: "Code that isn't indented", why: "Indentation doesn't change what the code does." }
+      D: { text: "A for loop with a fixed count where a while loop was needed", why: "Correct. A count that fits World 1 is too many moves for a shorter world." }
+    answer: D
+    verify: none
+
+  - id: u2.r9
+    ced: "3.5"
+    difficulty: recall
+    type: single
+    lang: robot
+    prompt: "Karel's `frontIsBlocked()` matches which AP robot condition?"
+    choices:
+      A: { text: "`CAN_MOVE(forward)`", why: "That matches frontIsClear(), the opposite." }
+      B: { text: "`NOT CAN_MOVE(forward)`", why: "Correct. The robot has no blocked check, so NOT flips CAN_MOVE." }
+      C: { text: "`CAN_MOVE(backward)`", why: "That checks the square behind the robot." }
+      D: { text: "`NOT CAN_MOVE(left)`", why: "That checks the square to the robot's left." }
+    answer: B
+    verify: none
+
+  - id: u2.r10
+    ced: "3.8"
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    prompt: "Super Karel starts at the left end of an empty row, facing east. Which **two** programs end with her at the right end, facing west, for a row of any length?"
+    choices:
+      A:
+        code: |
+          while (frontIsClear()) {
+              move();
+          }
+          turnAround();
+        why: "Correct. She walks to the wall, then turns to face west."
+      B:
+        code: |
+          for (var i = 0; i < 4; i++) {
+              move();
+          }
+          turnAround();
+        why: "Four moves only reach the right end of a row exactly 5 squares long."
+      C:
+        code: |
+          while (frontIsClear()) {
+              move();
+          }
+          turnLeft();
+          turnLeft();
+        why: "Correct. Two left turns do the same job as turnAround."
+      D:
+        code: |
+          turnAround();
+          while (frontIsClear()) {
+              move();
+          }
+        why: "She turns first, so she faces the left wall and never leaves the left end."
+    answer: [A, C]
+    verify:
+      program: |
+        const worlds = ['> .', '> . . .', '> . . . . . . .'];
+        answer(['A', 'B', 'C', 'D'].filter(L => worlds.every(w => { const r = runKarel(choices[L].code, w); const wd = r.api.world; return !r.error && wd.robot.dir === 'W' && wd.robot.c === wd.cells[0].length - 1; })));

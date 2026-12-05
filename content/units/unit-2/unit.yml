@@ -1,0 +1,52 @@
+id: 2
+title: Katas (Mojo Dojo Coding House)
+tagline: Practice that sharpens Unit 1's skills, combining functions, loops and if statements in multi-step Karel and AP robot problems.
+bigIdeas: [AAP]
+
+overview: |
+  Welcome to Diaz's Mojo Dojo Coding House. In karate, a **kata** is a set of moves you practice until it's automatic. A coding kata is a short problem you solve to sharpen one skill, and each kata is a little harder than the last.
+
+  This unit doesn't add new commands. Instead you combine everything from Unit 1 (functions, for loops, while loops, if and if/else) to solve problems with several steps, in worlds of different sizes. The page below has a kata routine, worked katas, and practice questions; your CodeHS kata sets give you more of the same.
+
+why: |
+  Knowing what a for loop is isn't the same as reaching for the right one under time pressure. Practice turns the ideas into habits, and those habits are what you use on the Semester Assessment, in JavaScript in Units 3 to 5, and on AP exam robot questions, which combine loops, conditions and procedures in exactly this way.
+
+objectives:
+  - Follow a kata routine: read the goal, compare starting and ending worlds, decompose, choose control structures, then test in every world.
+  - Combine functions, loops and if statements to solve multi-step Karel problems.
+  - Handle the last square of a row (the fencepost problem) without missing it or crashing.
+  - Trace multi-step Karel and AP robot programs, including nested loops and procedures that call procedures.
+  - Translate Karel solutions into AP robot code.
+
+lessons:
+  - 2.1-katas.yml
+
+printSheet:
+  ideas:
+    - lesson: "Routine"
+      title: The kata routine
+      points:
+        - "Read the goal. Compare the starting and ending worlds."
+        - "Decompose: name the big steps as functions, and write start like a story."
+        - "Pick the control structure: count known → for; stop at a condition → while; a choice → if/else."
+        - "Run every world. If one fails, trace it by hand."
+    - lesson: "Patterns"
+      title: Patterns worth knowing by heart
+      points:
+        - "To the wall: `while (frontIsClear()) { move(); }`"
+        - "Every square, including the last: do it once, then `while (frontIsClear()) { move(); doIt(); }`."
+        - "Turn toward the open side: `if (leftIsClear()) { turnLeft(); } else { turnRight(); }`"
+        - "Repeat a function: `for (var i = 0; i < 3; i++) { climbStep(); }`"
+  syntax:
+    - ["move();", "MOVE_FORWARD()"]
+    - ["turnLeft();   turnRight();", "ROTATE_LEFT()   ROTATE_RIGHT()"]
+    - ["frontIsClear()   frontIsBlocked()", "CAN_MOVE(forward)   NOT CAN_MOVE(forward)"]
+    - ["leftIsClear()   rightIsClear()", "CAN_MOVE(left)   CAN_MOVE(right)"]
+    - ["for (var i = 0; i < 4; i++) { }", "REPEAT 4 TIMES { }"]
+    - ["while (frontIsClear()) { }", "REPEAT UNTIL (NOT CAN_MOVE(forward)) { }"]
+  terms: [Kata, Test world, Fencepost problem]
+  watchOut:
+    - "A for loop with a fixed count breaks in a world of a different size."
+    - "`while (frontIsClear())` stops before handling the square Karel ends on."
+    - "Turning left from west faces south: track the direction on paper."
+    - "A loop whose body never changes its condition runs forever."

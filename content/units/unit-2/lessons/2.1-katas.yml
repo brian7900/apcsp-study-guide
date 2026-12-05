@@ -1,0 +1,437 @@
+id: "2.1"
+number: "2.1"
+title: "Katas: Karel Practice with Functions, Loops and Conditionals"
+blurb: The kata routine, three worked katas, and multi-step practice with Karel and the AP robot.
+bigIdeas: [AAP]
+ced: ["3.8", "3.6", "3.12"]
+
+summary: |
+  - In karate, a **kata** is a set of moves you repeat until it's automatic. A coding kata is a short problem that sharpens one skill. Each one is a little harder, like moving up through the belts.
+  - Katas use only what you already know: functions, for loops, while loops, and if and if/else with Karel.
+  - **The kata routine:**
+    1. Read the goal. Compare the starting world with the ending world.
+    2. Decompose: name the big steps as functions, and write `start` so it reads like a story.
+    3. Choose control structures. Know the count? Use a for loop. Stop when something happens? Use a while loop. Need a choice? Use if or if/else.
+    4. Run it in **every** test world. If one fails, trace it by hand to find the step that's wrong.
+  - Watch the **last square**. A `while (frontIsClear())` loop stops before handling the square Karel ends on, so handle it once before the loop or once after it.
+  - The same skills show up on the AP exam as robot questions.
+
+terms:
+  - term: Kata
+    def: A short practice problem you solve to sharpen one skill. In the Mojo Dojo Coding House, katas get harder as your skills grow, like belts.
+  - term: Test world
+    def: One of the starting worlds a kata gives you. A real solution works in all of them, not just the first.
+  - term: Fencepost problem
+    def: An off-by-one bug where a loop handles one too many or one too few items, such as skipping the last square of a row. Like a fence with 4 sections, which needs 5 posts.
+    short: An off-by-one mistake, like missing the last square.
+
+examples:
+  - title: "Kata 1: moveFiveTimes, three times"
+    intro: "Define `moveFiveTimes` with a for loop inside it, then call it 3 times from start. Karel should move 15 squares."
+    world: |
+      > . . . . . . . . . . . . . . .
+    who: Karel
+    js: |
+      function start() {
+          moveFiveTimes();
+          moveFiveTimes();
+          moveFiveTimes();
+      }
+
+      function moveFiveTimes() {
+          for (var i = 0; i < 5; i++) {
+              move();
+          }
+      }
+    jsLang: karel
+    endWorld: |
+      . . . . . . . . . . . . . . . >
+    explain: "Each call runs the loop 5 times, so 3 calls move Karel 15 squares, from the first square to the sixteenth."
+  - title: "Kata 2: fill every empty square"
+    intro: "Karel walks to the wall and puts a ball on every empty square, including the first and the last, in a row of any length."
+    world: |
+      > 1 . 1 .
+    who: Karel
+    js: |
+      function start() {
+          fillSquare();
+          while (frontIsClear()) {
+              move();
+              fillSquare();
+          }
+      }
+
+      function fillSquare() {
+          if (noBallsPresent()) {
+              putBall();
+          }
+      }
+    jsLang: karel
+    endWorld: |
+      1 1 1 1 >1
+    explain: "Filling the first square before the loop, then moving before each fill, means every square gets checked exactly once, with no fencepost bug."
+  - title: "Kata 3: turn toward the open side"
+    intro: Walk until blocked, then turn toward whichever side is open and take one step. Here it is for Karel and for the AP robot.
+    world: |
+      # . . #
+      > . . .
+      . . . .
+    js: |
+      while (frontIsClear()) {
+          move();
+      }
+      if (leftIsClear()) {
+          turnLeft();
+      } else {
+          turnRight();
+      }
+      move();
+    jsLang: karel
+    ap: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      IF (CAN_MOVE(left))
+      {
+         ROTATE_LEFT()
+      }
+      ELSE
+      {
+         ROTATE_RIGHT()
+      }
+      MOVE_FORWARD()
+    endWorld: |
+      # . . #
+      . . . .
+      . . . v
+    explain: "At the right edge, the square to the left (up) is blocked, so the else turns right (down), and the last move goes down one square."
+
+misconceptions:
+  - wrong: "If my kata works in the first world, it's done."
+    right: "Run every test world. Code that only works for one world size usually has a fixed count where a while loop belongs."
+  - wrong: "Katas are just busywork."
+    right: "Repeating a skill until it's automatic is how you get fast and accurate, which is exactly what a timed test needs."
+  - wrong: "The fastest way to solve a kata is to start typing commands."
+    right: "Plan first: compare the worlds and name the steps. A two-minute plan saves twenty minutes of debugging."
+
+check:
+  - id: u2.l1.c1
+    prompt: What should you do before calling a kata finished?
+    choices:
+      A: { text: "Run it in every test world", why: "Right. A real solution works in all of them." }
+      B: { text: "Make it as short as possible", why: "Short is nice, but working in every world is what counts." }
+    answer: A
+  - id: u2.l1.c2
+    prompt: A kata says "move to the wall" and the worlds are different sizes. Which loop fits?
+    choices:
+      A: { text: "A for loop", why: "A for loop's count would be right for only one size." }
+      B: { text: "A while loop", why: "Right. `while (frontIsClear())` works for any size." }
+    answer: B
+
+quiz:
+  - id: u2.l1.q1
+    difficulty: application
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Karel starts on the left, facing east. Which world shows the result?"
+    world: |
+      > . . . . . . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          for (var i = 0; i < 2; i++) {
+              stepAndDrop();
+          }
+          move();
+      }
+
+      function stepAndDrop() {
+          for (var j = 0; j < 3; j++) {
+              move();
+          }
+          putBall();
+      }
+    choices:
+      A:
+        world: |
+          . . . 1 . . 1 >
+        why: "Correct. Each call moves 3 squares and drops a ball, twice, then start moves once more."
+      B:
+        world: |
+          1 . . 1 . . . >
+        why: "stepAndDrop moves before it drops, so no ball lands on the starting square."
+      C:
+        world: |
+          . . . 1 . . >1 .
+        why: "start has one more move after the loop, so Karel ends past the second ball."
+      D:
+        world: |
+          . . 1 . . 1 . >
+        why: "The inner loop moves 3 squares, not 2, before each ball."
+    answer: A
+    verify:
+      expect: world
+
+  - id: u2.l1.q2
+    difficulty: analysis
+    type: single
+    lang: karel
+    ced: "3.9"
+    prompt: "This kata should put a ball on every empty square. Karel starts on the left, facing east. Which world shows what it actually does?"
+    world: |
+      > 1 . 1
+    worldCaption: Starting world
+    code: |
+      while (frontIsClear()) {
+          move();
+          if (noBallsPresent()) {
+              putBall();
+          }
+      }
+    choices:
+      A:
+        world: |
+          1 1 1 >1
+        why: "Karel moves before her first check, so the starting square is never filled."
+      B:
+        world: |
+          . 1 1 >1
+        why: "Correct. Every square after the first gets checked, but the starting square is skipped. That's a fencepost bug."
+      C:
+        world: |
+          . 1 1 >
+        why: "The last square already has a ball, so the if doesn't add one, and the ball stays."
+      D:
+        world: |
+          . 2 1 >2
+        why: "The if adds a ball only to empty squares."
+    answer: B
+    verify:
+      expect: world
+
+  - id: u2.l1.q3
+    difficulty: application
+    type: single
+    lang: robot
+    ced: "3.6"
+    prompt: "The robot starts facing right. Dark squares are blocked. Where does it end up?"
+    world: |
+      . . . .
+      > . # .
+      # . . .
+    worldCaption: Starting position
+    code: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      IF (CAN_MOVE(left))
+      {
+         ROTATE_LEFT()
+      }
+      ELSE
+      {
+         ROTATE_RIGHT()
+      }
+      MOVE_FORWARD()
+    choices:
+      A:
+        world: |
+          . . . .
+          . . # .
+          # v . .
+        why: "The square to the robot's left (above it) is open, so it turns left, not right."
+      B:
+        world: |
+          ^ . . .
+          . . # .
+          # . . .
+        why: "The robot moves one square right before the blocked square stops it."
+      C:
+        world: |
+          . ^ . .
+          . . # .
+          # . . .
+        why: "Correct. It stops before the blocked square, the square above is open so it turns left, and it moves up."
+      D:
+        world: |
+          . . . .
+          . ^ # .
+          # . . .
+        why: "After turning, the robot takes one more step forward."
+    answer: C
+    verify:
+      expect: world
+
+  - id: u2.l1.q4
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "1.4"
+    prompt: A kata says your program must work in every world. What should you do before calling it done?
+    choices:
+      A: { text: "Run it in the first world only", why: "Other worlds can have different sizes or balls, which is exactly where bugs show up." }
+      B: { text: "Make the code as short as possible", why: "Shorter code isn't the goal. Working in every world is." }
+      C: { text: "Remove all the comments", why: "Comments don't affect whether it works." }
+      D: { text: "Run it in every test world and check each ending world", why: "Correct. A real solution works for all of them." }
+    answer: D
+    verify: none
+
+  - id: u2.l1.q5
+    difficulty: analysis
+    type: single
+    lang: karel
+    ced: "3.12"
+    prompt: "Super Karel starts in the bottom-left corner, facing east. What happens when this program runs?"
+    world: |
+      . . .
+      > . .
+    worldCaption: Starting world
+    code: |
+      function start() {
+          goAndBack();
+          turnLeft();
+          move();
+      }
+
+      function goAndBack() {
+          move();
+          move();
+          putBall();
+          turnAround();
+          move();
+      }
+    choices:
+      A: { text: "Karel crashes into the bottom wall", why: "Correct. After turnAround she faces west, and turning left from west faces south, toward the bottom edge." }
+      B:
+        world: |
+          . ^ .
+          . . 1
+        why: "After turnAround Karel faces west, so turnLeft points her south, not north."
+      C:
+        world: |
+          . . .
+          < . 1
+        why: "start calls turnLeft and move after goAndBack, so Karel doesn't stop here."
+      D:
+        world: |
+          . . ^
+          . . 1
+        why: "goAndBack ends with a move back to the middle square, facing west."
+    answer: A
+    verify:
+      program: |
+        const r = runKarel(q.code, q.world);
+        if (r.error && /crashed/.test(r.error.message)) answer('A'); else answer('none');
+
+  - id: u2.l1.q6
+    difficulty: analysis
+    type: single
+    lang: robot
+    codeLang: karel
+    ced: "3.8"
+    prompt: Which AP code matches this Karel kata?
+    code: |
+      for (var i = 0; i < 4; i++) {
+          if (frontIsClear()) {
+              move();
+          } else {
+              turnLeft();
+          }
+      }
+    choices:
+      A:
+        code: |
+          REPEAT UNTIL (NOT CAN_MOVE(forward))
+          {
+             MOVE_FORWARD()
+          }
+          ROTATE_LEFT()
+        why: "This moves until blocked and turns once. The Karel code makes exactly 4 choices."
+      B:
+        code: |
+          REPEAT 4 TIMES
+          {
+             MOVE_FORWARD()
+             ROTATE_LEFT()
+          }
+        why: "This moves and turns on every pass, without checking whether the way is clear."
+      C:
+        code: |
+          REPEAT 4 TIMES
+          {
+             IF (CAN_MOVE(forward))
+             {
+                MOVE_FORWARD()
+             }
+             ELSE
+             {
+                ROTATE_LEFT()
+             }
+          }
+        why: "Correct. Four passes, and each one either moves or turns, just like the Karel loop."
+      D:
+        code: |
+          IF (CAN_MOVE(forward))
+          {
+             REPEAT 4 TIMES
+             {
+                MOVE_FORWARD()
+             }
+          }
+          ELSE
+          {
+             ROTATE_LEFT()
+          }
+        why: "This checks only once, then moves 4 times without checking again."
+    answer: C
+    verify:
+      program: |
+        const world = '. . .\n. . .\n> . .';
+        const want = runKarel(q.code, world).api.text();
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, world); return !r.error && !r.halted && r.api.text() === want; }));
+
+  - id: u2.l1.q7
+    difficulty: analysis
+    type: selectTwo
+    lang: karel
+    ced: "3.9"
+    prompt: "Karel starts at the left end of an empty row, facing east. Which **two** programs leave a ball on every square, for a row of any length?"
+    choices:
+      A:
+        code: |
+          putBall();
+          while (frontIsClear()) {
+              move();
+              putBall();
+          }
+        why: "Correct. The first square is handled before the loop, and every move is followed by a ball."
+      B:
+        code: |
+          while (frontIsClear()) {
+              putBall();
+              move();
+          }
+        why: "The loop stops on the last square before putting a ball there."
+      C:
+        code: |
+          while (frontIsClear()) {
+              putBall();
+              move();
+          }
+          putBall();
+        why: "Correct. The loop covers every square but the last, and the final putBall covers the last."
+      D:
+        code: |
+          for (var i = 0; i < 5; i++) {
+              putBall();
+              move();
+          }
+        why: "A fixed count only fits one row length. A shorter row makes Karel crash."
+    answer: [A, C]
+    verify:
+      program: |
+        const worlds = ['>', '> . .', '> . . . . . .'];
+        answer(['A', 'B', 'C', 'D'].filter(L => worlds.every(w => { const r = runKarel(choices[L].code, w); return !r.error && r.api.world.cells.flat().every(c => c.balls === 1); })));
