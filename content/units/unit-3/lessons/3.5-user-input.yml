@@ -1,0 +1,220 @@
+id: "3.5"
+number: "3.5"
+title: User Input
+blurb: Asking the user for text and numbers with readLine, readInt and readFloat.
+bigIdeas: [AAP, CRD]
+ced: ["3.1", "1.2"]
+
+summary: |
+  - Programs get more useful when the user can type in information. CodeHS has three functions for that:
+    - `readLine(prompt)` reads **text** (a string), like a name or a favorite food.
+    - `readInt(prompt)` reads a **whole number**, like an age or a count.
+    - `readFloat(prompt)` reads a number that **can have decimals**, like a price.
+  - The **prompt** is the question shown to the user. What gets stored is the value the user types: `var name = readLine("Enter name: ");`
+  - Pick the function that matches the data. `readLine` always gives a string, so `"5" + 1` joins to `"51"`. Use `readInt` or `readFloat` when you need to do math.
+  - Build a sentence from input with `+`: `println("Hi, " + name + ".");`
+  - On the AP exam, input is `INPUT()`. It has no prompt.
+
+terms:
+  - term: readLine
+    def: Reads what the user types and gives it back as a string (text).
+    ap: "`INPUT()`"
+  - term: readInt
+    def: Reads what the user types and gives it back as a whole number (an integer).
+  - term: readFloat
+    def: Reads what the user types and gives it back as a number that can have a decimal part (a float).
+  - term: Prompt
+    def: The message shown to the user when a program asks for input, such as "Enter your age:".
+  - term: INPUT
+    def: "The AP pseudocode procedure that gets a value from the user. `x ← INPUT()` stores what the user enters in x."
+
+examples:
+  - title: Using input in a sentence
+    intro: Each read function shows its prompt, waits for the user, and gives back what they typed.
+    js: |
+      var name = readLine("What's your name? ");
+      var age = readInt("How old are you? ");
+      println("Hi, " + name + "!");
+      println("Next year you'll be " + (age + 1) + ".");
+    inputs: ["Maya", "15"]
+    output: "Hi, Maya!\nNext year you'll be 16."
+    explain: "age holds the number 15 because it came from readInt, so `age + 1` is 16. The parentheses make JavaScript add before it joins the text."
+  - title: Same typing, different results
+    intro: The user types 5 both times. The only difference is which read function stores it.
+    js: |
+      var a = readLine("Number: ");
+      var b = readInt("Number: ");
+      println(a + 1);
+      println(b + 1);
+    inputs: ["5", "5"]
+    output: "51\n6"
+    explain: "readLine gives the string \"5\", so + 1 joins to \"51\". readInt gives the number 5, so + 1 adds to 6."
+  - title: Input in AP pseudocode
+    intro: "`INPUT()` takes no prompt. On the exam, the question tells you what the user enters."
+    ap: |
+      name ← INPUT()
+      age ← INPUT()
+      DISPLAY(name)
+      DISPLAY(age + 1)
+    inputs: ["Maya", "15"]
+    output: "Maya 16"
+    explain: "Each `INPUT()` stores the next value the user enters. DISPLAY shows the values on one line with a space between them."
+
+misconceptions:
+  - wrong: "If the user types digits into `readLine`, it gives you a number."
+    right: 'readLine always gives a string. Typing 5 gives `"5"`, and `"5" + 1` is `"51"`. Use readInt or readFloat for numbers.'
+  - wrong: "The prompt is what gets stored in the variable."
+    right: "The prompt is only shown to the user. The variable stores what the user types."
+  - wrong: "You need a separate `println` to show the question before reading input."
+    right: "The prompt you pass to readLine, readInt or readFloat is shown for you."
+  - wrong: "`readInt` is fine for a price like 4.75."
+    right: "readInt is for whole numbers. Prices, distances and other decimals need readFloat."
+
+check:
+  - id: u3.l5.c1
+    prompt: Which function reads a whole number, such as a person's age?
+    choices:
+      A: { text: "`readInt`", why: "Right. Int is short for integer, a whole number." }
+      B: { text: "`readFloat`", why: "readFloat is for numbers that can have decimals." }
+      C: { text: "`readLine`", why: "readLine gives text, not a number." }
+    answer: A
+  - id: u3.l5.c2
+    prompt: 'In `var food = readLine("Favorite food? ");`, what gets stored in food?'
+    choices:
+      A: { text: 'The text "Favorite food? "', why: "That's the prompt. It's shown to the user, not stored." }
+      B: { text: "Whatever the user types", why: "Right. readLine gives back the user's typing as a string." }
+    answer: B
+  - id: u3.l5.c3
+    prompt: How is user input written in AP pseudocode?
+    choices:
+      A: { text: '`INPUT("Name?")`', why: "AP INPUT doesn't take a prompt." }
+      B: { text: "`readLine()`", why: "readLine is CodeHS JavaScript. The AP exam uses its own pseudocode." }
+      C: { text: "`INPUT()`", why: "Right. For example, `name ← INPUT()`." }
+    answer: C
+
+quiz:
+  - id: u3.l5.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.1"
+    prompt: "A program asks for the price of a sandwich, such as 6.75. Which function should it use?"
+    choices:
+      A: { text: "`readInt`", why: "readInt is for whole numbers, so it can't hold the .75." }
+      B: { text: "`readLine`", why: "readLine gives text, so the program couldn't do math with the price." }
+      C: { text: "`readFloat`", why: "Correct. readFloat reads a number that can have a decimal part." }
+      D: { text: "`println`", why: "println prints output. It doesn't read anything from the user." }
+    answer: C
+    verify: none
+
+  - id: u3.l5.q2
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.1"
+    prompt: What kind of value does `readLine` give back?
+    choices:
+      A: { text: "A string", why: "Correct. readLine always gives text, even if the user types digits." }
+      B: { text: "An integer", why: "That's readInt." }
+      C: { text: "A float", why: "That's readFloat." }
+      D: { text: "A Boolean", why: "readLine gives back whatever was typed, as text." }
+    answer: A
+    verify: none
+
+  - id: u3.l5.q3
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.4"
+    prompt: What is printed?
+    inputs: ["Lee", "3"]
+    code: |
+      var name = readLine("Name: ");
+      var pets = readInt("Pets: ");
+      println(name + " has " + pets + " pets");
+    choices:
+      A: { text: "name has pets pets", why: "name and pets have no quotes, so their values are printed, not their names." }
+      B: { text: "Lee has 3pets", why: "The text \" pets\" starts with a space, so there's a space before pets." }
+      C: { text: "Name: Lee Pets: 3", why: "The prompts are shown when the program asks, but they aren't stored or part of this println." }
+      D: { text: "Lee has 3 pets", why: "Correct. The values Lee and 3 are joined with the text between them." }
+    answer: D
+
+  - id: u3.l5.q4
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.4"
+    prompt: What is printed?
+    inputs: ["7"]
+    code: |
+      var n = readLine("Number: ");
+      println(n + 3);
+    choices:
+      A: { text: "10", why: "readLine gives the string \"7\", so + joins instead of adding." }
+      B: { text: "73", why: "Correct. n holds the text \"7\", and \"7\" + 3 joins to \"73\"." }
+      C: { text: "n3", why: "n has no quotes, so its value, 7, is used." }
+      D: { text: "Nothing; it causes an error", why: "Joining a string and a number is allowed. It just doesn't do math." }
+    answer: B
+
+  - id: u3.l5.q5
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.3"
+    prompt: What is printed?
+    inputs: ["4", "2.5"]
+    code: |
+      var qty = readInt("How many? ");
+      var price = readFloat("Price each? ");
+      println(qty * price);
+    choices:
+      A: { text: "6.5", why: "That's 4 + 2.5. The code multiplies." }
+      B: { text: "42.5", why: "Both values are numbers, and `*` always multiplies; it never joins." }
+      C: { text: "10", why: "Correct. readInt gives 4, readFloat gives 2.5, and 4 × 2.5 = 10." }
+      D: { text: "8", why: "That would happen if the price were read as a whole number, 2. readFloat keeps the .5." }
+    answer: C
+
+  - id: u3.l5.q6
+    difficulty: analysis
+    type: single
+    lang: js
+    ced: "3.1"
+    prompt: "This program should say how old the user will be in 10 years. When the user types 15, it prints `In 10 years: 1510`. Which change fixes it?"
+    inputs: ["15"]
+    code: |
+      var age = readLine("Age: ");
+      var later = age + 10;
+      println("In 10 years: " + later);
+    choices:
+      A: { text: "Change `readLine` to `readInt`", why: "Correct. Then age holds the number 15, and 15 + 10 is 25." }
+      B: { text: 'Change `age + 10` to `age + "10"`', why: "That still joins two pieces of text, giving 1510." }
+      C: { text: "Change `age + 10` to `10 + age`", why: "age is still text, so this joins too, giving 1015." }
+      D: { text: "Put `later` inside the quotes in the println", why: "Then it prints the word later instead of its value." }
+    answer: A
+    verify:
+      program: |
+        const fixes = {
+          A: q.code.replace('readLine', 'readInt'),
+          B: q.code.replace('age + 10', 'age + "10"'),
+          C: q.code.replace('age + 10', '10 + age'),
+          D: q.code.replace('"In 10 years: " + later', '"In 10 years: later"'),
+        };
+        answer(Object.keys(fixes).filter(L => { const r = runJS(fixes[L], { inputs: q.inputs }); return !r.error && r.out.join('|') === 'In 10 years: 25'; }));
+
+  - id: u3.l5.q7
+    difficulty: application
+    type: single
+    lang: ap
+    ced: "3.3"
+    prompt: "The user enters 3 and then 10. What is displayed?"
+    inputs: ["3", "10"]
+    code: |
+      a ← INPUT()
+      b ← INPUT()
+      DISPLAY(b - a)
+    choices:
+      A: { text: "13", why: "The code subtracts: b - a." }
+      B: { text: "-7", why: "That's a - b. The first value, 3, goes into a, and the code subtracts a from b." }
+      C: { text: "3 10", why: "DISPLAY shows one value here: the result of b - a." }
+      D: { text: "7", why: "Correct. a is 3 and b is 10, so b - a is 7." }
+    answer: D

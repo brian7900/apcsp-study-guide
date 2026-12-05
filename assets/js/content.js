@@ -40,11 +40,11 @@ export async function loadContent(base = 'content/') {
 
   const C = {
     site, assessments: assessments.assessments || {}, currentKey: assessments.current,
-    units: [], lessonById: new Map(), questions: new Map(), terms: [], errors,
+    units: [], lessonById: new Map(), questions: new Map(), terms: [], frqs: [], errors,
   };
 
   for (const u of site.units || []) {
-    const unit = { id: Number(u.id), title: u.title, folder: u.folder, ready: false, lessons: [], review: [], data: {} };
+    const unit = { id: Number(u.id), title: u.title, folder: u.folder, ready: false, lessons: [], review: [], frqs: [], data: {} };
     C.units.push(unit);
     if (!u.folder || u.ready === false) continue;
     const dir = `${base}units/${u.folder}/`;
@@ -70,8 +70,18 @@ export async function loadContent(base = 'content/') {
       unit.review = (rev.questions || []).map(q => tagQuestion(q, { unit: unit.id, lesson: null, bigIdea: (unit.data.bigIdeas || ['AAP'])[0] }, 'review'));
       for (const q of unit.review) C.questions.set(q.id, q);
     } catch (e) { if (!/HTTP 404/.test(e.message)) errors.push(e.message); }
+    if (unit.data.frq) {
+      try {
+        const f = await getYAML(dir + unit.data.frq);
+        unit.frqs = (f.frqs || []).map((q, i) => ({ ...q, unit: unit.id, n: i + 1, slug: `${unit.id}-${i + 1}`, lessons: (q.lessons || []).map(String), bigIdea: q.bigIdea || 'AAP' }));
+        C.frqs.push(...unit.frqs);
+      } catch (e) { errors.push(e.message); }
+    }
   }
   C.terms.sort((a, b) => a.term.localeCompare(b.term, undefined, { sensitivity: 'base' }));
+  if (site.cheatsheet) {
+    try { C.cheatsheet = await getYAML(base + site.cheatsheet); } catch (e) { errors.push(e.message); }
+  }
   return C;
 }
 
@@ -94,6 +104,15 @@ export function questionsForAssessment(C, key) {
   return scoredQuestions(C).filter(q => !q.exclude.includes(key) && (
     units.includes(q.unit) || (q.lesson && lessons.includes(q.lesson)) || ideas.includes(q.bigIdea) || (q.ced && ced.includes(String(q.ced)))
   ));
+}
+
+// Free-response questions for one test: same tags as the multiple-choice review set.
+export function frqsForAssessment(C, key) {
+  const a = C.assessments[key];
+  if (!a) return [];
+  const cov = a.covers || {};
+  const units = (cov.units || []).map(Number), lessons = (cov.lessons || []).map(String), ideas = cov.bigIdeas || [];
+  return C.frqs.filter(f => !(f.exclude || []).includes(key) && (units.includes(f.unit) || f.lessons.some(l => lessons.includes(l)) || ideas.includes(f.bigIdea)));
 }
 
 export function currentAssessment(C) {

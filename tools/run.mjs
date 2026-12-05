@@ -16,24 +16,37 @@ function randomizer(seed = 7) {
 
 function inputQueue(inputs = []) {
   const q = inputs.map(String);
-  const take = () => { if (!q.length) throw new Error('The program asked for more input than the question gives'); return q.shift(); };
+  const take = see => { if (!q.length) throw new Error('The program asked for more input than the question gives'); const t = q.shift(); if (see) see(t); return t; };
   return {
-    readLine: () => take(),
-    readInt: () => parseInt(take(), 10),
-    readFloat: () => parseFloat(take()),
-    readBoolean: () => take().trim().toLowerCase() === 'true',
+    readLine: (p, see) => take(see),
+    readInt: (p, see) => parseInt(take(see), 10),
+    readFloat: (p, see) => parseFloat(take(see)),
+    readBoolean: (p, see) => take(see).trim().toLowerCase() === 'true',
   };
 }
 
 const TIMEOUT = 300;
 
 // CodeHS JavaScript: println/print, read*, Randomizer; start() runs automatically if defined.
-export function runJS(code, { inputs = [], seed, extra = {} } = {}) {
+// With echo: true, each read prints its prompt on one line and "> what the user typed" on the next,
+// the same way FRQ sample runs are written.
+export function runJS(code, { inputs = [], seed, extra = {}, echo = false } = {}) {
   const lines = [''];
+  // Text containing "\n" continues on a new line, just as it does in the CodeHS console.
+  const add = x => { const parts = String(x).split('\n'); lines[lines.length - 1] += parts[0]; for (const p of parts.slice(1)) lines.push(p); };
+  const println = (x = '') => { add(x); lines.push(''); };
+  const iq = inputQueue(inputs);
+  const reads = echo ? Object.fromEntries(Object.entries(iq).map(([name, fn]) => [name, (prompt = '') => {
+    println(String(prompt).trimEnd());
+    let typed = null;
+    const v = fn.call(null, prompt, t => { typed = t; });
+    println('> ' + (typed ?? v));
+    return v;
+  }])) : iq;
   const ctx = {
-    println: (x = '') => { lines[lines.length - 1] += String(x); lines.push(''); },
-    print: x => { lines[lines.length - 1] += String(x); },
-    Randomizer: randomizer(seed), ...inputQueue(inputs), Math, ...extra,
+    println,
+    print: x => add(x),
+    Randomizer: randomizer(seed), ...reads, Math, ...extra,
   };
   vm.createContext(ctx);
   let error = null, timedOut = false;

@@ -25,8 +25,6 @@ terms:
     def: A program that models a real-world event or process, often using random numbers, so you can study it without doing it for real.
   - term: Magic number
     def: An unexplained number written straight into code. A named constant is clearer and easier to change.
-  - term: Constant
-    def: "A variable whose value is set once and not changed. By convention it's named in capitals, like `DECK_SIZE`."
 
 examples:
   - title: Rolling two dice

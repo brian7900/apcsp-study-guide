@@ -1,0 +1,214 @@
+# Unit 3 review quiz: mixes every lesson in the unit.
+questions:
+  - id: u3.r1
+    ced: "3.1"
+    difficulty: recall
+    type: single
+    lang: ap
+    prompt: "Which AP pseudocode does the same thing as the JavaScript `total = total + price * 2;`?"
+    choices:
+      A: { text: "`total = total + price * 2`", why: "In AP pseudocode, `=` compares two values. Storing a value uses `←`." }
+      B: { text: "`total ← total + price * 2`", why: "Correct. `←` stores the value on the right in the variable on the left, just like `=` in JavaScript." }
+      C: { text: "`total + price * 2 ← total`", why: "The arrow points into the variable that gets the value, so the variable goes on the left." }
+      D: { text: "`DISPLAY(total + price * 2)`", why: "This shows the value but never stores it in total." }
+    answer: B
+    verify: none
+
+  - id: u3.r2
+    ced: "3.3"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var a = 7;
+      var b = 2;
+      var c = a % b + a / b;
+      println(c);
+    choices:
+      A: { text: "4.5", why: "Correct. 7 % 2 is 1 and 7 / 2 is 3.5, so c is 1 + 3.5 = 4.5." }
+      B: { text: "4", why: "`/` keeps the decimal part: 7 / 2 is 3.5, not 3." }
+      C: { text: "1", why: "That's only `a % b`. The `+ a / b` part is added to it." }
+      D: { text: "3.5", why: "That's only `a / b`. The remainder, 1, is added to it." }
+    answer: A
+
+  - id: u3.r3
+    ced: "3.4"
+    difficulty: application
+    type: selectTwo
+    lang: js
+    prompt: "Which **two** statements print `55`?"
+    choices:
+      A: { text: '`println(5 + 5 + "");`', why: "5 + 5 adds to 10 before the empty string is joined, so this prints 10." }
+      B: { text: '`println("5" + 5);`', why: "Correct. One side is a string, so + joins them into \"55\"." }
+      C: { text: '`println(5 + "5");`', why: "Correct. It doesn't matter which side the string is on; + joins them." }
+      D: { text: '`println("5 + 5");`', why: "Everything is inside the quotes, so this prints the text 5 + 5." }
+    answer: [B, C]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runJS(strip(choices[L].text)); return !r.error && r.out.join('|') === '55'; }));
+
+  - id: u3.r4
+    ced: "3.4"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed?
+    inputs: ["Ava", "Lopez", "2029"]
+    code: |
+      var first = readLine("First name: ");
+      var last = readLine("Last name: ");
+      var year = readInt("Graduation year: ");
+      println(first + last + year % 100 + "@school.org");
+    choices:
+      A: { text: "AvaLopez2029@school.org", why: "The `% 100` runs first. 2029 % 100 is the remainder, 29." }
+      B: { text: "Ava Lopez 29@school.org", why: "+ joins text exactly as it is. Nothing adds spaces between the pieces." }
+      C: { text: "AvaLopez29@school.org", why: "Correct. % happens before +, so year % 100 is 29, and then everything is joined in order." }
+      D: { text: "AvaLopez20.29@school.org", why: "That's 2029 / 100. `%` gives the remainder, not the quotient." }
+    answer: C
+
+  - id: u3.r5
+    bigIdea: CRD
+    ced: "1.2"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Which of these is an **event** in event-driven programming?
+    choices:
+      A: { text: "A variable is set to 10", why: "That's an ordinary statement in the program, not something that happens to it from outside." }
+      B: { text: "The program prints its last line", why: "That's output, which happens in order as the program runs." }
+      C: { text: "Two numbers are added", why: "That's a calculation inside the program." }
+      D: { text: "The user clicks a button", why: "Correct. Events are actions like clicks and key presses that the program responds to." }
+    answer: D
+    verify: none
+
+  - id: u3.r6
+    ced: "3.1"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "After `var temp = 98.6;`, what data type is stored in temp?"
+    choices:
+      A: { text: "Float", why: "Correct. 98.6 is a number with a decimal part." }
+      B: { text: "Integer", why: "Integers are whole numbers. 98.6 has a decimal part." }
+      C: { text: "String", why: "There are no quotes, so it's a number, not text." }
+      D: { text: "Boolean", why: "Booleans are only true or false." }
+    answer: A
+    verify: none
+
+  - id: u3.r7
+    ced: "3.1"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      x ← 10
+      y ← x
+      x ← x + y
+      y ← y - 3
+      DISPLAY(x)
+      DISPLAY(y)
+    choices:
+      A: { text: "20 17", why: "y holds its own copy, 10. It doesn't become 20 when x changes, so y - 3 is 7." }
+      B: { text: "20 7", why: "Correct. y gets 10, x becomes 10 + 10 = 20, and y becomes 10 - 3 = 7." }
+      C: { text: "10 7", why: "Line 3 stores a new value in x: 10 + 10 = 20." }
+      D: { text: "20 10", why: "Line 4 changes y to y - 3." }
+    answer: B
+
+  - id: u3.r8
+    ced: "3.3"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var n = 3;
+      n *= n;
+      n += 1;
+      n = n % 4;
+      println(n);
+    choices:
+      A: { text: "3", why: "`n *= n` multiplies n by itself (3 × 3 = 9). It doesn't double it." }
+      B: { text: "10", why: "The last assignment replaces n with the remainder of 10 ÷ 4." }
+      C: { text: "2.5", why: "% gives the remainder, not the result of dividing." }
+      D: { text: "2", why: "Correct. n becomes 9, then 10, then 10 % 4 = 2." }
+    answer: D
+
+  - id: u3.r9
+    ced: "3.1"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: A program asks how many siblings the user has. Which function fits best?
+    choices:
+      A: { text: "`readFloat`", why: "Nobody has 2.5 siblings. A count is a whole number." }
+      B: { text: "`readLine`", why: "readLine gives text, which would make math with the answer go wrong." }
+      C: { text: "`readInt`", why: "Correct. A count of siblings is a whole number." }
+      D: { text: "`print`", why: "print shows output. It doesn't read input." }
+    answer: C
+    verify: none
+
+  - id: u3.r10
+    ced: "3.3"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "A program should print the average of two test scores, 80 and 91, which is 85.5. Which statement does that?"
+    choices:
+      A: { text: "`println((80 + 91) / 2);`", why: "Correct. The parentheses make it add first, then divide the total by 2." }
+      B: { text: "`println(80 + 91 / 2);`", why: "Division happens before addition, so only 91 is divided: 80 + 45.5 = 125.5." }
+      C: { text: "`println(80 + 91 % 2);`", why: "`%` gives a remainder. 91 % 2 is 1, so this prints 81." }
+      D: { text: '`println("80 + 91" / 2);`', why: "Text can't be divided, so this prints NaN (not a number)." }
+    answer: A
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runJS(strip(choices[L].text)); return !r.error && r.out.join('|') === '85.5'; }));
+
+  - id: u3.r11
+    ced: "3.1"
+    difficulty: recall
+    type: selectTwo
+    lang: none
+    prompt: "Which **two** are valid JavaScript variable names?"
+    choices:
+      A: { text: "`my score`", why: "Variable names can't contain spaces." }
+      B: { text: "`_count`", why: "Correct. A name may start with a letter, `$` or `_`." }
+      C: { text: "`3rdPlace`", why: "A name can't start with a digit." }
+      D: { text: "`totalScore`", why: "Correct. It starts with a letter and uses lowerCamelCase." }
+    answer: [B, D]
+    verify: none
+
+  - id: u3.r12
+    bigIdea: CRD
+    ced: "1.2"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "A fitness app shows your step count on your phone's screen. In this program, the step count on the screen is..."
+    choices:
+      A: { text: "input", why: "Input is data going into a program. The number on the screen is coming out." }
+      B: { text: "a constant", why: "Your step count changes, so it isn't a constant." }
+      C: { text: "an event", why: "An event is something like a tap or a key press that the program responds to." }
+      D: { text: "output", why: "Correct. Data a program sends to a screen is output." }
+    answer: D
+    verify: none
+
+  - id: u3.r13
+    ced: "3.4"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var item = "taco";
+      var count = 3;
+      print(count + " " + item + "s");
+      println(" for $" + count * 2);
+      println("Enjoy!\nCome back soon.");
+    choices:
+      A: { out: "3 tacos\n for $6\nEnjoy!\nCome back soon.", why: "`print` doesn't end the line, so \" for $6\" continues on the same line." }
+      B: { out: "3 tacos for $6\nEnjoy!\nCome back soon.", why: "Correct. print and println share the first line, `*` happens before `+`, and `\\n` starts a new line." }
+      C: { out: "3 tacos for $32\nEnjoy!\nCome back soon.", why: "`*` happens before `+`, so count * 2 is 6 before it's joined to the text." }
+      D: { out: "3 tacos for $6\nEnjoy!\\nCome back soon.", why: "Inside a string, `\\n` isn't printed as a backslash and an n. It starts a new line." }
+    answer: B

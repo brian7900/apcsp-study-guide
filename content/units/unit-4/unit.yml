@@ -22,6 +22,8 @@ objectives:
   - Trace a while loop, spot an infinite loop, and translate `while` into AP `REPEAT UNTIL` (which stops when its condition becomes **true**).
   - Use a loop and a half with `break` and a sentinel value.
 
+frq: frq.yml
+
 lessons:
   - 4.1-booleans.yml
   - 4.4-if-statements.yml

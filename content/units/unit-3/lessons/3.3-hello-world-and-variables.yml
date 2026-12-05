@@ -1,0 +1,258 @@
+id: "3.3"
+number: "3.3–3.4"
+title: Hello World and Variables
+blurb: Printing with println, storing values in variables, data types, and joining text with +.
+bigIdeas: [AAP, CRD]
+ced: ["3.1", "3.4", "1.2"]
+
+summary: |
+  - `println("Hello World.");` prints a line of text and then moves to a new line. `print` prints without moving to a new line. Inside text, `\n` starts a new line.
+  - In CodeHS, your code goes inside `function start() { }`, and CodeHS runs `start` for you.
+  - A **sequential** program runs top to bottom the same way every time. An **event-driven** program runs some code only when something happens, like a click or a key press.
+  - **Input** is data going into a program (typing, clicking). **Output** is data coming out (text on the screen, a sound).
+  - A **value** is one piece of information: a number like `22`, or a **string** like `"hi"` (text in double quotes). `"123"` is a string; `123` is a number.
+  - A **variable** is a named container that holds **one** value. Make one with `var`: `var score = 10;`. Giving it a new value replaces the old one.
+  - `=` means "store this value in this variable." The AP exam writes it as `←`.
+  - `+` adds numbers but **joins** strings (concatenation). If either side is a string, you get a string: `4 + "now"` is `"4now"`.
+
+terms:
+  - term: println
+    def: The CodeHS JavaScript function that prints a value and then moves to a new line.
+    ap: "`DISPLAY(value)`"
+  - term: print
+    def: Prints a value without moving to a new line, so the next output continues on the same line.
+  - term: Value
+    def: One piece of information, such as the number 22 or the string "hi".
+  - term: String
+    def: Text. Any characters inside double quotes, such as "hi there" or "123".
+    short: Text inside double quotes, like "hi" or "123".
+  - term: Variable
+    def: A named container that holds one value at a time. A new assignment replaces the old value.
+    short: Named container that holds one value at a time.
+  - term: Assignment
+    def: "Storing a value in a variable. JavaScript writes `x = 5;` and AP pseudocode writes `x ← 5`."
+  - term: Concatenation
+    def: "Joining strings with `+`. `\"for\" + \"ever\"` is `\"forever\"`, and `\"gr\" + 8` is `\"gr8\"`."
+    short: "Joining text with +: \"gr\" + 8 is \"gr8\"."
+  - term: Integer
+    def: A whole number, such as -3, 0 or 22.
+  - term: Float
+    def: A number that can have a decimal part, such as 40.25 or -0.11.
+    short: A number with a decimal part, like 40.25.
+  - term: Data type
+    def: "The kind of value: an integer, a float, a Boolean (`true` or `false`) or a string."
+  - term: Sequential programming
+    def: Programming where the statements run in order, top to bottom, the same way every time.
+  - term: Event-driven programming
+    def: Programming where some statements run only when an event happens, such as a mouse click or a key press.
+    short: Code that runs when an event happens, like a click.
+  - term: Input
+    def: Data sent to a program for it to process, such as typing, clicking, speaking or a photo.
+  - term: Output
+    def: Data a program sends to a device, such as text on a screen, a sound or a vibration.
+  - term: User interface
+    def: The inputs and outputs a person uses to interact with a program, such as buttons, menus, text and images.
+  - term: lowerCamelCase
+    def: "A naming style that joins words and capitalizes each new word after the first, like `numApples` or `totalScore`."
+
+examples:
+  - title: Hello World
+    intro: CodeHS runs the `start` function for you, one line at a time from the top.
+    js: |
+      function start() {
+          println("Hello World.");
+          print("Nice to ");
+          println("meet you!");
+      }
+    output: "Hello World.\nNice to meet you!"
+    explain: "`println` ends its line, so the next output starts fresh. `print` doesn't, so \"meet you!\" lands on the same line as \"Nice to \"."
+  - title: Tracing variables
+    intro: Each variable holds one value. When a line stores a new value, the old one is gone.
+    js: |
+      var a = 3;
+      var b = a + 2;
+      a = a * 4;
+      b = b + a;
+      println(a);
+      println(b);
+    ap: |
+      a ← 3
+      b ← a + 2
+      a ← a * 4
+      b ← b + a
+      DISPLAY(a)
+      DISPLAY(b)
+    output: "12\n17"
+    explain: "Track both values line by line: a is 3, b is 5, a becomes 12, b becomes 5 + 12 = 17. On the AP exam, DISPLAY shows both on one line: 12 17."
+  - title: Joining text and numbers
+    intro: "`+` works left to right. Once it has made a string, every `+` after that joins instead of adding."
+    js: |
+      var name = "Jordan";
+      var year = 2028;
+      println(name + " graduates in " + year);
+      println("Next year: " + (year + 1));
+      println("Not this: " + year + 1);
+    output: "Jordan graduates in 2028\nNext year: 2029\nNot this: 20281"
+    explain: "In the last line, \"Not this: \" + 2028 is already text, so + 1 sticks a 1 on the end. The parentheses in the second line make JavaScript add first."
+
+misconceptions:
+  - wrong: '`"123"` and `123` are the same thing.'
+    right: 'The quotes make `"123"` a string. `"123" + 1` is `"1231"`, but `123 + 1` is `124`.'
+  - wrong: "`x = x + 1` can never be true, so it's an error."
+    right: "In programming, `=` means store, not equals. Take x's value, add 1, and store the result back in x."
+  - wrong: "After `b = a;`, b changes whenever a changes."
+    right: "b gets a copy of a's value at that moment. Changing a later doesn't touch b."
+  - wrong: '`println("name")` prints what the variable name holds.'
+    right: "The quotes make it text, so it prints the word name. Leave off the quotes to print the variable's value."
+
+check:
+  - id: u3.l3.c1
+    prompt: Which of these is a string?
+    choices:
+      A: { text: "`42`", why: "No quotes, so it's a number." }
+      B: { text: '`"42"`', why: "Right. The double quotes make it a string, even though it looks like a number." }
+      C: { text: "`4.2`", why: "No quotes, so it's a number (a float)." }
+    answer: B
+  - id: u3.l3.c2
+    prompt: "What does `x = x + 1;` do?"
+    choices:
+      A: { text: "Adds 1 to x and stores the result back in x", why: "Right. `=` stores the value on its right in the variable on its left." }
+      B: { text: "Checks whether x equals x + 1", why: "`=` stores a value. Checking for equal uses `==`, which comes in Unit 4." }
+      C: { text: "Causes an error, because x can't equal x + 1", why: "It isn't a math equation. It's an instruction to store a new value." }
+    answer: A
+  - id: u3.l3.c3
+    prompt: "A weather app shows today's temperature on your phone's screen. The temperature on the screen is..."
+    choices:
+      A: { text: "input", why: "Input goes into the program. The temperature is coming out to you." }
+      B: { text: "output", why: "Right. Data the program sends to a screen is output." }
+    answer: B
+
+quiz:
+  - id: u3.l3.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.1"
+    prompt: Which is a valid JavaScript variable name?
+    choices:
+      A: { text: "`2ndPlace`", why: "A variable name can't start with a digit." }
+      B: { text: "`first place`", why: "A variable name can't have a space in it." }
+      C: { text: "`firstPlace`", why: "Correct. It starts with a letter, has no spaces, and uses lowerCamelCase." }
+      D: { text: '`"firstPlace"`', why: "The quotes make this a string value, not a variable name." }
+    answer: C
+    verify: none
+
+  - id: u3.l3.q2
+    bigIdea: CRD
+    ced: "1.2"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "A game moves your character only when you press an arrow key. What kind of programming is this?"
+    choices:
+      A: { text: "Event-driven programming", why: "Correct. The key press is an event, and code runs in response to it." }
+      B: { text: "Sequential programming", why: "A sequential program runs top to bottom the same way every time, without waiting for events." }
+      C: { text: "An infinite loop", why: "An infinite loop never stops on its own. This game responds to the player." }
+      D: { text: "Concatenation", why: "Concatenation is joining strings with +." }
+    answer: A
+    verify: none
+
+  - id: u3.l3.q3
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.1"
+    prompt: What is printed when this code runs?
+    code: |
+      var a = 5;
+      var b = a;
+      a = 9;
+      println(b);
+    choices:
+      A: { text: "9", why: "b got a copy of a's value (5) on line 2. Changing a afterward doesn't change b." }
+      B: { text: "a", why: "b holds a number, not the letter a." }
+      C: { text: "14", why: "Nothing adds 5 and 9. b is set once, to 5." }
+      D: { text: "5", why: "Correct. On line 2, b gets a copy of the 5 in a. Line 3 changes only a." }
+    answer: D
+
+  - id: u3.l3.q4
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.4"
+    prompt: What is printed when this code runs?
+    code: |
+      println("Score: " + 7 + 3);
+    choices:
+      A: { text: "Score: 10", why: "`+` works left to right. \"Score: \" + 7 is already a string, so + 3 joins instead of adding." }
+      B: { text: "Score: 73", why: "Correct. \"Score: \" + 7 makes \"Score: 7\", and joining 3 makes \"Score: 73\"." }
+      C: { text: "Score: 7 + 3", why: "The 7 + 3 isn't inside the quotes, so JavaScript evaluates it rather than printing it as text." }
+      D: { text: "Nothing; it causes an error", why: "Joining a string and a number is allowed. The result is a string." }
+    answer: B
+
+  - id: u3.l3.q5
+    difficulty: application
+    type: single
+    lang: ap
+    ced: "3.1"
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      x ← 4
+      y ← x * 2
+      x ← y - 1
+      DISPLAY(x)
+      DISPLAY(y)
+    choices:
+      A: { text: "7 8", why: "Correct. y is 4 × 2 = 8, then x becomes 8 - 1 = 7." }
+      B: { text: "4 8", why: "x doesn't stay 4. Line 3 stores a new value in it." }
+      C: { text: "7 7", why: "y was set to 8 on line 2. Changing x later doesn't recalculate y." }
+      D: { text: "3 8", why: "x becomes y - 1, and y is 8, so x is 7." }
+    answer: A
+
+  - id: u3.l3.q6
+    difficulty: analysis
+    type: single
+    lang: js
+    ced: "3.4"
+    prompt: 'The variable `name` holds `"Sam"`. Which statement prints `Hi, Sam!`?'
+    choices:
+      A: { text: '`println("Hi, name!");`', why: "name is inside the quotes, so it's printed as the word name." }
+      B: { text: '`println("Hi, " + "name" + "!");`', why: "The quotes around name make it text, so this prints Hi, name!" }
+      C: { text: '`println("Hi, " + name + "!");`', why: "Correct. name has no quotes, so its value, Sam, is joined into the text." }
+      D: { text: '`println(Hi, + name + !);`', why: "Hi, and ! need quotes to be text. Without them, the code has errors." }
+    answer: C
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runJS('var name = "Sam";\n' + strip(choices[L].text)); return !r.error && r.out.join('|') === 'Hi, Sam!'; }));
+
+  - id: u3.l3.q7
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.1"
+    prompt: 'What is the data type of `"false"`, written with quotes?'
+    choices:
+      A: { text: "Boolean", why: "`false` without quotes is a Boolean. With quotes, it's text." }
+      B: { text: "Integer", why: "An integer is a whole number. This is text." }
+      C: { text: "Float", why: "A float is a number with a decimal part. This is text." }
+      D: { text: "String", why: "Correct. Anything inside double quotes is a string." }
+    answer: D
+    verify: none
+
+  - id: u3.l3.q8
+    difficulty: analysis
+    type: single
+    lang: js
+    ced: "3.4"
+    prompt: What is printed when this code runs?
+    code: |
+      print("A");
+      println("B");
+      print("C");
+      println("D");
+    choices:
+      A: { out: "A\nB\nC\nD", why: "`print` doesn't move to a new line, so A and B share a line, and so do C and D." }
+      B: { out: "AB\nCD", why: "Correct. print(\"A\") stays on the line, println(\"B\") finishes it, and the same happens with C and D." }
+      C: { out: "ABCD", why: "`println(\"B\")` ends the first line, so C starts a new one." }
+      D: { out: "A\nBC\nD", why: "That's what you'd get if print started a new line and println didn't. It's the other way around." }
+    answer: B

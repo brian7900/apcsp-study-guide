@@ -1,0 +1,268 @@
+# Free-response practice for Unit 3. Only input, variables, math and printing: no if statements or loops.
+# In a sample run, a line that starts with "> " is what the user types.
+
+frqs:
+  - id: u3.frq1
+    title: Road Trip Gas Money
+    blurb: Read four inputs, calculate gallons, total cost and each person's share, and print them with toFixed.
+    lessons: ["3.5", "3.6"]
+    bigIdea: AAP
+    ced: ["3.1", "3.3"]
+    minutes: 15
+    scenario: |
+      You and some friends are taking a road trip and splitting the cost of gas. Write a program that works out how much each person owes.
+    task: |
+      Write the program inside `function start()`. It should:
+
+      1. Ask for the length of the trip in miles (a whole number).
+      2. Ask how many miles per gallon the car gets (a whole number).
+      3. Ask for the price of gas per gallon (a number with cents, like 3.40).
+      4. Ask how many people are splitting the cost (a whole number).
+      5. Print three lines:
+         - `Gallons needed: ` and the gallons, with **1** decimal place
+         - `Total gas cost: $` and the cost, with **2** decimal places
+         - `Each person pays: $` and each person's share, with **2** decimal places
+
+      Gallons needed = miles ÷ miles per gallon. Total cost = gallons × price per gallon.
+    runs:
+      - inputs: ["300", "25", "3.40", "4"]
+        transcript: |
+          How many miles is the trip?
+          > 300
+          How many miles per gallon does the car get?
+          > 25
+          Price of gas per gallon?
+          > 3.40
+          How many people are splitting the cost?
+          > 4
+          Gallons needed: 12.0
+          Total gas cost: $40.80
+          Each person pays: $10.20
+      - inputs: ["150", "30", "3.59", "3"]
+        transcript: |
+          How many miles is the trip?
+          > 150
+          How many miles per gallon does the car get?
+          > 30
+          Price of gas per gallon?
+          > 3.59
+          How many people are splitting the cost?
+          > 3
+          Gallons needed: 5.0
+          Total gas cost: $17.95
+          Each person pays: $5.98
+      - inputs: ["100", "40", "4.00", "2"]
+        transcript: |
+          How many miles is the trip?
+          > 100
+          How many miles per gallon does the car get?
+          > 40
+          Price of gas per gallon?
+          > 4.00
+          How many people are splitting the cost?
+          > 2
+          Gallons needed: 2.5
+          Total gas cost: $10.00
+          Each person pays: $5.00
+    hint: |
+      Store each answer in its own variable, then make one variable for each calculation. Which read function keeps the cents in a price?
+    rubricNote: Start each part at full points and take points off for what's missing or wrong. A mistake costs points in one part only.
+    rubric:
+      - key: A
+        name: Input
+        points: 3
+        levels:
+          - { points: 3, text: "Four inputs, each stored in a variable: `readInt` for miles, miles per gallon and people, and `readFloat` for the price." }
+          - { points: 2, text: "One mistake: one input is missing, or the wrong read function is used, such as `readInt` for the price (3.40 becomes 3) or `readLine` for a number." }
+          - { points: 1, text: "Two or more mistakes." }
+          - { points: 0, text: "No input." }
+      - key: B
+        name: Calculations
+        points: 3
+        levels:
+          - { points: 3, text: "Gallons = miles / mpg, total = gallons × price, and share = total / people, all correct." }
+          - { points: 2, text: "One calculation is wrong, such as `mpg / miles`." }
+          - { points: 1, text: "Two calculations are wrong." }
+          - { points: 0, text: "No calculations." }
+      - key: C
+        name: Output
+        points: 3
+        levels:
+          - { points: 3, text: "Three lines with their labels, the gallons shown with `toFixed(1)` and both money amounts with `toFixed(2)`." }
+          - { points: 2, text: "One mistake: a missing `toFixed`, a missing label or `$`, or one line missing." }
+          - { points: 1, text: "Two or more mistakes." }
+          - { points: 0, text: "Nothing is printed." }
+      - key: D
+        name: Syntax
+        points: 1
+        levels:
+          - { points: 1, text: "Runs with no errors. One tiny slip, such as a missing semicolon, is fine." }
+          - { points: 0, text: "Errors that would stop the program, such as missing quotes or parentheses." }
+    sample:
+      js: |
+        function start() {
+            var miles = readInt("How many miles is the trip? ");
+            var mpg = readInt("How many miles per gallon does the car get? ");
+            var pricePerGallon = readFloat("Price of gas per gallon? ");
+            var people = readInt("How many people are splitting the cost? ");
+            var gallons = miles / mpg;
+            var totalCost = gallons * pricePerGallon;
+            var share = totalCost / people;
+            println("Gallons needed: " + gallons.toFixed(1));
+            println("Total gas cost: $" + totalCost.toFixed(2));
+            println("Each person pays: $" + share.toFixed(2));
+        }
+      apNote: "On the AP exam, input is `INPUT()` with no prompt, and there's no toFixed, so the numbers are displayed as they are."
+      ap: |
+        miles ← INPUT()
+        mpg ← INPUT()
+        price ← INPUT()
+        people ← INPUT()
+        gallons ← miles / mpg
+        cost ← gallons * price
+        DISPLAY(gallons)
+        DISPLAY(cost)
+        DISPLAY(cost / people)
+      apCheck:
+        - { inputs: [100, 40, 4, 2], output: "2.5 10 5" }
+        - { inputs: [300, 25, 4, 4], output: "12 48 12" }
+      notes: |
+        You could also do it in one line, like `(miles / mpg) * pricePerGallon / people`, but separate variables make each step easy to check.
+    mistakes:
+      - "Reading the price with `readInt`. Then 3.40 becomes 3 and every dollar amount is wrong."
+      - "Dividing the wrong way: `mpg / miles` gives a tiny number instead of the gallons."
+      - "Leaving off `toFixed(2)`. The first sample run would print `$10.2` instead of `$10.20`."
+      - "Putting the variable name in quotes, like `\"totalCost\"`, which prints the word instead of the number."
+
+  - id: u3.frq2
+    title: Movie Marathon
+    blurb: Use % and a constant to turn total minutes into hours and minutes, and find an average.
+    lessons: ["3.5", "3.6"]
+    bigIdea: AAP
+    ced: ["3.1", "3.3"]
+    minutes: 15
+    scenario: |
+      Your friends are planning a three-movie marathon. Write a program that shows how long the marathon will take.
+    task: |
+      Write the program with a constant `MINS_IN_HOUR` set to 60, declared before `function start()`. Inside `start`, the program should:
+
+      1. Ask for the length of each of the three movies in minutes (whole numbers).
+      2. Print `Total: ` followed by the total minutes and ` minutes`.
+      3. Print the total as whole hours and leftover minutes: `That's 5 hours and 57 minutes.`
+      4. Print `Average movie: ` followed by the average length with **1** decimal place and ` minutes`.
+    starter: |
+      var MINS_IN_HOUR = 60;
+
+      function start() {
+          // Your code here
+      }
+    starterCaption: Starter code
+    runs:
+      - inputs: ["120", "95", "142"]
+        transcript: |
+          Length of movie 1 (minutes):
+          > 120
+          Length of movie 2 (minutes):
+          > 95
+          Length of movie 3 (minutes):
+          > 142
+          Total: 357 minutes
+          That's 5 hours and 57 minutes.
+          Average movie: 119.0 minutes
+      - inputs: ["90", "90", "90"]
+        transcript: |
+          Length of movie 1 (minutes):
+          > 90
+          Length of movie 2 (minutes):
+          > 90
+          Length of movie 3 (minutes):
+          > 90
+          Total: 270 minutes
+          That's 4 hours and 30 minutes.
+          Average movie: 90.0 minutes
+      - inputs: ["60", "45", "15"]
+        transcript: |
+          Length of movie 1 (minutes):
+          > 60
+          Length of movie 2 (minutes):
+          > 45
+          Length of movie 3 (minutes):
+          > 15
+          Total: 120 minutes
+          That's 2 hours and 0 minutes.
+          Average movie: 40.0 minutes
+    hint: |
+      `total % MINS_IN_HOUR` gives the minutes left over after taking out all the full hours. Subtract those leftover minutes from the total before you divide by 60, and the hours come out as a whole number.
+    rubricNote: Start each part at full points and take points off for what's missing or wrong. A mistake costs points in one part only.
+    rubric:
+      - key: A
+        name: Input
+        points: 2
+        levels:
+          - { points: 2, text: "Three `readInt` calls, each stored in a variable." }
+          - { points: 1, text: "One input is missing, or `readLine` is used, so `+` joins the lengths as text (\"12095142\")." }
+          - { points: 0, text: "No input." }
+      - key: B
+        name: Total
+        points: 2
+        levels:
+          - { points: 2, text: "Adds all three lengths and prints the `Total:` line." }
+          - { points: 1, text: "One mistake: a movie is left out, or the line is missing its label." }
+          - { points: 0, text: "No total." }
+      - key: C
+        name: Hours and minutes
+        points: 3
+        levels:
+          - { points: 3, text: "Leftover minutes with `% MINS_IN_HOUR` (or `% 60`) and whole hours, such as `(total - minutes) / MINS_IN_HOUR`, printed in the sentence." }
+          - { points: 2, text: "One mistake, such as `hours = total / 60`, which prints 5.95 instead of 5." }
+          - { points: 1, text: "Only the hours or only the minutes is right." }
+          - { points: 0, text: "Missing." }
+      - key: D
+        name: Average
+        points: 2
+        levels:
+          - { points: 2, text: "Divides the whole total by 3 and prints it with `toFixed(1)`." }
+          - { points: 1, text: "One mistake: no parentheses, so only the third movie is divided (`m1 + m2 + m3 / 3`), or no `toFixed(1)`." }
+          - { points: 0, text: "Missing." }
+      - key: E
+        name: Syntax
+        points: 1
+        levels:
+          - { points: 1, text: "Runs with no errors. One tiny slip, such as a missing semicolon, is fine." }
+          - { points: 0, text: "Errors that would stop the program, such as missing quotes or parentheses." }
+    sample:
+      js: |
+        var MINS_IN_HOUR = 60;
+
+        function start() {
+            var movie1 = readInt("Length of movie 1 (minutes): ");
+            var movie2 = readInt("Length of movie 2 (minutes): ");
+            var movie3 = readInt("Length of movie 3 (minutes): ");
+            var total = movie1 + movie2 + movie3;
+            var minutes = total % MINS_IN_HOUR;
+            var hours = (total - minutes) / MINS_IN_HOUR;
+            var average = total / 3;
+            println("Total: " + total + " minutes");
+            println("That's " + hours + " hours and " + minutes + " minutes.");
+            println("Average movie: " + average.toFixed(1) + " minutes");
+        }
+      apNote: "The same steps in AP pseudocode, using MOD for the leftover minutes."
+      ap: |
+        m1 ← INPUT()
+        m2 ← INPUT()
+        m3 ← INPUT()
+        total ← m1 + m2 + m3
+        minutes ← total MOD 60
+        hours ← (total - minutes) / 60
+        DISPLAY(total)
+        DISPLAY(hours)
+        DISPLAY(minutes)
+        DISPLAY(total / 3)
+      apCheck:
+        - { inputs: [120, 95, 142], output: "357 5 57 119" }
+        - { inputs: [60, 45, 15], output: "120 2 0 40" }
+    mistakes:
+      - "`hours = total / 60` gives 5.95 for 357 minutes. That's 5.95 hours, not 5 hours and 57 minutes."
+      - "`movie1 + movie2 + movie3 / 3` divides only the third movie. Put the total in parentheses or use the total variable."
+      - "Reading with `readLine`, so `\"120\" + \"95\"` joins to \"12095\"."
+      - "Forgetting `toFixed(1)`, so the second run prints `90` instead of `90.0`."

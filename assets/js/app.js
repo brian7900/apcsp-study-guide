@@ -9,6 +9,8 @@ import * as lesson from './views/lesson.js';
 import * as practice from './views/practice.js';
 import * as study from './views/study.js';
 import * as assess from './views/assessment.js';
+import * as frq from './views/frq.js';
+import * as cheat from './views/cheatsheet.js';
 
 const main = document.getElementById('main');
 let C = null, cleanup = null;
@@ -25,10 +27,13 @@ const ROUTES = [
   [/^flashcards$/, () => study.renderFlashcards(C)],
   [/^glossary$/, () => study.renderGlossary(C)],
   [/^assessment$/, () => assess.render(C)],
+  [/^frq$/, () => frq.renderIndex(C)],
+  [/^cheatsheet$/, () => cheat.render(C)],
+  [/^frq-(\d+-\d+)$/, m => frq.render(C, m[1])],
 ];
 
-const NAV = [['home', 'Home'], ['units', 'Units'], ['practice', 'Practice test'], ['review', 'Review'], ['flashcards', 'Flashcards'], ['glossary', 'Glossary'], ['assessment', 'Assessment info']];
-const SECTION = { unit: 'units', lesson: 'units', quiz: 'units', print: 'units' };
+const NAV = [['home', 'Home'], ['units', 'Units'], ['practice', 'Practice test'], ['frq', 'FRQs'], ['review', 'Review'], ['flashcards', 'Flashcards'], ['glossary', 'Glossary'], ['cheatsheet', 'Cheat sheet'], ['assessment', 'Test info']];
+const SECTION = { unit: 'units', lesson: 'units', quiz: 'units', print: 'units', frq: 'frq' };
 
 function route() {
   if (!C) return;

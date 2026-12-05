@@ -1,0 +1,68 @@
+id: 3
+title: Programming with JavaScript
+tagline: Printing, variables, data types, user input and math in CodeHS JavaScript, with the AP pseudocode for each.
+bigIdeas: [AAP, CRD]
+
+overview: |
+  In Unit 1 you wrote programs that moved Karel around a grid. Now you write programs that work with **information**: names, numbers, prices and answers the user types in.
+
+  You start by printing with `println`, then store values in **variables** and learn the four data types you'll use most: integers, floats, Booleans and strings. Next you ask the user for input with `readLine`, `readInt` and `readFloat`. Finally you do **math**: the arithmetic operators, the remainder operator `%`, shortcuts like `++` and `+=`, and constants.
+
+why: |
+  Every program you'll ever write stores and changes data, and nearly every useful one takes input and produces output. The AP exam asks you to trace variables through a series of assignments, to evaluate expressions that mix `+`, `*` and `MOD`, and to say what kind of data a program works with.
+
+  Watch the difference between `=` in JavaScript and `←` on the AP exam. Both mean "store this value in this variable," and you'll see `←` on almost every AP code question.
+
+objectives:
+  - Print text and values with `println` and `print`, and join text with `+` (concatenation).
+  - Explain the difference between sequential and event-driven programs, and identify the inputs and outputs of a program.
+  - Create and name variables correctly, and trace their values through a series of assignments in JavaScript and AP pseudocode (`←`).
+  - Tell integers, floats, Booleans and strings apart, and predict what `+` does with numbers, strings, or one of each.
+  - Choose `readLine`, `readInt` or `readFloat` to get the kind of input a program needs.
+  - Evaluate expressions with `+ - * / %` using the order of operations, and write `%` as `MOD` in AP pseudocode.
+  - Use `++`, `--`, `+=`, constants and `toFixed`.
+
+frq: frq.yml
+
+lessons:
+  - 3.3-hello-world-and-variables.yml
+  - 3.5-user-input.yml
+  - 3.6-basic-math.yml
+
+printSheet:
+  ideas:
+    - lesson: "3.3–3.4"
+      title: Hello World and variables
+      points:
+        - "`println` prints and moves to a new line; `print` stays on the same line; `\\n` starts a new line inside text."
+        - "A variable holds **one** value. A new assignment replaces the old one."
+        - "Names: start with a letter, `$` or `_`; no spaces; case-sensitive; write them in lowerCamelCase."
+        - "Types: integer `5`, float `40.25`, Boolean `true`, string `\"hi\"`. `\"123\"` is a string."
+        - "`+` adds numbers but joins strings: `4 + \"now\"` is `\"4now\"`."
+    - lesson: "3.5"
+      title: User input
+      points:
+        - "`readLine` gives a string, `readInt` a whole number, `readFloat` a decimal number."
+        - "The prompt is shown to the user; the value they type is what gets stored."
+        - "`readLine` then `+ 1` joins text: `\"5\" + 1` is `\"51\"`."
+    - lesson: "3.6"
+      title: Basic math
+      points:
+        - "`* / %` happen before `+ -`; parentheses go first. `/` keeps decimals: `7 / 2` is `3.5`."
+        - "`%` is the remainder: `17 % 5` is `2`. A number `% 2` is `0` when it's even."
+        - "`x++` adds 1; `x += 5` adds 5. Constants are named in capitals, like `MINS_IN_HOUR`."
+        - "`total.toFixed(2)` shows 2 decimal places: `45` becomes `45.00`."
+  syntax:
+    - ['println("Hi");', 'DISPLAY("Hi")']
+    - ["var x = 5;", "x ← 5"]
+    - ["x = x + 1;   x++;", "x ← x + 1"]
+    - ['readLine("?")  readInt("?")', "INPUT()"]
+    - ["a % b", "a MOD b"]
+    - ["a / b  (7 / 2 is 3.5)", "a / b  (7 / 2 is 3.5)"]
+  terms: [Variable, Concatenation, String, Float, Event-driven programming, Modulus, Constant, Increment]
+  watchOut:
+    - "`println(\"name\")` prints the word name. `println(name)` prints what the variable holds."
+    - "Text first means joining: `\"Total: \" + 4 + 6` is `\"Total: 46\"`. Use parentheses: `\"Total: \" + (4 + 6)`."
+    - "`readLine` gives text, so use `readInt` or `readFloat` when you need to do math."
+    - "`2 + 3 * 4` is 14, not 20."
+    - "`x + 1` doesn't change x. `x = x + 1` or `x++` does."

@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const C = p => path.join(ROOT, 'content', p);
 const read = p => parseYAML(fs.readFileSync(p, 'utf8'));
 const fails = [], warns = [];
-let verified = 0, conceptual = 0, total = 0, verifiedExamples = 0;
+let verified = 0, conceptual = 0, total = 0, verifiedExamples = 0, frqCount = 0, frqRuns = 0;
 const LETTERS = ['A', 'B', 'C', 'D'];
 const DIFF = ['recall', 'application', 'analysis'];
 const LANGS = ['js', 'ap', 'karel', 'robot', 'none'];
@@ -115,6 +115,44 @@ function balance(list, label) {
   return desc;
 }
 
+// ---- free-response questions ----
+function checkFRQ(f, where) {
+  const tag = `${where} ${f.id || '(no id)'}`;
+  const err = m => fails.push(`${tag}: ${m}`);
+  for (const k of ['id', 'title', 'blurb', 'lessons', 'task', 'rubric', 'sample', 'runs']) if (f[k] == null) err(`missing ${k}`);
+  if (!f.id) return;
+  if (ids.has(f.id)) err('duplicate id'); ids.add(f.id);
+  frqCount++;
+  let pts = 0;
+  for (const p of f.rubric || []) {
+    if (!p.key || !p.name || p.points == null || !(p.levels || []).length) { err(`rubric part ${p.key || '?'} needs key, name, points and levels`); continue; }
+    pts += Number(p.points);
+    const lv = p.levels.map(l => Number(l.points));
+    if (lv[0] !== Number(p.points)) err(`rubric part ${p.key}: top level is ${lv[0]} but the part is worth ${p.points}`);
+    if (lv.at(-1) !== 0) err(`rubric part ${p.key}: lowest level should be 0 points`);
+    if (lv.some((x, i) => i && x >= lv[i - 1])) err(`rubric part ${p.key}: levels should go from most to fewest points`);
+    for (const l of p.levels) if (!l.text) err(`rubric part ${p.key}: a level has no description`);
+  }
+  if (!pts) err('rubric is worth 0 points');
+  const js = f.sample?.js;
+  if (!js) return err('sample.js is missing');
+  for (const [n, run] of (f.runs || []).entries()) {
+    const r = runJS(js, { inputs: run.inputs || [], echo: true });
+    const want = String(run.transcript || '').replace(/\n+$/, '').split('\n').map(x => x.trimEnd());
+    const got = r.out.map(x => x.trimEnd());
+    if (r.error) { err(`sample run ${n + 1}: sample answer threw ${r.error.message}`); continue; }
+    if (r.timedOut) { err(`sample run ${n + 1}: sample answer never finished`); continue; }
+    if (want.join('\n') !== got.join('\n')) { err(`sample run ${n + 1} does not match what the sample answer prints.\nPage shows:\n${want.join('\n')}\nSample answer prints:\n${got.join('\n')}`); continue; }
+    frqRuns++;
+  }
+  for (const [n, c] of (f.sample.apCheck || []).entries()) {
+    const r = runAP(f.sample.ap, { inputs: c.inputs || [] });
+    if (r.error || r.timedOut || (r.out[0] || '') !== String(c.output)) err(`AP sample check ${n + 1}: expected ${JSON.stringify(c.output)} but got ${JSON.stringify(r.out[0] || '')}${r.error ? ' / ' + r.error.message : ''}`);
+    else frqRuns++;
+  }
+  if (f.sample.ap && !(f.sample.apCheck || []).length) warns.push(`${tag}: the AP sample has no apCheck, so it isn't run`);
+}
+
 // ---- walk the content ----
 const site = read(C('site.yml'));
 const assessments = read(C('assessments.yml'));
@@ -139,12 +177,12 @@ for (const u of site.units) {
       if (x.output == null) continue;
       const want = String(x.output);
       if (x.js) {
-        const r = x.world ? runKarel(x.js, x.world) : runJS(x.js);
+        const r = x.world ? runKarel(x.js, x.world) : runJS(x.js, { inputs: x.inputs || [] });
         if (r.error || r.timedOut || r.out.join('\n') !== want) fails.push(`${f} example ${n + 1} (JavaScript): shows ${JSON.stringify(want)} but prints ${JSON.stringify(r.out.join('\n'))}${r.error ? ' / ' + r.error.message : ''}`);
         else verifiedExamples++;
       }
       if (x.ap) {
-        const r = runAP(x.ap);
+        const r = x.world ? runRobot(x.ap, x.world) : runAP(x.ap, { inputs: x.inputs || [] });
         if (r.error || r.timedOut || (r.out[0] || '') !== want.replace(/\n/g, ' ').trim()) fails.push(`${f} example ${n + 1} (AP): shows ${JSON.stringify(want)} but displays ${JSON.stringify(r.out[0] || '')}${r.error ? ' / ' + r.error.message : ''}`);
         else verifiedExamples++;
       }
@@ -157,11 +195,19 @@ for (const u of site.units) {
     qs.forEach(q => check(q, `${u.folder}/review.yml`));
     report.push(`Unit ${u.id} review: ${qs.length} questions, letters ${balance(qs, `Unit ${u.id} review`)}`);
   } catch (e) { if (e.code !== 'ENOENT') fails.push(`${u.folder}/review.yml: ${e.message}`); }
+  if (unit.frq) {
+    let F = null;
+    try { F = read(path.join(dir, unit.frq)); }
+    catch (e) { fails.push(`${u.folder}/${unit.frq}: ${e.code === 'ENOENT' ? 'file not found' : e.message}`); }
+    const list = F?.frqs || [];
+    list.forEach(f => checkFRQ(f, `${u.folder}/${unit.frq}`));
+    if (F) report.push(`Unit ${u.id} FRQs: ${list.length}`);
+  }
 }
 if (!assessments.assessments?.[assessments.current]) fails.push('assessments.yml: "current" does not name an assessment');
 
 console.log(report.join('\n'));
-console.log(`\n${total} questions: ${verified} checked by running code, ${conceptual} concept questions (reviewed by hand). ${verifiedExamples} worked-example outputs checked.`);
+console.log(`\n${total} questions: ${verified} checked by running code, ${conceptual} concept questions (reviewed by hand). ${verifiedExamples} worked-example outputs checked. ${frqCount} FRQs, ${frqRuns} sample runs checked against the sample answers.`);
 if (warns.length) console.log('\nWarnings:\n- ' + warns.join('\n- '));
 if (fails.length) { console.log('\nProblems:\n- ' + fails.join('\n- ')); process.exitCode = 1; }
 else console.log('All checks passed.');

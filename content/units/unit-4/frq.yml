@@ -1,0 +1,308 @@
+# Free-response practice for Unit 4.
+# Each FRQ: a task, sample runs, a rubric (parts with point levels), and a sample answer.
+# In a sample run, a line that starts with "> " is what the user types.
+# tools/verify.mjs runs sample.js with each run's inputs and checks the transcript matches.
+
+frqs:
+  - id: u4.frq1
+    title: Belt Test
+    blurb: Read two numbers and use if, else-if and else with && and || to print one result.
+    lessons: ["4.1", "4.4"]
+    bigIdea: AAP
+    ced: ["3.5", "3.6", "3.7"]
+    minutes: 15
+    scenario: |
+      Sensei Kim's dojo decides belt promotions with a program. A student needs **at least 8 katas** and a **sparring score of at least 7** to earn the next belt.
+    task: |
+      Write the program inside `function start()`. It should:
+
+      1. Ask how many katas the student completed, using `readInt`.
+      2. Ask for the sparring score from 0 to 10, using `readInt`.
+      3. Print **exactly one** of these messages:
+         - `You earned your next belt!` when the student has at least 8 katas **and** a sparring score of at least 7.
+         - `So close! Keep training.` when only one of those two is true.
+         - `Not yet. Practice your katas.` when neither is true.
+      4. After that message, if the student has fewer than 8 katas, also print `Katas still needed: ` followed by how many more they need.
+    runs:
+      - inputs: ["9", "8"]
+        transcript: |
+          How many katas did you complete?
+          > 9
+          Sparring score (0-10):
+          > 8
+          You earned your next belt!
+      - inputs: ["6", "9"]
+        transcript: |
+          How many katas did you complete?
+          > 6
+          Sparring score (0-10):
+          > 9
+          So close! Keep training.
+          Katas still needed: 2
+      - inputs: ["8", "7"]
+        transcript: |
+          How many katas did you complete?
+          > 8
+          Sparring score (0-10):
+          > 7
+          You earned your next belt!
+      - inputs: ["3", "4"]
+        transcript: |
+          How many katas did you complete?
+          > 3
+          Sparring score (0-10):
+          > 4
+          Not yet. Practice your katas.
+          Katas still needed: 5
+    hint: |
+      Which message needs **both** things to be true? Check that one first, then the one that needs only one. The “katas still needed” line is its own `if`, separate from the chain.
+    rubricNote: Start each part at full points and take points off for what's missing or wrong. A mistake costs points in one part only.
+    rubric:
+      - key: A
+        name: Input
+        points: 2
+        levels:
+          - { points: 2, text: "Two `readInt` calls, each stored in its own variable." }
+          - { points: 1, text: "One input is missing, or `readLine` is used, so the numbers are stored as text." }
+          - { points: 0, text: "No input." }
+      - key: B
+        name: Earned the belt
+        points: 2
+        levels:
+          - { points: 2, text: "The first test is `katas >= 8 && sparring >= 7` (or the same logic another way), and it prints the belt message." }
+          - { points: 1, text: "One mistake: `>` instead of `>=`, so exactly 8 katas or a score of exactly 7 fails; or `||` instead of `&&`." }
+          - { points: 0, text: "No test for earning the belt." }
+      - key: C
+        name: So close and not yet
+        points: 3
+        levels:
+          - { points: 3, text: "An `else if` that checks whether either one is true, then an `else`. Exactly one of the three messages prints for every input." }
+          - { points: 2, text: "One mistake, such as separate `if` statements so two messages can print, or the either-one test placed before the both test." }
+          - { points: 1, text: "Two mistakes, or only one of the two messages is handled." }
+          - { points: 0, text: "Neither message is handled." }
+      - key: D
+        name: Katas still needed
+        points: 2
+        levels:
+          - { points: 2, text: "A separate `if` (not part of the chain) prints the right number only when katas is less than 8." }
+          - { points: 1, text: "One mistake: it prints even with 8 or more katas, the subtraction is backwards (`katas - 8`), or it's inside the chain so a “So close” student never sees it." }
+          - { points: 0, text: "Missing." }
+      - key: E
+        name: Syntax
+        points: 1
+        levels:
+          - { points: 1, text: "Runs with no errors. One tiny slip, such as a missing semicolon, is fine." }
+          - { points: 0, text: "Errors that would stop the program, such as missing braces or quotes." }
+    sample:
+      js: |
+        function start() {
+            var KATAS_NEEDED = 8;
+            var SCORE_NEEDED = 7;
+            var katas = readInt("How many katas did you complete? ");
+            var sparring = readInt("Sparring score (0-10): ");
+            if (katas >= KATAS_NEEDED && sparring >= SCORE_NEEDED) {
+                println("You earned your next belt!");
+            } else if (katas >= KATAS_NEEDED || sparring >= SCORE_NEEDED) {
+                println("So close! Keep training.");
+            } else {
+                println("Not yet. Practice your katas.");
+            }
+            if (katas < KATAS_NEEDED) {
+                println("Katas still needed: " + (KATAS_NEEDED - katas));
+            }
+        }
+      apNote: "AP pseudocode has no `else if`, so the second test goes inside the `ELSE`."
+      ap: |
+        katas ← INPUT()
+        sparring ← INPUT()
+        IF ((katas ≥ 8) AND (sparring ≥ 7))
+        {
+           DISPLAY("You earned your next belt!")
+        }
+        ELSE
+        {
+           IF ((katas ≥ 8) OR (sparring ≥ 7))
+           {
+              DISPLAY("So close! Keep training.")
+           }
+           ELSE
+           {
+              DISPLAY("Not yet. Practice your katas.")
+           }
+        }
+        IF (katas < 8)
+        {
+           DISPLAY("Katas still needed:")
+           DISPLAY(8 - katas)
+        }
+      apCheck:
+        - { inputs: [6, 9], output: "So close! Keep training. Katas still needed: 2" }
+        - { inputs: [8, 7], output: "You earned your next belt!" }
+        - { inputs: [3, 4], output: "Not yet. Practice your katas. Katas still needed: 5" }
+      notes: |
+        The constants `KATAS_NEEDED` and `SCORE_NEEDED` are optional, but they make the rules easy to read and to change (Lesson 4.8).
+    mistakes:
+      - "Checking `katas >= 8 || sparring >= 7` first. A student with 9 katas and a score of 8 matches it, so they're told “So close” and never earn the belt."
+      - "Three separate `if` statements. A student who passes both tests sees two messages."
+      - "Using `> 8` instead of `>= 8`. “At least 8” includes 8."
+      - "Writing `\"Katas still needed: \" + 8 - katas`. JavaScript joins the text and the 8 first, then tries to subtract, and prints `NaN`. Put the math in parentheses."
+      - "Putting the katas-needed check inside the `else`. Then a “So close” student with 6 katas never sees how many they need."
+
+  - id: u4.frq2
+    title: Fundraiser Tally
+    blurb: Use a loop and a half with a sentinel to total donations, count them, and find the largest.
+    lessons: ["4.7", "4.9", "4.10"]
+    bigIdea: AAP
+    ced: ["3.8", "3.9"]
+    minutes: 20
+    scenario: |
+      The robotics club is raising **$250** for a new drone. Donations are typed in one at a time, and the club needs a program that keeps track of them. Every donation is a whole number of dollars.
+    task: |
+      Write the program inside `function start()`. It should:
+
+      1. Ask for a donation amount over and over, using `readInt`. When the user types **-1**, stop asking. The -1 is not a donation, so it must not be added or counted.
+      2. Keep track of the **number** of donations, the **total**, and the **largest** single donation.
+      3. After the user types -1, print these three lines:
+         - `Donations: ` and the number of donations
+         - `Total: $` and the total
+         - `Largest: $` and the largest donation (0 if there were none)
+      4. Then print `Goal reached!` if the total is $250 or more. Otherwise print `Still need $` followed by how much more is needed.
+    runs:
+      - inputs: ["50", "100", "25", "-1"]
+        transcript: |
+          Donation amount (-1 to stop):
+          > 50
+          Donation amount (-1 to stop):
+          > 100
+          Donation amount (-1 to stop):
+          > 25
+          Donation amount (-1 to stop):
+          > -1
+          Donations: 3
+          Total: $175
+          Largest: $100
+          Still need $75
+      - inputs: ["120", "130", "-1"]
+        transcript: |
+          Donation amount (-1 to stop):
+          > 120
+          Donation amount (-1 to stop):
+          > 130
+          Donation amount (-1 to stop):
+          > -1
+          Donations: 2
+          Total: $250
+          Largest: $130
+          Goal reached!
+      - inputs: ["-1"]
+        transcript: |
+          Donation amount (-1 to stop):
+          > -1
+          Donations: 0
+          Total: $0
+          Largest: $0
+          Still need $250
+    hint: |
+      Set up three variables **before** the loop. Inside a `while (true)` loop, read a number and `break` right away if it's the sentinel. For the largest, ask: is this donation bigger than the biggest one so far?
+    rubricNote: Start each part at full points and take points off for what's missing or wrong. A mistake costs points in one part only.
+    rubric:
+      - key: A
+        name: Loop and sentinel
+        points: 3
+        levels:
+          - { points: 3, text: "A loop that asks for a donation on every pass and stops when -1 is typed, without adding or counting the -1. A loop and a half with `break` or a `while` loop that reads before the loop and again at the end of each pass both work." }
+          - { points: 2, text: "One mistake: the -1 gets added or counted, or the loop asks only once." }
+          - { points: 1, text: "The loop never stops, or stops at the wrong time." }
+          - { points: 0, text: "No loop." }
+      - key: B
+        name: Total and count
+        points: 2
+        levels:
+          - { points: 2, text: "Total and count both start at 0 **before** the loop and go up once for each donation." }
+          - { points: 1, text: "One mistake: a variable starts inside the loop, so it resets on every pass, or the count is off by one." }
+          - { points: 0, text: "Missing." }
+      - key: C
+        name: Largest donation
+        points: 2
+        levels:
+          - { points: 2, text: "A variable starts before the loop and is replaced only when a donation is bigger than it." }
+          - { points: 1, text: "One mistake: the comparison is backwards, so it keeps the smallest, or it's replaced on every pass without comparing." }
+          - { points: 0, text: "Missing." }
+      - key: D
+        name: Results
+        points: 2
+        levels:
+          - { points: 2, text: "**After** the loop: the three lines, then `Goal reached!` for $250 or more, otherwise `Still need $` with the right amount." }
+          - { points: 1, text: "One mistake: `>` instead of `>=` (exactly $250 is wrong), the amount still needed is wrong, or the results print inside the loop on every pass." }
+          - { points: 0, text: "Missing." }
+      - key: E
+        name: Syntax
+        points: 1
+        levels:
+          - { points: 1, text: "Runs with no errors. One tiny slip, such as a missing semicolon, is fine." }
+          - { points: 0, text: "Errors that would stop the program, such as missing braces or quotes." }
+    sample:
+      js: |
+        function start() {
+            var SENTINEL = -1;
+            var GOAL = 250;
+            var count = 0;
+            var total = 0;
+            var largest = 0;
+            while (true) {
+                var amount = readInt("Donation amount (-1 to stop): ");
+                if (amount == SENTINEL) {
+                    break;
+                }
+                count++;
+                total += amount;
+                if (amount > largest) {
+                    largest = amount;
+                }
+            }
+            println("Donations: " + count);
+            println("Total: $" + total);
+            println("Largest: $" + largest);
+            if (total >= GOAL) {
+                println("Goal reached!");
+            } else {
+                println("Still need $" + (GOAL - total));
+            }
+        }
+      apNote: "AP pseudocode has no `break`. Read one donation before the loop and the next one at the end of each pass, and let `REPEAT UNTIL` stop at -1."
+      ap: |
+        count ← 0
+        total ← 0
+        largest ← 0
+        amount ← INPUT()
+        REPEAT UNTIL (amount = -1)
+        {
+           count ← count + 1
+           total ← total + amount
+           IF (amount > largest)
+           {
+              largest ← amount
+           }
+           amount ← INPUT()
+        }
+        DISPLAY(count)
+        DISPLAY(total)
+        DISPLAY(largest)
+        IF (total ≥ 250)
+        {
+           DISPLAY("Goal reached!")
+        }
+        ELSE
+        {
+           DISPLAY(250 - total)
+        }
+      apCheck:
+        - { inputs: [50, 100, 25, -1], output: "3 175 100 75" }
+        - { inputs: [120, 130, -1], output: "2 250 130 Goal reached!" }
+        - { inputs: [-1], output: "0 0 0 250" }
+    mistakes:
+      - "Adding before checking. If `total += amount` comes before the sentinel check, the -1 is added and the total is $1 short."
+      - "Starting `total = 0` inside the loop. It resets on every pass, so only the last donation counts."
+      - "Keeping the largest with `largest = amount` and no `if`. That keeps the last donation, not the biggest."
+      - "Printing the results inside the loop. They should print once, after the loop ends."
+      - "Using `total > 250`. Exactly $250 reaches the goal."

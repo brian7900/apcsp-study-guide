@@ -2,6 +2,7 @@ import { BIG_IDEAS, unitQuestions } from '../content.js';
 import { esc, md, mdInline, beltHTML, plural, icon } from '../ui.js';
 import { runPractice } from '../quiz.js';
 import { unitRack } from './home.js';
+import { frqListHTML } from './frq.js';
 
 const ideaChips = ids => (ids || []).map(k => `<span class="chip" title="AP Big Idea">${esc(BIG_IDEAS[k] || k)}</span>`).join('');
 
@@ -43,13 +44,19 @@ export function renderUnit(C, id) {
       <p class="muted">${plural(nQ, 'question')} mixing every lesson, including select-two and AP pseudocode.</p>
       <p><a class="btn" href="#print-unit-${u.id}">${icon('print')} One-page summary</a></p>
       <p><a class="btn" href="#flashcards">Flashcards</a></p>
+      ${u.frqs.length ? `<p><a class="btn" href="#frq">FRQ practice (${u.frqs.length})</a></p>` : ''}
     </aside>
   </div></section>
   <section class="band band-tint"><div class="band-in">
     <h2>Lessons</h2>
     <ol class="lesson-list">${u.lessons.map(l => `<li><a href="#lesson-${l.slug}"><span class="ln">${esc(l.number || l.id)}</span><span class="lt">${esc(l.title)}</span></a><span class="lb">${esc(l.blurb || '')}</span>${beltHTML(l.quiz, { label: false })}</li>`).join('')}</ol>
   </div></section>
-  <section class="band"><div class="band-in">
+  ${u.frqs.length ? `<section class="band"><div class="band-in">
+    <h2>Free-response practice</h2>
+    <p class="sec-lede">Write a whole program, then score it with your teacher's rubric.</p>
+    ${frqListHTML(u.frqs)}
+  </div></section>` : ''}
+  <section class="band${u.frqs.length ? ' band-tint' : ''}"><div class="band-in">
     <h2>Key vocabulary</h2>
     <dl class="vocab">${terms.map(t => `<div><dt>${esc(t.term)}</dt><dd>${mdInline(t.def)} <a class="muted small" href="#lesson-${t.lesson.replace(/\./g, '-')}">Lesson ${esc(t.lesson)}</a></dd></div>`).join('')}</dl>
   </div></section>`;

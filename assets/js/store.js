@@ -1,6 +1,6 @@
 // Progress saved only in this browser (localStorage). No accounts, no network.
 const KEY = 'apcsp-study-guide-v1';
-const blank = () => ({ q: {}, cards: {}, visited: {}, last: null, theme: 'auto' });
+const blank = () => ({ q: {}, cards: {}, visited: {}, frq: {}, last: null, theme: 'auto' });
 let state = blank();
 let saveOK = true;
 
@@ -60,6 +60,11 @@ export const getCard = id => state.cards[id] || null;
 export function markVisited(lessonId) { state.visited[lessonId] = Date.now(); state.last = lessonId; save(); }
 export const lastLesson = () => state.last;
 export const visited = id => Boolean(state.visited[id]);
+
+// Free-response practice: the student's draft answer and their rubric self-score, per FRQ.
+export const getFRQ = id => state.frq[id] || { draft: '', scores: {} };
+export function saveFRQDraft(id, text) { state.frq[id] = { ...getFRQ(id), draft: text, at: Date.now() }; save(); }
+export function saveFRQScore(id, part, pts) { const r = getFRQ(id); state.frq[id] = { ...r, scores: { ...r.scores, [part]: pts }, at: Date.now() }; save(); }
 
 export function setTheme(t) { state.theme = t; save(); }
 export const getTheme = () => state.theme || 'auto';

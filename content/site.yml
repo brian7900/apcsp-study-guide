@@ -15,7 +15,7 @@ units:
   - id: 3
     title: Programming with JavaScript
     folder: unit-3
-    ready: false
+    ready: true
   - id: 4
     title: JavaScript Control Structures
     folder: unit-4
@@ -24,3 +24,6 @@ units:
     title: Functions and Parameters
     folder: unit-5
     ready: false
+
+# The JavaScript / AP pseudocode cheat sheet page.
+cheatsheet: cheatsheet.yml

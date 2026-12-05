@@ -1,0 +1,91 @@
+# The JavaScript / AP pseudocode cheat sheet (the "Cheat sheet" page).
+# Add a row:  - { js: "...", ap: "...", note: "..." }   Leave js or ap as "" when there's no match.
+# "units" says which units a section belongs to; the page shows it as a label.
+
+title: JavaScript and AP pseudocode cheat sheet
+intro: |
+  The AP exam writes code in **AP pseudocode**, not JavaScript. This sheet lines up the CodeHS JavaScript you've learned with the AP version of the same idea. On the exam you get the official AP reference sheet, so learn to read it, not to memorize it.
+
+watchOut:
+  - "In AP pseudocode, `←` stores a value and `=` **compares**. In JavaScript, `=` stores and `==` compares."
+  - "`REPEAT UNTIL` stops when its condition becomes **true**, the opposite of `while`."
+  - "AP pseudocode has no `var`, `else if`, `break`, `++` or `+=`."
+  - "`/` gives decimals in both languages: `7 / 2` is `3.5`."
+  - "`RANDOM(a, b)` and `Randomizer.nextInt(a, b)` both include **a and b**."
+  - "If the AP robot is told to move into a blocked square or off the grid, it stays put and the program ends."
+
+sections:
+  - title: Output and variables
+    units: [3]
+    rows:
+      - { js: 'println("Hello");', ap: 'DISPLAY("Hello")', note: "DISPLAY shows the value followed by a space. It doesn't start a new line." }
+      - { js: "var score = 10;", ap: "score ← 10", note: "AP has no `var`. Read `←` as “gets”." }
+      - { js: "score = score + 5;", ap: "score ← score + 5", note: "Take the old value, add 5, store the result back." }
+      - { js: "score++;\nscore += 5;", ap: "score ← score + 1\nscore ← score + 5", note: "AP has no shortcuts. Write the whole assignment." }
+      - { js: "var name = \"Kai\";\nprintln(\"Hi \" + name);", ap: "name ← \"Kai\"\nDISPLAY(\"Hi\")\nDISPLAY(name)", note: "`+` with text joins it (concatenation). The AP reference sheet has no string `+`, so show the values one at a time." }
+
+  - title: User input
+    units: [3]
+    rows:
+      - { js: 'var name = readLine("Name?");', ap: "name ← INPUT()", note: "readLine gives text (a string)." }
+      - { js: 'var age = readInt("Age?");', ap: "age ← INPUT()", note: "readInt gives a whole number. AP INPUT takes no prompt." }
+      - { js: 'var cost = readFloat("Cost?");', ap: "cost ← INPUT()", note: "readFloat gives a number that can have decimals." }
+
+  - title: Math
+    units: [3]
+    rows:
+      - { js: "a + b   a - b\na * b   a / b", ap: "a + b   a - b\na * b   a / b", note: "The same in both. `/` keeps the decimal part." }
+      - { js: "a % b", ap: "a MOD b", note: "The remainder. `17 % 5` is 2. If `n % 2` is 0, n is even." }
+      - { js: "total.toFixed(2)", ap: "", note: "JavaScript only. Rounds to 2 decimal places for printing, like `12.50`." }
+
+  - title: Comparisons and logic
+    units: [4]
+    rows:
+      - { js: "a == b", ap: "a = b", note: "Equal to." }
+      - { js: "a != b", ap: "a ≠ b", note: "Not equal to." }
+      - { js: "a < b   a <= b\na > b   a >= b", ap: "a < b   a ≤ b\na > b   a ≥ b", note: "“At least” means `>=` / `≥`." }
+      - { js: "a && b   a || b   !a", ap: "a AND b   a OR b   NOT a", note: "AND needs both true. OR needs at least one. NOT flips the value." }
+
+  - title: Making decisions
+    units: [1, 4]
+    rows:
+      - { js: "if (x > 0) {\n    ...\n}", ap: "IF (x > 0)\n{\n   ...\n}", note: "The block runs only when the condition is true." }
+      - { js: "if (x > 0) {\n    ...\n} else {\n    ...\n}", ap: "IF (x > 0)\n{\n   ...\n}\nELSE\n{\n   ...\n}", note: "Exactly one of the two blocks runs." }
+      - { js: "if (a) {\n    ...\n} else if (b) {\n    ...\n}", ap: "IF (a)\n{\n   ...\n}\nELSE\n{\n   IF (b)\n   {\n      ...\n   }\n}", note: "AP has no else if: put the next IF inside the ELSE." }
+
+  - title: Loops
+    units: [1, 4]
+    rows:
+      - { js: "for (var i = 0; i < 5; i++) {\n    ...\n}", ap: "REPEAT 5 TIMES\n{\n   ...\n}", note: "Runs exactly 5 times. AP's loop has no counter variable." }
+      - { js: "while (n > 0) {\n    ...\n}", ap: "REPEAT UNTIL (n ≤ 0)\n{\n   ...\n}", note: "Flip the condition: while keeps going while it's true; REPEAT UNTIL stops when it's true." }
+      - { js: "while (true) {\n    var x = readInt(\"?\");\n    if (x == -1) {\n        break;\n    }\n    ...\n}", ap: "x ← INPUT()\nREPEAT UNTIL (x = -1)\n{\n   ...\n   x ← INPUT()\n}", note: "Loop and a half. AP has no break: read once before the loop and again at the end of each pass." }
+
+  - title: Random numbers
+    units: [4]
+    rows:
+      - { js: "Randomizer.nextInt(1, 6)", ap: "RANDOM(1, 6)", note: "A whole number from 1 to 6. Both ends can come up." }
+      - { js: "Randomizer.nextBoolean()", ap: "RANDOM(1, 2) = 1", note: "A 50/50 chance. The AP version compares a random 1 or 2 with 1." }
+
+  - title: Functions and procedures
+    units: [1, 5]
+    rows:
+      - { js: "function cheer() {\n    println(\"Go!\");\n}", ap: "PROCEDURE cheer()\n{\n   DISPLAY(\"Go!\")\n}", note: "Defining a function. Nothing runs until it's called." }
+      - { js: "cheer();", ap: "cheer()", note: "Calling it runs its body." }
+      - { js: "function area(w, h) {\n    return w * h;\n}", ap: "PROCEDURE area(w, h)\n{\n   RETURN(w * h)\n}", note: "w and h are **parameters**. RETURN sends a value back and ends the procedure." }
+      - { js: "var a = area(3, 4);", ap: "a ← area(3, 4)", note: "3 and 4 are **arguments**. The returned 12 is stored in a." }
+
+  - title: Karel and the AP robot
+    units: [1]
+    headers: ["Karel (CodeHS)", "AP robot"]
+    rows:
+      - { js: "move();", ap: "MOVE_FORWARD()", note: "One square in the direction it faces. Moving into a wall is an error for both." }
+      - { js: "turnLeft();", ap: "ROTATE_LEFT()", note: "Turns 90° to the left without moving." }
+      - { js: "turnRight();", ap: "ROTATE_RIGHT()", note: "Super Karel and the AP robot can both turn right." }
+      - { js: "turnAround();", ap: "ROTATE_LEFT()\nROTATE_LEFT()", note: "The AP robot has no turn-around command." }
+      - { js: "frontIsClear()", ap: "CAN_MOVE(forward)", note: "True when the next square ahead is open." }
+      - { js: "leftIsClear()\nrightIsClear()", ap: "CAN_MOVE(left)\nCAN_MOVE(right)", note: "Checks the square to that side, relative to where the robot faces." }
+      - { js: "frontIsBlocked()", ap: "NOT CAN_MOVE(forward)", note: "The AP robot has no “blocked” check, so use NOT." }
+      - { js: "", ap: "CAN_MOVE(backward)", note: "AP only. Checks the square behind the robot." }
+      - { js: "putBall();  takeBall();\nballsPresent()", ap: "", note: "Karel only. The AP robot has no balls; a gray square usually marks where it should end up." }
+      - { js: "for (var i = 0; i < 3; i++) {\n    move();\n}", ap: "REPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}", note: "Same loop, two languages." }
+      - { js: "while (frontIsClear()) {\n    move();\n}", ap: "REPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}", note: "Move until the robot reaches a wall." }

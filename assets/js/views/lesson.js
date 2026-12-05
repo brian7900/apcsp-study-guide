@@ -12,6 +12,7 @@ function exampleHTML(x, k) {
   return `<article class="example" aria-labelledby="ex${k}">
     <h3 id="ex${k}">${esc(x.title)}</h3>${md(x.intro)}
     <div class="ex-panels${panels.length > 1 ? ' two' : ''}">${panels.join('')}</div>
+    ${x.inputs ? `<p class="ex-in"><span class="muted">The user types</span> ${x.inputs.map(v => `<kbd>${esc(String(v))}</kbd>`).join(' ')}</p>` : ''}
     ${x.output != null ? `<div class="ex-out"><span class="muted">Output</span><pre class="out">${esc(String(x.output))}</pre></div>` : ''}
     ${md(x.explain)}</article>`;
 }

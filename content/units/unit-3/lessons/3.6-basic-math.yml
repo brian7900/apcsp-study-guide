@@ -1,0 +1,240 @@
+id: "3.6"
+number: "3.6"
+title: Basic Math in JavaScript
+blurb: The arithmetic operators, remainders with %, shortcuts like ++ and +=, constants, and toFixed.
+bigIdeas: [AAP]
+ced: ["3.3", "3.1"]
+
+summary: |
+  - The arithmetic operators are `+` (add), `-` (subtract), `*` (multiply), `/` (divide) and `%` (**modulus**, or mod for short).
+  - `/` keeps the decimal part: `7 / 2` is `3.5`.
+  - `%` divides and gives back the **remainder**: `17 % 5` is `2`, because 17 ÷ 5 is 3 remainder 2. If `n % 2` is `0`, n is even. On the AP exam, `%` is written `MOD`.
+  - Order of operations: parentheses first, then `*`, `/` and `%` from left to right, then `+` and `-` from left to right. `2 + 3 * 4` is `14`.
+  - Shortcuts: `x++` adds 1, `x--` subtracts 1, and `x += 5` means `x = x + 5` (also `-=`, `*=`, `/=`).
+  - A **constant** is a value that shouldn't change, named in capitals and declared before `start`: `var MINS_IN_HOUR = 60;`. It's easier to read than a bare 60.
+  - Watch your data types: `24 + 24` is `48`, but `"24" + 24` is `"2424"`.
+  - `total.toFixed(2)` shows a number with exactly 2 decimal places, which is perfect for money: `45` becomes `45.00`.
+
+terms:
+  - term: Arithmetic operator
+    def: "A symbol for a math operation: `+` add, `-` subtract, `*` multiply, `/` divide, `%` modulus."
+  - term: Modulus
+    def: "The `%` operator: divide and keep only the remainder. `17 % 5` is 2. AP pseudocode writes it `MOD`."
+    ap: "`a MOD b`"
+    short: "%: the remainder after dividing. 17 % 5 is 2."
+  - term: Order of operations
+    def: "The order JavaScript evaluates an expression in: parentheses, then `* / %` left to right, then `+ -` left to right."
+  - term: Increment
+    def: "To add to a variable. `x++` adds 1 to x."
+    short: "Add to a variable; x++ adds 1."
+  - term: Decrement
+    def: "To subtract from a variable. `x--` subtracts 1 from x."
+  - term: Compound assignment
+    def: "A shortcut that updates a variable using its own value: `x += 5` means `x = x + 5`. There's also `-=`, `*=` and `/=`."
+  - term: Constant
+    def: "A value that is set once and never changed, named in capital letters, such as `MINS_IN_HOUR` or `DECK_SIZE`."
+    short: A value that never changes, named in capitals.
+  - term: toFixed
+    def: "Shows a number rounded to a set number of decimal places, as text. `(2.5).toFixed(2)` is `\"2.50\"`."
+
+examples:
+  - title: All five operators
+    intro: The same expressions in JavaScript and in AP pseudocode.
+    js: |
+      var x = 17;
+      var y = 5;
+      println(x + y);
+      println(x - y);
+      println(x * y);
+      println(x / y);
+      println(x % y);
+    ap: |
+      x ← 17
+      y ← 5
+      DISPLAY(x + y)
+      DISPLAY(x - y)
+      DISPLAY(x * y)
+      DISPLAY(x / y)
+      DISPLAY(x MOD y)
+    output: "22\n12\n85\n3.4\n2"
+    explain: "17 ÷ 5 is 3.4 as a decimal, or 3 remainder 2. `/` gives the 3.4 and `%` (`MOD`) gives the 2."
+  - title: 24 or "24"?
+    intro: "`+` adds two numbers. If either side is a string, it joins them instead."
+    js: |
+      println(24 + 24);
+      println("24" + "24");
+      println("24" + 24);
+      println(2 + 4 + "4");
+    output: "48\n2424\n2424\n64"
+    explain: "The last line works left to right: 2 + 4 is the number 6, then 6 + \"4\" joins to \"64\"."
+  - title: Shortcuts, constants and money
+    intro: A movie-ticket total that uses a constant, two shortcuts and toFixed.
+    js: |
+      var COST_OF_TICKET = 12.5;
+      var tickets = 3;
+      tickets++;
+      var total = tickets * COST_OF_TICKET;
+      total -= 5;
+      println("Total: $" + total.toFixed(2));
+    output: "Total: $45.00"
+    explain: "tickets goes from 3 to 4, so total is 4 × 12.5 = 50. Taking off a $5 coupon leaves 45, and toFixed(2) shows it as 45.00."
+
+misconceptions:
+  - wrong: "`7 / 2` is 3, because the answer has to be a whole number."
+    right: "In JavaScript and on the AP exam, `/` keeps the decimal part, so `7 / 2` is 3.5."
+  - wrong: "`%` means percent, or gives the answer to the division."
+    right: "`%` gives only the remainder. `17 % 5` is 2, not 3 and not 3.4."
+  - wrong: "`2 + 3 * 4` is 20."
+    right: "Multiplication happens before addition, so it's 2 + 12 = 14. Use parentheses, `(2 + 3) * 4`, if you want 20."
+  - wrong: '`"5" + 5` is 10.'
+    right: 'One side is a string, so `+` joins: the result is `"55"`.'
+  - wrong: "`x + 1` adds 1 to x."
+    right: "It calculates x + 1 but doesn't store it. To change x, write `x = x + 1`, `x += 1` or `x++`."
+
+check:
+  - id: u3.l6.c1
+    prompt: "What is `17 % 5`?"
+    choices:
+      A: { text: "2", why: "Right. 17 ÷ 5 is 3 remainder 2, and % keeps the remainder." }
+      B: { text: "3", why: "3 is how many times 5 goes into 17. % gives what's left over." }
+      C: { text: "3.4", why: "That's 17 / 5. % gives the remainder." }
+    answer: A
+  - id: u3.l6.c2
+    prompt: "What does `count++;` do?"
+    choices:
+      A: { text: "Prints count", why: "++ changes the variable; it doesn't print." }
+      B: { text: "Adds 1 to count", why: "Right. It's a shortcut for count = count + 1." }
+      C: { text: "Doubles count", why: "++ adds exactly 1." }
+    answer: B
+  - id: u3.l6.c3
+    prompt: 'What does `println("24" + 24);` print?'
+    choices:
+      A: { text: "48", why: '"24" is a string, so + joins instead of adding.' }
+      B: { text: "24 + 24", why: "The + is outside the quotes, so it runs as an operator." }
+      C: { text: "2424", why: "Right. A string plus a number joins into a string." }
+    answer: C
+
+quiz:
+  - id: u3.l6.q1
+    difficulty: recall
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      println(23 % 6);
+    choices:
+      A: { text: "3", why: "3 is how many times 6 fits into 23. % gives the remainder." }
+      B: { text: "5", why: "Correct. 23 ÷ 6 is 3 remainder 5." }
+      C: { text: "3.8333333333333335", why: "That's 23 / 6. % keeps only the remainder." }
+      D: { text: "17", why: "That's 23 - 6. % divides and keeps the remainder." }
+    answer: B
+
+  - id: u3.l6.q2
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Which AP pseudocode means the same as the JavaScript `n % 4`?"
+    choices:
+      A: { text: "`n / 4`", why: "`/` divides and keeps the decimal part. It doesn't give the remainder." }
+      B: { text: "`n % 4`", why: "The AP reference sheet doesn't use %. It spells the operator out." }
+      C: { text: "`MOD(n, 4)`", why: "MOD is an operator that goes between its two values, not a procedure call." }
+      D: { text: "`n MOD 4`", why: "Correct. MOD goes between the two numbers, like `17 MOD 5`." }
+    answer: D
+    verify: none
+
+  - id: u3.l6.q3
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      println(2 + 3 * 4 - 6 / 2);
+    choices:
+      A: { text: "11", why: "Correct. 3 × 4 = 12 and 6 / 2 = 3 come first, then 2 + 12 - 3 = 11." }
+      B: { text: "17", why: "That adds 2 + 3 first. Multiplication and division happen before addition and subtraction." }
+      C: { text: "7", why: "That does the whole left part first and divides at the end. / only applies to 6 and 2." }
+      D: { text: "4", why: "That divides everything by 2. The / applies only to 6 / 2." }
+    answer: A
+
+  - id: u3.l6.q4
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var score = 10;
+      score += 5;
+      score *= 2;
+      score--;
+      println(score);
+    choices:
+      A: { text: "30", why: "Don't forget the last line: `score--` subtracts 1." }
+      B: { text: "19", why: "`score *= 2` doubles all of score (15), not just the 5 that was added." }
+      C: { text: "29", why: "Correct. 10 + 5 = 15, 15 × 2 = 30, and 30 - 1 = 29." }
+      D: { text: "16", why: "`*= 2` multiplies by 2; it doesn't add 2." }
+    answer: C
+
+  - id: u3.l6.q5
+    difficulty: analysis
+    type: single
+    lang: js
+    ced: "3.4"
+    prompt: What is printed when this code runs?
+    code: |
+      println(4 + 6 + " apples and " + 4 + 6);
+    choices:
+      A: { text: "10 apples and 10", why: "After the text is joined in, the result is a string, so the last + 4 and + 6 join instead of adding." }
+      B: { text: "10 apples and 46", why: "Correct. 4 + 6 adds to 10 first. After \" apples and \" is joined, the 4 and 6 are joined as text." }
+      C: { text: "46 apples and 46", why: "At the start, both sides of + are numbers, so 4 + 6 adds to 10." }
+      D: { text: "4 + 6 apples and 4 + 6", why: "The + signs are outside the quotes, so they run as operators." }
+    answer: B
+
+  - id: u3.l6.q6
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      a ← 20
+      b ← 6
+      c ← a MOD b
+      a ← a / 4
+      DISPLAY(a + c)
+    choices:
+      A: { text: "7", why: "Correct. 20 MOD 6 is 2, a becomes 20 / 4 = 5, and 5 + 2 = 7." }
+      B: { text: "8", why: "20 MOD 6 is the remainder, 2, not the 3 times 6 fits into 20." }
+      C: { text: "22", why: "a was changed to 5 on line 4, before the DISPLAY." }
+      D: { text: "5.5", why: "Only a is divided by 4. c is added afterward." }
+    answer: A
+
+  - id: u3.l6.q7
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "A bakery packs 50 donuts into boxes of 12. Which expression gives the number of donuts left over after filling as many boxes as possible?"
+    choices:
+      A: { text: "`50 / 12`", why: "That's about 4.17 boxes. It doesn't give the leftover donuts." }
+      B: { text: "`12 % 50`", why: "The order is backwards. 12 % 50 is 12." }
+      C: { text: "`50 % 12`", why: "Correct. Four full boxes hold 48, and 50 % 12 gives the 2 left over." }
+      D: { text: "`50 - 12`", why: "That's what's left after one box, not after filling as many as possible." }
+    answer: C
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runJS('println(' + strip(choices[L].text) + ');').out[0] === '2'));
+
+  - id: u3.l6.q8
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var price = 3.5;
+      var qty = 3;
+      var total = price * qty;
+      println("$" + total.toFixed(2));
+    choices:
+      A: { text: "$10.5", why: "toFixed(2) always shows two decimal places, so 10.5 becomes 10.50." }
+      B: { text: "$10", why: "toFixed(2) keeps two decimal places; it doesn't drop them." }
+      C: { text: "$1050", why: "toFixed shows a decimal point. It doesn't remove it." }
+      D: { text: "$10.50", why: "Correct. 3.5 × 3 = 10.5, and toFixed(2) shows it as 10.50." }
+    answer: D
