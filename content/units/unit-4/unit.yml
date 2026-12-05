@@ -1,0 +1,89 @@
+id: 4
+title: JavaScript Control Structures
+tagline: Booleans, if statements, for loops, random numbers and while loops in JavaScript, with the AP pseudocode for each.
+bigIdeas: [AAP]
+
+overview: |
+  In Unit 1 you controlled Karel with loops and if statements. This unit brings the same tools to JavaScript, where they work on numbers, text and user input instead of tennis balls.
+
+  You start with **Booleans**: values that are only `true` or `false`, built with comparison operators (`<`, `>=`, `==`) and combined with logical operators (`&&`, `||`, `!`). Then you use them to make decisions with **if, if/else and else-if** statements, and to repeat code with **for loops**, **while loops** and the **loop and a half**. Along the way you add **random numbers** so programs can simulate dice, coins and free throws.
+
+why: |
+  Selection (choosing what runs) and iteration (repeating) are two of the three building blocks of every algorithm; sequencing is the third. Almost every program you'll ever write, including your Create task, uses all three.
+
+  They're also the biggest part of the AP exam: Algorithms and Programming is 30 to 35 percent of the multiple-choice section, and many of those questions ask you to trace a loop or a condition by hand, in AP pseudocode instead of JavaScript.
+
+objectives:
+  - Evaluate Boolean expressions that use comparison operators and `&&`, `||`, `!`, and write them in AP pseudocode (`AND`, `OR`, `NOT`, `≠`, `≤`, `≥`).
+  - Predict which block runs in an if, if/else or else-if chain, and explain why the order of the tests matters.
+  - Trace a for loop, including loops that count down, count by more than one, and nested loops.
+  - Use a temporary variable to swap two values, and accumulate a sum or a maximum inside a loop.
+  - Generate random whole numbers in a given range and use them to simulate an event.
+  - Trace a while loop, spot an infinite loop, and translate `while` into AP `REPEAT UNTIL` (which stops when its condition becomes **true**).
+  - Use a loop and a half with `break` and a sentinel value.
+
+lessons:
+  - 4.1-booleans.yml
+  - 4.4-if-statements.yml
+  - 4.5-for-loops.yml
+  - 4.6-general-for-loops.yml
+  - 4.7-for-loop-practice.yml
+  - 4.8-random-numbers.yml
+  - 4.9-while-loops.yml
+  - 4.10-loop-and-a-half.yml
+
+printSheet:
+  ideas:
+    - lesson: "4.1–4.3"
+      title: Booleans and operators
+      points:
+        - "Comparisons give `true` or `false`: `<  >  <=  >=  ==  !=`"
+        - "`&&` true only if both sides are true. `||` true if at least one is. `!` flips."
+        - "Reduce each side to one value first, then compare."
+    - lesson: "4.4"
+      title: If statements
+      points:
+        - "if/else runs exactly one of its two blocks."
+        - "An else-if chain stops at the first true test, so order matters: put the highest or most specific test first."
+        - "Separate `if`s are each checked, so more than one can run."
+    - lesson: "4.5–4.6"
+      title: For loops
+      points:
+        - "`for (var i = 0; i < n; i++)` runs n times, with i = 0 to n − 1."
+        - "The test is checked before every pass, including the first."
+        - "Count down with `i--`, by twos with `i += 2`."
+    - lesson: "4.7"
+      title: Loop practice
+      points:
+        - "Swap with a temporary variable: `temp = a; a = b; b = temp;`"
+        - "Accumulate: start the total before the loop, add inside it."
+        - "Nested loops: the inner loop finishes every pass before the outer loop moves on. Total runs = outer × inner."
+    - lesson: "4.8"
+      title: Random numbers
+      points:
+        - "`Randomizer.nextInt(low, high)` and AP `RANDOM(a, b)` include both ends."
+        - "A 70% chance: pick 1 to 100 and test `<= 70`."
+    - lesson: "4.9–4.10"
+      title: While loops and the loop and a half
+      points:
+        - "`while` repeats while its condition is true. Something inside must change, or it never stops."
+        - "AP `REPEAT UNTIL` stops when its condition becomes true: the opposite of while."
+        - "`break` exits the loop; a sentinel is the value that means stop. Neither is on the AP reference sheet."
+  syntax:
+    - ["x = 5;", "x ← 5"]
+    - ["println(x);", "DISPLAY(x)"]
+    - ["a % b", "a MOD b"]
+    - ["==   !=   <=   >=", "=   ≠   ≤   ≥"]
+    - ["&&   ||   !", "AND   OR   NOT"]
+    - ["if (c) { } else { }", "IF (c) { } ELSE { }"]
+    - ["for (var i = 0; i < n; i++)", "REPEAT n TIMES"]
+    - ["while (c) { }", "REPEAT UNTIL (NOT c) { }"]
+    - ["Randomizer.nextInt(a, b)", "RANDOM(a, b)"]
+    - ["readInt(\"?\")", "INPUT()"]
+  terms: [Boolean, Logical operator, Else-if, Iteration, Accumulator, Nested loop, Infinite loop, Sentinel]
+  watchOut:
+    - "“At least 40” is `>= 40`, not `== 40` or `> 40`."
+    - "An else-if chain runs one block at most, even if later tests are also true."
+    - "`i < 5` starting at 0 runs 5 times; `i <= 5` runs 6."
+    - "Swapping without a temp variable leaves both variables with the same value."
+    - "A while loop whose condition never changes inside the loop runs forever."

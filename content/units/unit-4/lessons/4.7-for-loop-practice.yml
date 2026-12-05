@@ -1,0 +1,263 @@
+id: "4.7"
+number: "4.7"
+title: For Loop Practice
+blurb: Swapping two variables, adding up totals, and loops inside loops.
+bigIdeas: [AAP]
+ced: ["3.8", "3.9"]
+
+summary: |
+  - To **swap** two variables you need a third one. Save one value in `temp`, copy the other value over it, then copy `temp` back.
+  - An **accumulator** is a variable that collects a result across a loop, like a running total. Create it **before** the loop, then add to it **inside** the loop.
+  - To find the biggest value, keep a `best` variable and replace it whenever you see something bigger.
+  - A **nested loop** is a loop inside another loop. The inner loop runs all the way through on every single pass of the outer loop.
+  - Total runs of the inner body = outer passes × inner passes, as long as the inner loop's size doesn't change.
+
+terms:
+  - term: Swap
+    def: "Exchanging the values of two variables. It takes three steps and a temporary variable: `temp = a; a = b; b = temp;`"
+  - term: Temporary variable
+    def: A variable that holds a value for a moment so it isn't lost while other variables change.
+  - term: Accumulator
+    def: A variable that builds up a result across the passes of a loop, such as a sum, a count or a maximum.
+    short: Variable that builds a total or count across a loop.
+  - term: Nested loop
+    def: A loop placed inside the body of another loop. The inner loop finishes every pass before the outer loop moves on.
+    short: Loop inside a loop; inner finishes each time.
+
+examples:
+  - title: Swapping with a temporary variable
+    intro: Without `temp`, the first assignment would erase one of the values.
+    js: |
+      var a = 3;
+      var b = 5;
+      var temp = a;
+      a = b;
+      b = temp;
+      println(a + " " + b);
+    ap: |
+      a ← 3
+      b ← 5
+      temp ← a
+      a ← b
+      b ← temp
+      DISPLAY(a)
+      DISPLAY(b)
+    output: "5 3"
+    explain: "temp keeps the 3 safe. a takes b's 5, then b takes the 3 back out of temp."
+  - title: Adding up 1 to 100
+    intro: The total starts at 0 before the loop, and grows by i on each pass.
+    js: |
+      var sum = 0;
+      for (var i = 1; i <= 100; i++) {
+          sum += i;
+      }
+      println(sum);
+    output: "5050"
+    explain: "If `var sum = 0;` were inside the loop, sum would reset on every pass and end as 100."
+  - title: A multiplication table with a nested loop
+    intro: The inner loop prints one row. The outer loop moves to the next row.
+    js: |
+      for (var row = 1; row <= 3; row++) {
+          var line = "";
+          for (var col = 1; col <= 4; col++) {
+              line += (row * col) + " ";
+          }
+          println(line);
+      }
+    output: "1 2 3 4 \n2 4 6 8 \n3 6 9 12 "
+    explain: "The outer loop runs 3 times and the inner loop runs 4 times on each of those, so `row * col` is calculated 3 × 4 = 12 times."
+
+misconceptions:
+  - wrong: "`a = b; b = a;` swaps two variables."
+    right: "After `a = b`, a's old value is gone, so `b = a` just copies the same value back. Both end up equal. You need a temporary variable."
+  - wrong: "It doesn't matter whether the total starts inside or outside the loop."
+    right: "A total created inside the loop resets on every pass. Create it before the loop so it keeps growing."
+  - wrong: "In a nested loop, the outer and inner loops take turns, one pass each."
+    right: "The inner loop runs completely, every pass, before the outer loop takes its next step."
+
+check:
+  - id: u4.l7.c1
+    prompt: "After `var a = 2; var b = 8; a = b; b = a;`, what are a and b?"
+    choices:
+      A: { text: "a is 8, b is 2", why: "That would be a real swap, which needs a temporary variable." }
+      B: { text: "a is 8, b is 8", why: "Right. `a = b` makes a 8, then `b = a` copies that 8 back into b." }
+      C: { text: "a is 2, b is 2", why: "The first line copies b into a, so a becomes 8." }
+    answer: B
+  - id: u4.l7.c2
+    prompt: An outer loop runs 5 times and an inner loop runs 3 times on each pass. How many times does the inner body run in all?
+    choices:
+      A: { text: "8", why: "That's 5 + 3. The inner loop runs fully on each of the 5 outer passes, so multiply." }
+      B: { text: "15", why: "Right. 5 × 3 = 15." }
+      C: { text: "3", why: "The inner loop runs 3 times per outer pass, and there are 5 outer passes." }
+    answer: B
+  - id: u4.l7.c3
+    prompt: Where should `var total = 0;` go in a program that adds numbers inside a loop?
+    choices:
+      A: { text: "Before the loop", why: "Right. That way it's set to 0 once and keeps every number added." }
+      B: { text: "Inside the loop, at the top", why: "Then total resets to 0 on every pass." }
+      C: { text: "After the loop", why: "The loop needs total to exist before it can add to it." }
+    answer: A
+
+quiz:
+  - id: u4.l7.q1
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.9"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Why does swapping two variables need a temporary variable?
+    choices:
+      A: { text: "JavaScript can only store numbers in a variable named temp", why: "temp is an ordinary variable name. Any name works, and it can hold any value." }
+      B: { text: "A variable can hold two values at once", why: "A variable holds exactly one value at a time, which is why the swap needs help." }
+      C: { text: "The first assignment overwrites one value before it can be copied", why: "Correct. temp saves that value so it isn't lost." }
+      D: { text: "It makes the program run faster", why: "Speed isn't the reason. Without temp the swap simply gives the wrong answer." }
+    answer: C
+    verify: none
+
+  - id: u4.l7.q2
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.9"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var a = 4;
+      var b = 9;
+      a = b;
+      b = a;
+      println(a + " " + b);
+    choices:
+      A: { text: "`9 9`", why: "Correct. `a = b` makes a 9 and erases the 4. Then `b = a` copies 9 into b." }
+      B: { text: "`9 4`", why: "That's what a real swap would print, but the 4 was overwritten before it could be saved." }
+      C: { text: "`4 4`", why: "The first line changes a to 9, so the 4 is lost, not copied." }
+      D: { text: "`4 9`", why: "Both assignments change something; the values don't stay where they started." }
+    answer: A
+
+  - id: u4.l7.q3
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: How many stars (`*`) does this code print in all?
+    code: |
+      for (var r = 0; r < 3; r++) {
+          for (var c = 0; c < 4; c++) {
+              print("*");
+          }
+          println("");
+      }
+    choices:
+      A: { text: "7", why: "That adds the loop sizes. The inner loop runs all 4 times on each of the 3 outer passes, so multiply." }
+      B: { text: "12", why: "Correct. 3 rows × 4 stars per row = 12." }
+      C: { text: "3", why: "That's the number of rows. Each row has 4 stars." }
+      D: { text: "4", why: "That's one row. The outer loop repeats it 3 times." }
+    answer: B
+    verify:
+      program: |
+        answerByText(String(runJS(q.code).out.join('').split('*').length - 1));
+
+  - id: u4.l7.q4
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What does this code print?
+    code: |
+      for (var row = 1; row <= 3; row++) {
+          var line = "";
+          for (var k = 1; k <= row; k++) {
+              line += k;
+          }
+          println(line);
+      }
+    choices:
+      A: { out: "1\n2\n3", why: "The inner loop adds several digits to line on each row, not just one." }
+      B: { out: "123\n123\n123", why: "The inner loop stops at `row`, so the rows have different lengths." }
+      C: { out: "1\n22\n333", why: "The inner loop adds k (1, 2, 3...), not the row number." }
+      D: { out: "1\n12\n123", why: "Correct. Row 1 adds 1; row 2 adds 1 and 2; row 3 adds 1, 2 and 3." }
+    answer: D
+
+  - id: u4.l7.q5
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      sum ← 0
+      n ← 1
+      REPEAT 4 TIMES
+      {
+         sum ← sum + n
+         n ← n * 2
+      }
+      DISPLAY(sum)
+    choices:
+      A: { text: "8", why: "8 is the value n reaches before the last pass. sum adds every n along the way." }
+      B: { text: "16", why: "16 is n's value after the loop. The code displays sum, not n." }
+      C: { text: "15", why: "Correct. sum adds 1, 2, 4 and 8: 1 + 2 + 4 + 8 = 15." }
+      D: { text: "30", why: "Check the order: n is added to sum before it doubles, so the values added are 1, 2, 4, 8." }
+    answer: C
+
+  - id: u4.l7.q6
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.9"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var best = 0;
+      for (var i = 1; i <= 4; i++) {
+          var s = (i * 7) % 10;
+          if (s > best) {
+              best = s;
+          }
+      }
+      println(best);
+    choices:
+      A: { text: "7", why: "7 is the first score, but a bigger one comes later (when i is 4)." }
+      B: { text: "8", why: "Correct. The scores are 7, 4, 1, 8. best becomes 7, then 8." }
+      C: { text: "28", why: "28 is `4 * 7`, but `% 10` keeps only the remainder, 8." }
+      D: { text: "4", why: "4 is the score when i is 2, but 7 is already bigger by then." }
+    answer: B
+
+  - id: u4.l7.q7
+    unit: 4
+    lesson: "4.7"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var count = 0;
+      for (var i = 0; i < 5; i++) {
+          for (var j = i; j < 5; j++) {
+              count++;
+          }
+      }
+      println(count);
+    choices:
+      A: { text: "15", why: "Correct. The inner loop starts at i, so it runs 5, 4, 3, 2, then 1 times: 15 in all." }
+      B: { text: "25", why: "That would be true if the inner loop always started at 0. Here it starts at i, so it gets shorter each time." }
+      C: { text: "10", why: "Add the inner loop's runs for each i: 5 + 4 + 3 + 2 + 1." }
+      D: { text: "5", why: "That's the number of outer passes. The inner loop adds more than 1 to count on most of them." }
+    answer: A

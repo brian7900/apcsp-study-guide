@@ -1,0 +1,240 @@
+id: "4.8"
+number: "4.8"
+title: Random Numbers
+blurb: Rolling dice and flipping coins with Randomizer, and simulating chances.
+bigIdeas: [AAP]
+ced: ["3.15", "3.16"]
+
+summary: |
+  - `Randomizer.nextInt(low, high)` gives a random whole number from low to high, **including both ends**. `Randomizer.nextInt(1, 6)` is a die roll.
+  - `Randomizer.nextBoolean()` gives `true` or `false`, each half the time, like a coin flip.
+  - On the AP exam, `RANDOM(a, b)` works the same way: a whole number from a to b, both included.
+  - To make something happen 70% of the time, pick a number from 1 to 100 and check whether it's 70 or less. That's a **simulation**: a program that models a real event.
+  - Computer random numbers are **pseudorandom**: a formula makes them, but they're unpredictable enough for games and simulations.
+  - Replace **magic numbers** (unexplained numbers like 52) with named constants such as `DECK_SIZE`.
+
+terms:
+  - term: Randomizer.nextInt
+    def: "A CodeHS function that returns a random whole number between its two arguments, including both of them."
+    ap: "`RANDOM(a, b)`"
+  - term: Randomizer.nextBoolean
+    def: A CodeHS function that returns `true` or `false` with equal chances.
+  - term: Pseudorandom
+    def: Produced by a formula, so not truly random, but unpredictable enough to use as random.
+  - term: Simulation
+    def: A program that models a real-world event or process, often using random numbers, so you can study it without doing it for real.
+  - term: Magic number
+    def: An unexplained number written straight into code. A named constant is clearer and easier to change.
+  - term: Constant
+    def: "A variable whose value is set once and not changed. By convention it's named in capitals, like `DECK_SIZE`."
+
+examples:
+  - title: Rolling two dice
+    intro: Each die is its own random number from 1 to 6.
+    js: |
+      var die1 = Randomizer.nextInt(1, 6);
+      var die2 = Randomizer.nextInt(1, 6);
+      var total = die1 + die2;
+      println("You rolled " + total);
+    ap: |
+      die1 ← RANDOM(1, 6)
+      die2 ← RANDOM(1, 6)
+      total ← die1 + die2
+      DISPLAY(total)
+    explain: "The total can be anything from 2 (1 + 1) to 12 (6 + 6). It can never be 1."
+  - title: A 70% free-throw shooter
+    intro: Out of the numbers 1 to 100, exactly 70 are 70 or less.
+    js: |
+      var MAKE_PERCENT = 70;
+      var makes = 0;
+      for (var shot = 1; shot <= 10; shot++) {
+          var r = Randomizer.nextInt(1, 100);
+          if (r <= MAKE_PERCENT) {
+              makes++;
+          }
+      }
+      println("Made " + makes + " of 10");
+    explain: "Each shot has a 70% chance of going in, so most runs print about 7, but any number from 0 to 10 is possible. The constant MAKE_PERCENT explains what 70 means."
+
+misconceptions:
+  - wrong: "`Randomizer.nextInt(1, 6)` can't return 6, because the top number is left out."
+    right: "Both ends are included, so 6 is possible. The same is true of AP `RANDOM(1, 6)`."
+  - wrong: "Adding two dice gives every total from 2 to 12 equally often."
+    right: "Every total from 2 to 12 is possible, but 7 can be made 6 ways and 2 only 1 way, so 7 comes up most."
+  - wrong: "`r < 70` with r from 1 to 100 gives a 70% chance."
+    right: "`r < 70` is true for 1 to 69, which is only 69 numbers. Use `r <= 70`."
+  - wrong: "If a program runs the same way twice, its random numbers are broken."
+    right: "Random results can repeat by chance. Run a simulation many times and look at the overall pattern, not one run."
+
+check:
+  - id: u4.l8.c1
+    prompt: "Can `Randomizer.nextInt(1, 10)` return 10?"
+    choices:
+      A: { text: "Yes", why: "Right. Both ends are included." }
+      B: { text: "No", why: "The top number is included, so 10 is possible." }
+    answer: A
+  - id: u4.l8.c2
+    prompt: "Which AP pseudocode picks a random whole number from 1 to 20?"
+    choices:
+      A: { text: "`RANDOM(20)`", why: "RANDOM needs a low and a high value." }
+      B: { text: "`RANDOM(1, 20)`", why: "Right. Both 1 and 20 are possible." }
+      C: { text: "`RANDOM(0, 20)`", why: "This could return 0." }
+    answer: B
+  - id: u4.l8.c3
+    prompt: Why replace the number 52 with a constant named DECK_SIZE?
+    choices:
+      A: { text: "The name says what the number means", why: "Right. A reader knows what 52 is without guessing, and it's easy to change in one place." }
+      B: { text: "Constants make the program run faster", why: "The speed is the same. The benefit is clarity." }
+    answer: A
+
+quiz:
+  - id: u4.l8.q1
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.15"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Which values can `Randomizer.nextInt(1, 6)` return?"
+    choices:
+      A: { text: "0, 1, 2, 3, 4, 5", why: "The range starts at the first argument, 1, not at 0." }
+      B: { text: "1, 2, 3, 4, 5, 6", why: "Correct. It returns a whole number from 1 to 6, and both ends are included." }
+      C: { text: "1, 2, 3, 4, 5", why: "The top value, 6, is included too." }
+      D: { text: "Any decimal number between 1 and 6", why: "nextInt returns whole numbers only. Randomizer.nextFloat gives decimals." }
+    answer: B
+    verify: none
+
+  - id: u4.l8.q2
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.15"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Which AP pseudocode does the same job as `Randomizer.nextInt(1, 6)`?"
+    choices:
+      A: { text: "`RANDOM(6)`", why: "AP RANDOM always takes two values: the low end and the high end." }
+      B: { text: "`RANDOM(0, 6)`", why: "This could return 0, which a die can't roll." }
+      C: { text: "`RAND(1, 6)`", why: "The AP reference sheet spells it RANDOM." }
+      D: { text: "`RANDOM(1, 6)`", why: "Correct. RANDOM(a, b) returns a whole number from a to b, both included." }
+    answer: D
+    verify: none
+
+  - id: u4.l8.q3
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.16"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: "A simulated player makes 70% of free throws. The code picks `var r = Randomizer.nextInt(1, 100);`. Which condition should decide that a shot goes in?"
+    choices:
+      A: { text: "`r <= 70`", why: "Correct. It's true for 1 through 70: 70 of the 100 numbers." }
+      B: { text: "`r < 70`", why: "This is true for 1 through 69 only, a 69% chance." }
+      C: { text: "`r >= 70`", why: "This is true for 70 through 100: 31 numbers, a 31% chance." }
+      D: { text: "`r == 70`", why: "Only one number out of 100 makes this true, a 1% chance." }
+    answer: A
+    verify:
+      program: |
+        const ok = [];
+        for (const L of ['A', 'B', 'C', 'D']) {
+          let hits = 0;
+          for (let r = 1; r <= 100; r++) if (runJS('var r = ' + r + '; println(' + strip(choices[L].text) + ');').out[0] === 'true') hits++;
+          if (hits === 70) ok.push(L);
+        }
+        answer(ok);
+
+  - id: u4.l8.q4
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.15"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What values can `roll` hold after this line runs?
+    code: |
+      var roll = Randomizer.nextInt(1, 6) + Randomizer.nextInt(1, 6);
+    choices:
+      A: { text: "Any whole number from 1 to 6", why: "Two dice are added, so the total can go above 6." }
+      B: { text: "Any whole number from 1 to 12", why: "The smallest total is 1 + 1 = 2, so 1 is impossible." }
+      C: { text: "Any whole number from 2 to 12", why: "Correct. The lowest total is 1 + 1 and the highest is 6 + 6." }
+      D: { text: "Any whole number from 2 to 6", why: "Two sixes make 12, so totals above 6 happen too." }
+    answer: C
+    verify:
+      program: |
+        const seen = new Set();
+        for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) seen.add(a + b);
+        const lo = Math.min(...seen), hi = Math.max(...seen);
+        if (seen.size !== hi - lo + 1) throw new Error('gap in totals');
+        answerByText('Any whole number from ' + lo + ' to ' + hi);
+
+  - id: u4.l8.q5
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.15"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: "Which values can `x` hold after this AP pseudocode runs?"
+    code: |
+      x ← RANDOM(1, 4) * 2
+    choices:
+      A: { text: "1, 2, 3, 4", why: "The random number is doubled before it's stored." }
+      B: { text: "2, 4, 6, 8, 10", why: "RANDOM(1, 4) is at most 4, so the biggest result is 8." }
+      C: { text: "0, 2, 4, 6, 8", why: "RANDOM(1, 4) is at least 1, so the smallest result is 2." }
+      D: { text: "2, 4, 6, 8", why: "Correct. The random part is 1, 2, 3 or 4, and doubling gives 2, 4, 6 or 8." }
+    answer: D
+    verify:
+      program: |
+        const vals = [1, 2, 3, 4].map(k => runAP('x ← ' + k + ' * 2\nDISPLAY(x)').out[0]);
+        answerByText(vals.join(', '));
+
+  - id: u4.l8.q6
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.15"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: Which expression can produce every whole number from 5 to 10, and nothing else?
+    choices:
+      A: { text: "`Randomizer.nextInt(0, 5) + 5`", why: "Correct. 0 to 5, plus 5, gives 5 to 10." }
+      B: { text: "`Randomizer.nextInt(5, 10) + 1`", why: "Adding 1 shifts the range to 6 through 11." }
+      C: { text: "`Randomizer.nextInt(1, 10) - 5`", why: "This gives -4 through 5." }
+      D: { text: "`Randomizer.nextInt(0, 10) / 2`", why: "This gives 0 through 5, including halves like 2.5." }
+    answer: A
+    verify:
+      program: |
+        const ok = [];
+        for (const L of ['A', 'B', 'C', 'D']) {
+          const e = strip(choices[L].text).match(/nextInt\((\d+), (\d+)\)(.*)$/);
+          const lo = Number(e[1]), hi = Number(e[2]), rest = e[3];
+          const vals = new Set();
+          for (let k = lo; k <= hi; k++) vals.add(runJS('println(' + k + rest + ');').out[0]);
+          const want = ['5', '6', '7', '8', '9', '10'];
+          if (vals.size === want.length && want.every(v => vals.has(v))) ok.push(L);
+        }
+        answer(ok);
+
+  - id: u4.l8.q7
+    unit: 4
+    lesson: "4.8"
+    bigIdea: AAP
+    ced: "3.16"
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    prompt: "A card game uses the number 52 in several places. Which two are good reasons to replace it with a constant named `DECK_SIZE`?"
+    choices:
+      A: { text: "The name tells a reader what the number means.", why: "Correct. DECK_SIZE explains itself; a bare 52 makes the reader guess." }
+      B: { text: "Constants make the program run faster.", why: "A constant runs at the same speed as the number. The benefit is for the people reading and editing the code." }
+      C: { text: "If the deck size changes, only one line needs editing.", why: "Correct. Every use of DECK_SIZE updates when the one assignment changes." }
+      D: { text: "Randomizer.nextInt only accepts constants.", why: "Randomizer.nextInt accepts any numbers or variables." }
+    answer: [A, C]
+    verify: none

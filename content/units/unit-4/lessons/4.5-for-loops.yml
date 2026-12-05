@@ -1,0 +1,225 @@
+id: "4.5"
+number: "4.5"
+title: For Loops in JavaScript
+blurb: Repeating code a fixed number of times, and tracing the loop counter.
+bigIdeas: [AAP]
+ced: ["3.8"]
+
+summary: |
+  - A **for loop** repeats a block of code a set number of times. It works just like the for loops you wrote for Karel.
+  - `for (var i = 0; i < 5; i++)` starts `i` at 0, runs while `i < 5`, and adds 1 to `i` after each pass. It runs 5 times, with `i` equal to 0, 1, 2, 3, 4.
+  - When the test becomes false (here, when `i` reaches 5), the loop ends and the program continues after it.
+  - You can use `i` inside the loop, for example to print it or add it to a total.
+  - On the AP exam, a loop that runs n times is written `REPEAT n TIMES`. It has no counter variable, so you make your own if you need one.
+
+terms:
+  - term: For loop
+    def: A loop that repeats a block of code a fixed number of times, using a counter variable.
+    ap: "`REPEAT n TIMES`"
+  - term: Iteration
+    def: Repeating part of an algorithm a set number of times or until a condition is met. Each pass through a loop is also called an iteration.
+    short: Repeating steps; one pass through a loop.
+  - term: Loop counter
+    def: The variable (often `i`) that a for loop changes on every pass to keep track of how many times it has run.
+  - term: Increment
+    def: "To add 1 to a variable. `i++` is short for `i = i + 1`."
+
+examples:
+  - title: Tracing i
+    intro: Track the value of `i` on paper. The loop prints before `i` goes up.
+    js: |
+      for (var i = 0; i < 3; i++) {
+          println(i);
+      }
+    output: "0\n1\n2"
+    explain: "i starts at 0. Before each pass the test `i < 3` is checked: 0, 1 and 2 pass. When i becomes 3, `3 < 3` is false and the loop stops, so 3 is never printed."
+  - title: The same loop in AP pseudocode
+    intro: "`REPEAT n TIMES` has no counter, so the AP version keeps its own."
+    js: |
+      var total = 0;
+      for (var i = 0; i < 4; i++) {
+          total = total + 5;
+      }
+      println(total);
+    ap: |
+      total ← 0
+      REPEAT 4 TIMES
+      {
+         total ← total + 5
+      }
+      DISPLAY(total)
+    output: "20"
+    explain: "The body runs 4 times and adds 5 each time: 5, 10, 15, 20."
+
+misconceptions:
+  - wrong: "`for (var i = 0; i < 5; i++)` runs 6 times because it goes from 0 to 5."
+    right: "It runs 5 times. i takes the values 0, 1, 2, 3, 4. When i is 5, the test `5 < 5` is false, so the body doesn't run."
+  - wrong: "`i++` happens before the first pass."
+    right: "The first pass uses the starting value. `i++` happens at the end of each pass, right before the test is checked again."
+  - wrong: "To print 1 to 10 you write `i < 10` starting at 1."
+    right: "That stops at 9. Use `i <= 10`, or start at 0 and print `i + 1`."
+
+check:
+  - id: u4.l5.c1
+    prompt: "How many times does `for (var i = 0; i < 7; i++)` run its body?"
+    choices:
+      A: { text: "6", why: "It runs for i = 0 through 6. Count them: that's 7 values." }
+      B: { text: "7", why: "Right. Starting at 0 and stopping before 7 gives 7 passes." }
+      C: { text: "8", why: "i = 7 fails the test `7 < 7`, so there's no eighth pass." }
+    answer: B
+  - id: u4.l5.c2
+    prompt: "In the same loop, what is the value of `i` on the last pass?"
+    choices:
+      A: { text: "6", why: "Right. The last value that passes `i < 7` is 6." }
+      B: { text: "7", why: "When i is 7, the test fails and the body doesn't run." }
+    answer: A
+  - id: u4.l5.c3
+    prompt: Which part of a for loop header decides when the loop stops?
+    choices:
+      A: { text: "`var i = 0`", why: "That only sets the starting value." }
+      B: { text: "`i < 7`", why: "Right. The loop keeps going while this test is true." }
+      C: { text: "`i++`", why: "That changes i after each pass, but the test decides when to stop." }
+    answer: B
+
+quiz:
+  - id: u4.l5.q1
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "In `for (var i = 0; i < 5; i++)`, what does `i++` do?"
+    choices:
+      A: { text: "Adds 1 to i at the end of each pass", why: "Correct. `i++` is short for `i = i + 1`, and it runs after each pass, before the test is checked again." }
+      B: { text: "Sets i to 5", why: "Nothing in the header sets i to 5. i reaches 5 by going up 1 at a time." }
+      C: { text: "Checks whether i is less than 5", why: "That's the job of the test, `i < 5`." }
+      D: { text: "Prints the value of i", why: "Only code like `println(i)` prints. `i++` just changes the value." }
+    answer: A
+    verify: none
+
+  - id: u4.l5.q2
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Which AP pseudocode repeats a block of code exactly 8 times?
+    choices:
+      A: { text: "`REPEAT UNTIL (8)`", why: "REPEAT UNTIL needs a true/false condition, and it stops when that condition becomes true. 8 isn't a condition." }
+      B: { text: "`FOR (i ← 0; i < 8)`", why: "This is JavaScript-style syntax. The AP reference sheet has no loop like this." }
+      C: { text: "`REPEAT 8 TIMES`", why: "Correct. This is the AP form of a loop that runs a fixed number of times." }
+      D: { text: "`WHILE (8 TIMES)`", why: "AP pseudocode has no WHILE. It uses REPEAT n TIMES and REPEAT UNTIL." }
+    answer: C
+    verify: none
+
+  - id: u4.l5.q3
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      for (var i = 0; i < 4; i++) {
+          print(i + " ");
+      }
+    choices:
+      A: { text: "`1 2 3 4`", why: "i starts at 0, not 1, and 4 fails the test `4 < 4`." }
+      B: { text: "`0 1 2 3`", why: "Correct. i takes the values 0, 1, 2, 3, and the loop stops when i reaches 4." }
+      C: { text: "`0 1 2 3 4`", why: "When i is 4, `4 < 4` is false, so 4 is never printed." }
+      D: { text: "`4`", why: "The print is inside the loop, so it runs on every pass, not just at the end." }
+    answer: B
+
+  - id: u4.l5.q4
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: How many times is `Hi` printed?
+    code: |
+      for (var i = 1; i <= 6; i++) {
+          println("Hi");
+      }
+    choices:
+      A: { text: "5", why: "Starting at 1 with `<= 6` includes both 1 and 6: that's 6 passes." }
+      B: { text: "7", why: "There's no pass for i = 0 or i = 7. The values are 1 through 6." }
+      C: { text: "0", why: "The test `1 <= 6` is true at the start, so the loop does run." }
+      D: { text: "6", why: "Correct. i goes 1, 2, 3, 4, 5, 6, and `<= 6` includes 6." }
+    answer: D
+    verify:
+      program: |
+        answerByText(String(runJS(q.code).out.length));
+
+  - id: u4.l5.q5
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      total ← 0
+      REPEAT 4 TIMES
+      {
+         total ← total + 3
+      }
+      DISPLAY(total)
+    choices:
+      A: { text: "12", why: "Correct. 3 is added 4 times: 3, 6, 9, 12." }
+      B: { text: "3", why: "The DISPLAY is after the loop, so it shows the total after all 4 passes, not after one." }
+      C: { text: "15", why: "That would be 5 passes. REPEAT 4 TIMES runs the block exactly 4 times." }
+      D: { text: "7", why: "The loop adds 3 four times. It doesn't add 3 and 4." }
+    answer: A
+
+  - id: u4.l5.q6
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var sum = 0;
+      for (var i = 0; i < 5; i++) {
+          sum += i;
+      }
+      println(sum);
+    choices:
+      A: { text: "15", why: "15 is 1 + 2 + 3 + 4 + 5. This loop adds 0 through 4, and never adds 5." }
+      B: { text: "5", why: "5 is how many times the loop runs. The code prints the total of the i values added." }
+      C: { text: "10", why: "Correct. sum becomes 0 + 0 + 1 + 2 + 3 + 4 = 10." }
+      D: { text: "0", why: "`sum += i` changes sum on every pass, so it doesn't stay 0." }
+    answer: C
+
+  - id: u4.l5.q7
+    unit: 4
+    lesson: "4.5"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "A program should print the whole numbers **1 through 10**, one per line. The loop body is `println(i);`. Which header works?"
+    choices:
+      A: { text: "`for (var i = 0; i < 10; i++)`", why: "This prints 0 through 9." }
+      B: { text: "`for (var i = 1; i < 10; i++)`", why: "This prints 1 through 9; `10 < 10` is false, so 10 is missed." }
+      C: { text: "`for (var i = 1; i <= 11; i++)`", why: "This prints 1 through 11, one number too many." }
+      D: { text: "`for (var i = 1; i <= 10; i++)`", why: "Correct. It starts at 1, and `<= 10` includes 10." }
+    answer: D
+    verify:
+      program: |
+        const want = '1|2|3|4|5|6|7|8|9|10';
+        answer(['A', 'B', 'C', 'D'].filter(L => runJS(strip(choices[L].text) + ' { println(i); }').out.join('|') === want));

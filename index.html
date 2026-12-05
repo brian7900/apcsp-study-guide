@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>AP CSP Study Guide</title>
+<meta name="description" content="Lessons, practice quizzes, flashcards and practice tests for AP Computer Science Principles.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#home" id="skip">Skip to main content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><rect x="3" y="10" width="26" height="7" rx="1.5" class="bm-w"/><path d="M14 18l-3.5 9.5 3 .8L16 19zM18 18l3.5 9.5-3 .8L16 19z" class="bm-w"/><rect x="12" y="7.5" width="8" height="12" rx="2" class="bm-w" stroke="currentColor" stroke-width="1.6"/></svg><span id="brand">AP CSP Study Guide</span></a>
+    <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+    <nav class="nav" id="menu" aria-label="Main"></nav>
+    <button id="theme-btn" class="icon-btn" type="button"><span class="sr-only">Change theme</span></button>
+  </div>
+</header>
+<div id="content-errors" class="content-errors" role="alert" hidden></div>
+<main id="main" tabindex="-1"><p class="loading">Loading the study guide…</p></main>
+<footer class="foot">
+  <div class="foot-in">
+    <p id="save-note">Your progress is saved only in this browser. Nothing is sent anywhere.</p>
+    <button id="reset-btn" type="button" class="btn btn-small">Reset my progress</button>
+  </div>
+</footer>
+<noscript><p class="noscript">This study guide needs JavaScript turned on.</p></noscript>
+<script>
+  document.getElementById('skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    var m = document.getElementById('main'); m.focus(); m.scrollIntoView();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+id: "4.6"
+number: "4.6"
+title: General For Loops
+blurb: Changing the start, the test and the step to count down or count by more than one.
+bigIdeas: [AAP]
+ced: ["3.8"]
+
+summary: |
+  - Every for loop has three parts: `for (init; test; increment)`.
+  - **init** runs once, before the loop starts. **test** is checked before every pass, including the first. **increment** runs after every pass.
+  - Change the parts to change the counting: `i--` counts down, `i += 2` counts by twos, `i *= 3` triples.
+  - To find what a loop prints, list each value of the counter until the test fails.
+  - If the counter never gets closer to making the test false, the loop runs forever.
+
+terms:
+  - term: Initialization
+    def: "The first part of a for loop header, such as `var i = 10`. It runs once, before the first pass."
+  - term: Loop condition
+    def: The test in a loop header. The loop keeps running while it's true.
+  - term: Decrement
+    def: "To subtract 1 from a variable. `i--` is short for `i = i - 1`."
+  - term: Step
+    def: "How much the counter changes after each pass, such as `i += 5`."
+
+examples:
+  - title: Counting down
+    intro: Start high, test with `>=`, and subtract.
+    js: |
+      for (var i = 10; i >= 0; i -= 5) {
+          println(i);
+      }
+    output: "10\n5\n0"
+    explain: "10 passes the test, then 5, then 0 (`0 >= 0` is true). Next i would be -5, which fails the test, so the loop ends."
+  - title: Counting by twos
+    intro: The same loop in AP pseudocode needs its own counter.
+    js: |
+      for (var i = 2; i <= 8; i += 2) {
+          print(i + " ");
+      }
+    ap: |
+      i ← 2
+      REPEAT 4 TIMES
+      {
+         DISPLAY(i)
+         i ← i + 2
+      }
+    output: "2 4 6 8 "
+    explain: "The values are 2, 4, 6 and 8. The AP version shows the same numbers because DISPLAY puts a space after each value."
+
+misconceptions:
+  - wrong: "The test is checked only after the loop runs once."
+    right: "The test is checked before every pass, including the first. `for (var i = 5; i < 5; i++)` runs zero times."
+  - wrong: "`i--` in a loop that starts at 0 and tests `i < 10` will stop eventually."
+    right: "Subtracting moves i further from 10, so `i < 10` stays true forever. That's an infinite loop."
+  - wrong: "A loop that counts by 3 from 1 always lands exactly on its end number."
+    right: "It stops at the last value that passes the test. `for (var i = 1; i <= 10; i += 3)` prints 1, 4, 7, 10, but with `i < 10` it stops at 7."
+
+check:
+  - id: u4.l6.c1
+    prompt: "How many times does `for (var i = 5; i < 5; i++)` run its body?"
+    choices:
+      A: { text: "0", why: "Right. The test `5 < 5` is false before the first pass." }
+      B: { text: "1", why: "The test is checked before the first pass too, so the body never runs." }
+      C: { text: "5", why: "i starts at 5, and the test fails right away." }
+    answer: A
+  - id: u4.l6.c2
+    prompt: "Which increment makes a loop count by fives?"
+    choices:
+      A: { text: "`i++`", why: "This adds 1." }
+      B: { text: "`i += 5`", why: "Right. This adds 5 after each pass." }
+      C: { text: "`i * 5`", why: "This calculates a value but doesn't change i, so the loop never moves on." }
+    answer: B
+  - id: u4.l6.c3
+    prompt: "What is the last value printed by `for (var i = 3; i > 0; i--) { println(i); }`?"
+    choices:
+      A: { text: "0", why: "`0 > 0` is false, so 0 is never printed." }
+      B: { text: "1", why: "Right. It prints 3, 2, 1, then stops when i reaches 0." }
+    answer: B
+
+quiz:
+  - id: u4.l6.q1
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "In `for (init; test; increment)`, when is the test checked?"
+    choices:
+      A: { text: "Only once, at the start", why: "That's when init runs. The test is checked over and over." }
+      B: { text: "Only after the loop ends", why: "If the test were checked only at the end, the loop could never stop itself." }
+      C: { text: "Only when the counter changes", why: "The test is checked on a schedule, not when a value changes: before every pass." }
+      D: { text: "Before every pass, including the first", why: "Correct. If the test is false at the start, the body runs zero times." }
+    answer: D
+    verify: none
+
+  - id: u4.l6.q2
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      for (var i = 10; i > 0; i -= 3) {
+          print(i + " ");
+      }
+    choices:
+      A: { text: "`10 7 4`", why: "After 4 comes 1, and `1 > 0` is true, so 1 is printed too." }
+      B: { text: "`10 7 4 1`", why: "Correct. The next value, -2, fails `i > 0`, so the loop ends after 1." }
+      C: { text: "`10 7 4 1 -2`", why: "-2 fails the test `i > 0`, so it's never printed." }
+      D: { text: "`7 4 1`", why: "The first pass uses the starting value, 10, before any subtracting." }
+    answer: B
+
+  - id: u4.l6.q3
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: How many lines does this code print?
+    code: |
+      for (var i = 0; i <= 20; i += 5) {
+          println(i);
+      }
+    choices:
+      A: { text: "5", why: "Correct. It prints 0, 5, 10, 15 and 20." }
+      B: { text: "4", why: "`<= 20` includes 20, so there are five values, not four." }
+      C: { text: "20", why: "i jumps by 5 each time, so it doesn't take every value from 0 to 20." }
+      D: { text: "6", why: "After 20, i becomes 25, which fails the test." }
+    answer: A
+    verify:
+      program: |
+        answerByText(String(runJS(q.code).out.length));
+
+  - id: u4.l6.q4
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      n ← 5
+      REPEAT 3 TIMES
+      {
+         DISPLAY(n)
+         n ← n - 2
+      }
+    choices:
+      A: { text: "`5 3 1 -1`", why: "The loop runs 3 times, so only three values are displayed." }
+      B: { text: "`3 1 -1`", why: "n is displayed before it changes, so the first value shown is 5." }
+      C: { text: "`5 3 1`", why: "Correct. Each pass displays n, then subtracts 2." }
+      D: { text: "`5 4 3`", why: "n goes down by 2 each time, not by 1." }
+    answer: C
+
+  - id: u4.l6.q5
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "Which loop prints exactly `2 4 6 8 10`? Each one uses the body `print(i + \" \");`."
+    choices:
+      A: { text: "`for (var i = 2; i < 10; i += 2)`", why: "`10 < 10` is false, so this stops after 8." }
+      B: { text: "`for (var i = 2; i <= 10; i += 2)`", why: "Correct. It starts at 2, steps by 2, and `<= 10` includes 10." }
+      C: { text: "`for (var i = 0; i <= 10; i += 2)`", why: "This also prints 0 at the start." }
+      D: { text: "`for (var i = 2; i <= 10; i++)`", why: "Stepping by 1 prints every number from 2 to 10, including the odd ones." }
+    answer: B
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runJS(strip(choices[L].text) + ' { print(i + " "); }').out.join('').trim() === '2 4 6 8 10'));
+
+  - id: u4.l6.q6
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is the last number printed?
+    code: |
+      for (var i = 1; i < 50; i *= 3) {
+          println(i);
+      }
+    choices:
+      A: { text: "81", why: "81 fails the test `81 < 50`, so it's never printed." }
+      B: { text: "50", why: "i only takes the values 1, 3, 9, 27, 81. It never equals 50." }
+      C: { text: "9", why: "After 9 comes 27, and `27 < 50` is true, so 27 prints too." }
+      D: { text: "27", why: "Correct. The values are 1, 3, 9, 27. The next value, 81, fails the test." }
+    answer: D
+    verify:
+      program: |
+        answerByText(runJS(q.code).out.at(-1));
+
+  - id: u4.l6.q7
+    unit: 4
+    lesson: "4.6"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "Which loop never stops? Each one has an empty body `{ }`."
+    choices:
+      A: { text: "`for (var i = 0; i < 10; i--)`", why: "Correct. i goes 0, -1, -2 and so on, so `i < 10` is always true." }
+      B: { text: "`for (var i = 10; i > 0; i--)`", why: "i counts down to 0, and `0 > 0` is false, so this stops after 10 passes." }
+      C: { text: "`for (var i = 0; i < 10; i += 4)`", why: "i goes 0, 4, 8, 12. 12 fails the test, so it stops." }
+      D: { text: "`for (var i = 5; i > 5; i++)`", why: "This loop never runs at all, because `5 > 5` is false at the start. Never running isn't the same as never stopping." }
+    answer: A
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runJS(strip(choices[L].text) + ' { }').timedOut));

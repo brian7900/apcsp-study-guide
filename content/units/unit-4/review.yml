@@ -1,0 +1,505 @@
+# Unit 4 review quiz: mixes every lesson. These questions also feed practice tests.
+questions:
+  - id: u4.r1
+    unit: 4
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var x = 8;
+      var y = 3;
+      var result = (x % y == 2) || (y > x && x > 0);
+      println(result);
+    choices:
+      A: { text: "false", why: "Look at the left side first: 8 % 3 is 2, so `x % y == 2` is true, and OR needs only one true side." }
+      B: { text: "true", why: "Correct. The left side is true, so the whole OR is true no matter what the right side is." }
+      C: { text: "2", why: "2 is the value of `x % y`, but the program prints the Boolean result of the whole expression." }
+      D: { text: "Nothing; it causes an error", why: "The parentheses and operators are all valid JavaScript, so the code runs." }
+    answer: B
+
+  - id: u4.r2
+    unit: 4
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      a ← 17
+      IF (a MOD 5 > 2)
+      {
+         DISPLAY("big")
+      }
+      ELSE
+      {
+         DISPLAY("small")
+      }
+      DISPLAY(a MOD 5)
+    choices:
+      A: { text: "big 2", why: "17 MOD 5 is 2, and `2 > 2` is false, so the ELSE block runs." }
+      B: { text: "small", why: "The last DISPLAY is outside the IF/ELSE, so it runs too and shows 2." }
+      C: { text: "big 3", why: "17 divided by 5 is 3 remainder 2. MOD gives the remainder, 2, which isn't greater than 2." }
+      D: { text: "small 2", why: "Correct. 17 MOD 5 is 2, so the test is false and small is displayed. Then the last line displays 2." }
+    answer: D
+
+  - id: u4.r3
+    unit: 4
+    lesson: null
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var out = "";
+      for (var i = 1; i <= 6; i++) {
+          if (i % 3 == 0) {
+              out += "X";
+          } else {
+              out += i;
+          }
+      }
+      println(out);
+    choices:
+      A: { text: "`12X45X`", why: "Correct. 3 and 6 divide evenly by 3, so they become X; the other numbers are added as they are." }
+      B: { text: "`123456`", why: "The if replaces every multiple of 3 with X." }
+      C: { text: "`X12X45`", why: "i starts at 1, and 1 % 3 is 1, so the first character is 1, not X." }
+      D: { text: "`1X2X3X`", why: "X replaces only multiples of 3. It doesn't go between the numbers." }
+    answer: A
+
+  - id: u4.r4
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: ap
+    prompt: "Which AP pseudocode displays the same numbers as this JavaScript?"
+    code: |
+      var n = 1;
+      while (n < 20) {
+          println(n);
+          n = n * 3;
+      }
+    choices:
+      A:
+        code: |
+          n ← 1
+          REPEAT UNTIL (n < 20)
+          {
+             DISPLAY(n)
+             n ← n * 3
+          }
+        why: "REPEAT UNTIL stops when its condition is true, and `1 < 20` is already true, so nothing is displayed."
+      B:
+        code: |
+          n ← 1
+          REPEAT 20 TIMES
+          {
+             DISPLAY(n)
+             n ← n * 3
+          }
+        why: "This always runs 20 times. The JavaScript loop stops as soon as n reaches 20 or more."
+      C:
+        code: |
+          n ← 1
+          REPEAT UNTIL (n ≥ 20)
+          {
+             DISPLAY(n)
+             n ← n * 3
+          }
+        why: "Correct. The while loop runs while n < 20, so the AP loop repeats until n ≥ 20. Both show 1, 3, 9."
+      D:
+        code: |
+          n ← 1
+          REPEAT UNTIL (n ≥ 9)
+          {
+             DISPLAY(n)
+             n ← n * 3
+          }
+        why: "This stops once n reaches 9, so it never displays 9. The JavaScript loop does print 9."
+    answer: C
+    verify:
+      program: |
+        const want = runJS(q.code).out.join(' ');
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runAP(choices[L].code); return !r.error && !r.timedOut && (r.out[0] || '') === want; }));
+
+  - id: u4.r5
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left square facing east. Which world shows the result after this code runs?"
+    world: |
+      > . . . .
+    worldCaption: Starting world
+    code: |
+      for (var i = 0; i < 4; i++) {
+          if (i % 2 == 0) {
+              putBall();
+          }
+          move();
+      }
+    choices:
+      A:
+        world: "1 1 1 1 >"
+        why: "Karel puts a ball down only when i is even (0 and 2), not on every pass."
+      B:
+        world: ". 1 . 1 >"
+        why: "The first pass has i = 0, which is even, so Karel puts a ball on the first square."
+      C:
+        world: "1 . 1 . >"
+        why: "Correct. Balls go down when i is 0 and 2, on the first and third squares. After four moves Karel is on the last square."
+      D:
+        world: "1 . 1 > ."
+        why: "The loop runs four times and moves every time, so Karel ends on the fifth square."
+    answer: C
+    verify:
+      expect: world
+
+  - id: u4.r6
+    unit: 4
+    bigIdea: AAP
+    ced: "3.9"
+    difficulty: analysis
+    type: single
+    lang: robot
+    prompt: "The robot starts in the bottom-left square facing right. Which code segment moves it to the gray square without trying to enter a blocked square or leave the grid?"
+    world: |
+      . . *
+      . # .
+      > . .
+    worldCaption: Starting position
+    choices:
+      A:
+        code: |
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "Correct. Two moves right reach the bottom-right corner; turning left faces up; two moves up reach the gray square."
+      B:
+        code: |
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "The second ROTATE_LEFT turns the robot to face left at the top-left corner, so the next move tries to leave the grid."
+      C:
+        code: |
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "After one move right and a left turn, the robot faces the blocked middle square, so it can't move up."
+      D:
+        code: |
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_RIGHT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "ROTATE_RIGHT turns the robot to face down at the bottom edge, so the next move leaves the grid."
+    answer: A
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, q.world); const w = r.api.world; return !r.error && !r.halted && w.cells[w.robot.r][w.robot.c].goal; }));
+
+  - id: u4.r7
+    unit: 4
+    bigIdea: AAP
+    ced: "3.15"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: "Which value can `x` **never** hold after this AP pseudocode runs?"
+    code: |
+      x ← RANDOM(0, 3) + RANDOM(0, 3)
+    choices:
+      A: { text: "0", why: "Both random numbers can be 0, so x can be 0." }
+      B: { text: "3", why: "x can be 3, for example 1 + 2 or 0 + 3." }
+      C: { text: "6", why: "Both can be 3, so x can be 6." }
+      D: { text: "7", why: "Correct. The largest possible total is 3 + 3 = 6, so 7 is impossible." }
+    answer: D
+    verify:
+      program: |
+        const seen = new Set();
+        for (let a = 0; a <= 3; a++) for (let b = 0; b <= 3; b++) seen.add(String(a + b));
+        answer(['A', 'B', 'C', 'D'].filter(L => !seen.has(strip(choices[L].text))));
+
+  - id: u4.r8
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var total = 0;
+      for (var a = 1; a <= 3; a++) {
+          for (var b = 1; b <= 2; b++) {
+              total += a;
+          }
+      }
+      println(total);
+    choices:
+      A: { text: "6", why: "6 is 1 + 2 + 3, but the inner loop adds each value of a twice." }
+      B: { text: "12", why: "Correct. Each a is added twice: 1 + 1 + 2 + 2 + 3 + 3 = 12." }
+      C: { text: "18", why: "The inner loop runs 2 times, not 3. Each a is added twice." }
+      D: { text: "9", why: "That adds b instead of a. The body adds a, which is 1, 2 or 3." }
+    answer: B
+
+  - id: u4.r9
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed?
+    inputs: ["go", "red", "stop", "blue"]
+    code: |
+      var count = 0;
+      while (true) {
+          var word = readLine("Word: ");
+          if (word == "stop") {
+              break;
+          }
+          count++;
+      }
+      println(count);
+    choices:
+      A: { text: "2", why: "Correct. \"go\" and \"red\" are counted. \"stop\" triggers break before count goes up, and \"blue\" is never read." }
+      B: { text: "3", why: "The break happens before `count++`, so \"stop\" isn't counted." }
+      C: { text: "4", why: "The loop ends at \"stop\", so the program never reads \"blue\"." }
+      D: { text: "1", why: "Both words before \"stop\" are counted." }
+    answer: A
+
+  - id: u4.r10
+    unit: 4
+    bigIdea: AAP
+    ced: "3.7"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "For which weight is `cost` set to 12?"
+    code: |
+      var weight = readInt("Weight: ");
+      var cost = 0;
+      if (weight > 1) {
+          cost = 5;
+      } else if (weight > 10) {
+          cost = 12;
+      } else {
+          cost = 3;
+      }
+    choices:
+      A: { text: "11", why: "11 is greater than 10, but it's also greater than 1, so the first branch catches it and sets cost to 5." }
+      B: { text: "20", why: "20 > 1 is true, so the first branch runs and the rest of the chain is skipped." }
+      C: { text: "No weight sets cost to 12", why: "Correct. Any weight over 10 is also over 1, so the first test always wins. The 12 branch can never run." }
+      D: { text: "10", why: "10 > 10 is false. And 10 > 1 is true, so cost becomes 5." }
+    answer: C
+    verify:
+      program: |
+        const twelves = [];
+        for (let w = -5; w <= 200; w++) { const r = runJS(q.code + '\nprintln(cost);', { inputs: [w] }); if (r.out[0] === '12') twelves.push(w); }
+        if (twelves.length === 0) answerByText('No weight sets cost to 12'); else answer([]);
+
+  - id: u4.r11
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      x ← 1
+      count ← 0
+      REPEAT UNTIL (x > 30)
+      {
+         x ← x * 2
+         count ← count + 1
+      }
+      DISPLAY(count)
+    choices:
+      A: { text: "4", why: "After 4 passes x is 16, and `16 > 30` is false, so the loop runs once more." }
+      B: { text: "5", why: "Correct. x goes 2, 4, 8, 16, 32. After the fifth pass x is 32, which is greater than 30." }
+      C: { text: "6", why: "The loop stops as soon as x > 30 is true, which happens when x reaches 32 on the fifth pass." }
+      D: { text: "32", why: "32 is the final value of x. The code displays count." }
+    answer: B
+
+  - id: u4.r12
+    unit: 4
+    bigIdea: AAP
+    ced: "3.1"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var a = 1;
+      var b = 2;
+      var c = 3;
+      var temp = a;
+      a = b;
+      b = c;
+      c = temp;
+      println(a + " " + b + " " + c);
+    choices:
+      A: { text: "`1 2 3`", why: "Every variable gets a new value, so nothing stays where it started." }
+      B: { text: "`3 1 2`", why: "That rotates the other way. a takes b's value (2), not c's." }
+      C: { text: "`2 3 3`", why: "temp saved a's original 1, so c gets 1, not 3." }
+      D: { text: "`2 3 1`", why: "Correct. a gets 2, b gets 3, and c gets the 1 saved in temp." }
+    answer: D
+
+  - id: u4.r13
+    unit: 4
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Every algorithm can be built from sequencing, selection and iteration. Which of these does an if statement provide?
+    choices:
+      A: { text: "Selection", why: "Correct. An if statement uses a condition to choose which code runs." }
+      B: { text: "Iteration", why: "Iteration means repeating. That's what loops do." }
+      C: { text: "Sequencing", why: "Sequencing is running steps in order, one after another. An if statement chooses between steps." }
+      D: { text: "Abstraction", why: "Abstraction is hiding details, for example behind a function name. It isn't one of the three building blocks." }
+    answer: A
+    verify: none
+
+  - id: u4.r14
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "This code should print the sum of 1 through 5, which is 15, but it prints 10. Which change fixes it?"
+    code: |
+      var sum = 0;
+      for (var i = 1; i < 5; i++) {
+          sum += i;
+      }
+      println(sum);
+    choices:
+      A: { text: "Change `var i = 1` to `var i = 0`", why: "Adding 0 changes nothing, so it still prints 10." }
+      B: { text: "Change `sum += i` to `sum += 1`", why: "Then the code counts passes instead of adding the numbers, and prints 4." }
+      C: { text: "Change `i < 5` to `i <= 5`", why: "Correct. Now the loop includes 5, and 1 + 2 + 3 + 4 + 5 = 15." }
+      D: { text: "Move `var sum = 0;` inside the loop", why: "sum would reset every pass and end as 4, the last value added." }
+    answer: C
+    verify:
+      program: |
+        const fixed = {
+          A: q.code.replace('var i = 1', 'var i = 0'),
+          B: q.code.replace('sum += i', 'sum += 1'),
+          C: q.code.replace('i < 5', 'i <= 5'),
+          D: q.code.replace('var sum = 0;\n', '').replace('{\n    sum += i;', '{\n    var sum = 0;\n    sum += i;'),
+        };
+        answer(Object.keys(fixed).filter(L => runJS(fixed[L]).out[0] === '15'));
+
+  - id: u4.r15
+    unit: 4
+    bigIdea: AAP
+    ced: "3.9"
+    difficulty: analysis
+    type: selectTwo
+    lang: robot
+    prompt: "The robot starts in the bottom-right square facing up. Which two code segments move it to the gray square without trying to enter a blocked square or leave the grid?"
+    world: |
+      * . .
+      . . #
+      . . ^
+    worldCaption: Starting position
+    choices:
+      A:
+        code: |
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "The square right above the robot is blocked, so the very first move fails and the program ends."
+      B:
+        code: |
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_RIGHT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "Correct. The robot turns to face left, moves along the bottom row to the corner, turns to face up, and moves up two squares."
+      C:
+        code: |
+          ROTATE_RIGHT()
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+        why: "ROTATE_RIGHT makes the robot face right at the right edge, so the first move leaves the grid."
+      D:
+        code: |
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+          ROTATE_RIGHT()
+          MOVE_FORWARD()
+          MOVE_FORWARD()
+          ROTATE_LEFT()
+          MOVE_FORWARD()
+        why: "Correct. One square left, then up two squares through the open middle column, then one square left onto the gray square."
+    answer: [B, D]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runRobot(choices[L].code, q.world); const w = r.api.world; return !r.error && !r.halted && w.cells[w.robot.r][w.robot.c].goal; }));
+
+  - id: u4.r16
+    unit: 4
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: selectTwo
+    lang: js
+    prompt: Which two code segments print exactly three lines?
+    choices:
+      A:
+        code: |
+          for (var i = 0; i < 3; i++) {
+              println(i);
+          }
+        why: "Correct. It prints 0, 1 and 2."
+      B:
+        code: |
+          for (var i = 1; i <= 3; i++) {
+              println(i);
+          }
+        why: "Correct. It prints 1, 2 and 3."
+      C:
+        code: |
+          for (var i = 0; i <= 3; i++) {
+              println(i);
+          }
+        why: "Starting at 0 and including 3 gives four lines: 0, 1, 2, 3."
+      D:
+        code: |
+          var i = 3;
+          while (i > 0) {
+              println(i);
+              i -= 2;
+          }
+        why: "i goes 3, then 1, then -1, which fails the test. That's only two lines."
+    answer: [A, B]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runJS(choices[L].code).out.length === 3));

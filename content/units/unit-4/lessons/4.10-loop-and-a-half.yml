@@ -1,0 +1,296 @@
+id: "4.10"
+number: "4.10"
+title: Loop and a Half
+blurb: Using while (true) with break and a sentinel value to stop a loop from the middle.
+bigIdeas: [AAP]
+ced: ["3.8"]
+
+summary: |
+  - A **loop and a half** is a `while (true)` loop with a `break` inside. The check happens in the middle of the loop instead of at the top.
+  - `break` exits the loop right away. The program carries on with the first line **after** the loop; it doesn't end the program.
+  - A **sentinel** is a special value that means "stop," such as -1 when the user is typing scores.
+  - The pattern: ask for a value, `break` if it's the sentinel, otherwise use it. That way the sentinel is never added or printed.
+  - `break` and `while (true)` are CodeHS JavaScript only. They aren't on the AP reference sheet. On the AP exam, the same job is done with `REPEAT UNTIL`.
+
+terms:
+  - term: Loop and a half
+    def: A loop that runs forever (`while (true)`) and uses `break` to stop partway through a pass.
+  - term: break
+    def: A JavaScript statement that exits the loop it's in. The program continues with the code after the loop.
+  - term: Sentinel
+    def: A special input value that signals the end of the data, such as -1 or "quit".
+    short: Special value that means stop, like -1.
+
+examples:
+  - title: Adding numbers until -1
+    intro: The sentinel check comes right after the input, before the number is added.
+    js: |
+      var SENTINEL = -1;
+      var sum = 0;
+      while (true) {
+          var num = readInt("Number (-1 to stop): ");
+          if (num == SENTINEL) {
+              break;
+          }
+          sum += num;
+      }
+      println("Total: " + sum);
+    explain: "If the user types 5, 8, then -1, the total is 13. The -1 triggers break before `sum += num`, so it isn't added."
+  - title: The same job in AP pseudocode
+    intro: "With no break, the AP version reads one value before the loop and the next value at the end of each pass."
+    ap: |
+      total ← 0
+      num ← INPUT()
+      REPEAT UNTIL (num = -1)
+      {
+         total ← total + num
+         num ← INPUT()
+      }
+      DISPLAY(total)
+    explain: "REPEAT UNTIL checks before each pass, so when -1 is read the loop stops before adding it."
+
+misconceptions:
+  - wrong: "`break` ends the whole program."
+    right: "`break` only exits the loop. Any code after the loop still runs."
+  - wrong: "The sentinel value gets added to the total like the other numbers."
+    right: "The check comes before the adding, so the loop stops before the sentinel is used."
+  - wrong: "`while (true)` is always a mistake."
+    right: "On its own it's an infinite loop, but with a `break` that's sure to run, it's a common and useful pattern."
+
+check:
+  - id: u4.l10.c1
+    prompt: "After `break` runs inside a loop, what runs next?"
+    choices:
+      A: { text: "The first line after the loop", why: "Right. break leaves the loop and the program keeps going." }
+      B: { text: "Nothing; the program ends", why: "break only exits the loop, not the program." }
+      C: { text: "The top of the loop again", why: "That would keep the loop going. break leaves it." }
+    answer: A
+  - id: u4.l10.c2
+    prompt: "A program adds scores until the user types -1. Here -1 is the..."
+    choices:
+      A: { text: "loop counter", why: "-1 isn't counting passes. It's the value that means stop." }
+      B: { text: "sentinel", why: "Right. A sentinel signals the end of the input." }
+    answer: B
+  - id: u4.l10.c3
+    prompt: Is `break` on the AP exam reference sheet?
+    choices:
+      A: { text: "Yes", why: "The reference sheet has no break. AP loops stop with REPEAT UNTIL or after REPEAT n TIMES." }
+      B: { text: "No", why: "Right. On the AP exam you'd use REPEAT UNTIL instead." }
+    answer: B
+
+quiz:
+  - id: u4.l10.q1
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "What does `break` do inside a loop?"
+    choices:
+      A: { text: "Ends the whole program", why: "break only leaves the loop. Code after the loop still runs." }
+      B: { text: "Skips to the next pass of the loop", why: "break doesn't continue the loop; it exits it." }
+      C: { text: "Restarts the loop from the beginning", why: "Nothing restarts. break leaves the loop." }
+      D: { text: "Exits the loop right away; the code after the loop still runs", why: "Correct. The rest of that pass is skipped and the loop is over." }
+    answer: D
+    verify: none
+
+  - id: u4.l10.q2
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: What is a sentinel value?
+    choices:
+      A: { text: "The value a loop counter starts at", why: "That's the initialization of a counter, not a sentinel." }
+      B: { text: "A special value that signals “stop”", why: "Correct. When the program sees the sentinel, it ends the loop." }
+      C: { text: "A random number used in a simulation", why: "Random numbers come from Randomizer. A sentinel is chosen on purpose to mean stop." }
+      D: { text: "The number of times a loop runs", why: "A loop and a half doesn't know ahead of time how many passes it will make." }
+    answer: B
+    verify: none
+
+  - id: u4.l10.q3
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed?
+    inputs: ["4", "7", "-1", "5"]
+    code: |
+      var SENTINEL = -1;
+      var sum = 0;
+      while (true) {
+          var num = readInt("Number: ");
+          if (num == SENTINEL) {
+              break;
+          }
+          sum += num;
+      }
+      println(sum);
+    choices:
+      A: { text: "10", why: "That adds the -1 as well. The break happens before -1 can be added." }
+      B: { text: "16", why: "The loop stops at -1, so the program never reads the 5." }
+      C: { text: "11", why: "Correct. 4 and 7 are added, then -1 triggers break. The 5 is never read." }
+      D: { text: "15", why: "That adds every number typed, including -1 and 5. The loop ends at -1." }
+    answer: C
+
+  - id: u4.l10.q4
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var count = 0;
+      while (true) {
+          count++;
+          if (count == 3) {
+              break;
+          }
+          println(count);
+      }
+      println("done " + count);
+    choices:
+      A: { out: "1\n2\ndone 3", why: "Correct. 1 and 2 print. When count reaches 3, break skips the println and leaves the loop." }
+      B: { out: "1\n2\n3\ndone 3", why: "When count is 3, break runs before `println(count)`, so 3 is never printed inside the loop." }
+      C: { out: "1\n2", why: "break exits the loop, not the program, so the last println still runs." }
+      D: { out: "done 3", why: "The first two passes don't break, so they print 1 and 2 first." }
+    answer: A
+
+  - id: u4.l10.q5
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is the **last** line printed?
+    inputs: ["karate", "Dojo", "dojo"]
+    code: |
+      var SECRET = "dojo";
+      var tries = 0;
+      while (true) {
+          var guess = readLine("Password: ");
+          tries++;
+          if (guess == SECRET) {
+              break;
+          }
+          println("Try again");
+      }
+      println("Tries: " + tries);
+    choices:
+      A: { text: "Tries: 2", why: "\"Dojo\" with a capital D isn't equal to \"dojo\". JavaScript compares capital letters exactly." }
+      B: { text: "Tries: 3", why: "Correct. \"karate\" and \"Dojo\" both fail, and \"dojo\" matches on the third try." }
+      C: { text: "Try again", why: "After the third guess matches, break skips the \"Try again\" and the last line is the tries count." }
+      D: { text: "Tries: 1", why: "tries goes up on every guess, including the wrong ones." }
+    answer: B
+    verify:
+      program: |
+        answerByText(runJS(q.code, { inputs: q.inputs }).out.at(-1));
+
+  - id: u4.l10.q6
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "Which `while` loop prints the same numbers as this loop and a half, for every starting value of n? Each choice has the body `{ println(n); n = n - 2; }`."
+    code: |
+      while (true) {
+          if (n <= 0) {
+              break;
+          }
+          println(n);
+          n = n - 2;
+      }
+    choices:
+      A: { text: "`while (n <= 0)`", why: "This runs only when n is 0 or less, which is exactly when the original loop stops." }
+      B: { text: "`while (n >= 0)`", why: "When n is exactly 0, this loop prints 0, but the original breaks first." }
+      C: { text: "`while (n < 0)`", why: "This runs only for negative n, the opposite of the original." }
+      D: { text: "`while (n > 0)`", why: "Correct. The original keeps going while `n <= 0` is false, which means while n > 0." }
+    answer: D
+    verify:
+      program: |
+        const ok = [];
+        for (const L of ['A', 'B', 'C', 'D']) {
+          let same = true;
+          for (let n = -3; n <= 9; n++) {
+            const want = runJS('var n = ' + n + ';\n' + q.code).out.join('|');
+            const r = runJS('var n = ' + n + ';\n' + strip(choices[L].text) + ' { println(n); n = n - 2; }');
+            if (r.timedOut || r.out.join('|') !== want) same = false;
+          }
+          if (same) ok.push(L);
+        }
+        answer(ok);
+
+  - id: u4.l10.q7
+    unit: 4
+    lesson: "4.10"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: ap
+    prompt: "AP pseudocode has no break. Which code segment adds up the numbers the user types and stops when the user types 0? For the inputs 4, 7, 0 it should display 11."
+    choices:
+      A:
+        code: |
+          total ← 0
+          num ← INPUT()
+          REPEAT UNTIL (num ≠ 0)
+          {
+             total ← total + num
+             num ← INPUT()
+          }
+          DISPLAY(total)
+        why: "The condition is backwards. The first input, 4, already makes `num ≠ 0` true, so the loop never runs and 0 is displayed."
+      B:
+        code: |
+          total ← 0
+          num ← INPUT()
+          REPEAT UNTIL (num = 0)
+          {
+             num ← INPUT()
+             total ← total + num
+          }
+          DISPLAY(total)
+        why: "The loop reads a new number before adding, so the first number, 4, is never added. It displays 7."
+      C:
+        code: |
+          total ← 0
+          num ← INPUT()
+          REPEAT UNTIL (num = 0)
+          {
+             total ← total + num
+             num ← INPUT()
+          }
+          DISPLAY(total)
+        why: "Correct. It reads one number first, then each pass adds it and reads the next. When 0 is read, the loop stops before adding."
+      D:
+        code: |
+          total ← 0
+          num ← INPUT()
+          REPEAT num TIMES
+          {
+             total ← total + num
+          }
+          DISPLAY(total)
+        why: "This repeats as many times as the first number and adds that number each time, so 4, 7, 0 displays 16."
+    answer: C
+    verify:
+      program: |
+        const cases = [[[4, 7, 0], '11'], [[0], '0'], [[5, 0], '5'], [[2, 3, 9, 0], '14']];
+        answer(['A', 'B', 'C', 'D'].filter(L => cases.every(([inp, want]) => { const r = runAP(choices[L].code, { inputs: inp.concat([0, 0, 0]) }); return !r.error && !r.timedOut && r.out[0] === want; })));

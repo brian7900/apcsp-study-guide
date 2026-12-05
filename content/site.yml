@@ -1,0 +1,26 @@
+# Site settings. Units appear in this order on the home page and the Units page.
+# To publish a new unit: add its folder under content/units/ and set ready: true.
+title: AP CSP Study Guide
+course: AP Computer Science Principles
+
+units:
+  - id: 1
+    title: Introduction to Programming with Karel the Dog
+    folder: unit-1
+    ready: false
+  - id: 2
+    title: Katas (Mojo Dojo Coding House)
+    folder: unit-2
+    ready: false
+  - id: 3
+    title: Programming with JavaScript
+    folder: unit-3
+    ready: false
+  - id: 4
+    title: JavaScript Control Structures
+    folder: unit-4
+    ready: true
+  - id: 5
+    title: Functions and Parameters
+    folder: unit-5
+    ready: false

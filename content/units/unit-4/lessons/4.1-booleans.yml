@@ -1,0 +1,242 @@
+id: "4.1"
+number: "4.1–4.3"
+title: Booleans, Logical and Comparison Operators
+blurb: True/false values, comparing with < > == !=, and combining with && || !.
+bigIdeas: [AAP]
+ced: ["3.5"]
+
+summary: |
+  - A **Boolean** is a value that can only be `true` or `false`.
+  - **Comparison operators** (`<`, `>`, `<=`, `>=`, `==`, `!=`) compare two values and give back a Boolean.
+  - **Logical operators** combine Booleans. `&&` (AND) is true only when both sides are true. `||` (OR) is true when at least one side is true. `!` (NOT) flips true and false.
+  - Work out each side down to a single value first, then compare.
+  - In JavaScript, `==` asks "are these equal?" and `=` stores a value. On the AP exam, `=` asks "equal?", `←` stores a value, and AND, OR, NOT are written as words.
+
+terms:
+  - term: Boolean
+    def: A value that is either `true` or `false`.
+    short: A true-or-false value.
+  - term: Boolean expression
+    def: Any expression that works out to `true` or `false`, such as `score > 10`.
+  - term: Comparison operator
+    def: "An operator that compares two values: `<`, `>`, `<=`, `>=`, `==` (equal), `!=` (not equal)."
+    ap: "relational operators `<  >  ≤  ≥  =  ≠`"
+  - term: Logical operator
+    def: "An operator that combines or flips Boolean values: `&&` (AND), `||` (OR), `!` (NOT)."
+    short: "`&&` AND, `||` OR, `!` NOT."
+    ap: "`AND`, `OR`, `NOT`"
+  - term: Truth table
+    def: A table listing every combination of true and false inputs and the result of a logical operator for each.
+  - term: readBoolean
+    def: A CodeHS function that asks the user a question and stores their answer as `true` or `false`.
+
+examples:
+  - title: Work out each side, then compare
+    intro: Replace each variable with its value, do the math on each side, and only then compare.
+    js: |
+      var lives = 3;
+      var score = 12;
+      println(score - lives > 8);
+    ap: |
+      lives ← 3
+      score ← 12
+      DISPLAY(score - lives > 8)
+    output: "true"
+    explain: "`score - lives` is `12 - 3`, which is 9. Then `9 > 8` is true."
+  - title: Two conditions with AND
+    intro: A ride needs riders to be at least 48 inches tall **and** at least 10 years old.
+    js: |
+      var height = 50;
+      var age = 9;
+      var canRide = height >= 48 && age >= 10;
+      println(canRide);
+    ap: |
+      height ← 50
+      age ← 9
+      canRide ← (height ≥ 48) AND (age ≥ 10)
+      DISPLAY(canRide)
+    output: "false"
+    explain: "`50 >= 48` is true, but `9 >= 10` is false. With AND, one false side makes the whole thing false."
+  - title: NOT flips a value
+    intro: A light switch that turns the light on if it's off, and off if it's on.
+    js: |
+      var lightOn = true;
+      lightOn = !lightOn;
+      println(lightOn);
+    ap: |
+      lightOn ← true
+      lightOn ← NOT lightOn
+      DISPLAY(lightOn)
+    output: "false"
+    explain: "`!lightOn` is the opposite of the current value. Running that line again would turn it back to true."
+
+misconceptions:
+  - wrong: "“I have at least $40” can be written `money == 40`."
+    right: "`==` is only true when money is exactly 40. Someone with $100 also has at least $40, so the condition is `money >= 40`."
+  - wrong: "OR means exactly one side is true."
+    right: "`a || b` is true when one side or **both** sides are true. It's only false when both sides are false."
+  - wrong: "`=` and `==` do the same thing in JavaScript."
+    right: "`=` stores a value in a variable. `==` asks whether two values are equal and gives back true or false. On the AP exam it flips: `=` compares and `←` stores."
+  - wrong: "`!a && b` flips the whole expression."
+    right: "`!` applies only to the value right next to it, so `!a && b` means `(!a) && b`. To flip everything, write `!(a && b)`."
+
+check:
+  - id: u4.l1.c1
+    prompt: "What does `7 != 7` evaluate to?"
+    choices:
+      A: { text: "true", why: "`!=` means not equal. 7 is equal to 7, so “not equal” is false." }
+      B: { text: "false", why: "Right. The two values are equal, so the not-equal test is false." }
+    answer: B
+  - id: u4.l1.c2
+    prompt: "What does `true || false` evaluate to?"
+    choices:
+      A: { text: "true", why: "Right. OR needs only one true side." }
+      B: { text: "false", why: "OR is false only when both sides are false. Here one side is true." }
+    answer: A
+  - id: u4.l1.c3
+    prompt: "Which is the AP pseudocode version of the JavaScript condition `x != 0`?"
+    choices:
+      A: { text: "`x ≠ 0`", why: "Right. The AP reference sheet writes not-equal as ≠." }
+      B: { text: "`x != 0`", why: "That's the JavaScript spelling. The AP exam uses the symbol ≠." }
+      C: { text: "`NOT x = 0` with no parentheses", why: "Without parentheses NOT applies to x alone. The clear way to write not-equal is `x ≠ 0`." }
+    answer: A
+
+quiz:
+  - id: u4.l1.q1
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Which JavaScript operator means “not equal to”?
+    choices:
+      A: { text: "`=!`", why: "Not an operator in JavaScript. The exclamation mark comes first: `!=`." }
+      B: { text: "`<>`", why: "Some other languages use `<>`, but JavaScript doesn't." }
+      C: { text: "`!=`", why: "Correct. `a != b` is true when a and b are different." }
+      D: { text: "`==!`", why: "Not an operator. `==` tests for equal; not-equal is `!=`." }
+    answer: C
+    verify: none
+
+  - id: u4.l1.q2
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: When is `a && b` true?
+    choices:
+      A: { text: "Only when both a and b are true", why: "Correct. AND needs every side to be true." }
+      B: { text: "When at least one of a or b is true", why: "That describes OR (`||`), not AND." }
+      C: { text: "When exactly one of a or b is true", why: "Neither AND nor OR works this way. With AND, one true side isn't enough." }
+      D: { text: "When both a and b are false", why: "Two false sides make AND false. `!a && !b` would be true then, but that's a different expression." }
+    answer: A
+    verify: none
+
+  - id: u4.l1.q3
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var a = 6;
+      var b = 4;
+      println(a * 2 > b + 7);
+    choices:
+      A: { text: "false", why: "Check each side again: `a * 2` is 12 and `b + 7` is 11, and 12 is greater than 11." }
+      B: { text: "12 > 11", why: "JavaScript evaluates the comparison instead of printing it as text." }
+      C: { text: "11", why: "The comparison doesn't print either side. It prints the Boolean result." }
+      D: { text: "true", why: "Correct. 12 > 11 is true." }
+    answer: D
+
+  - id: u4.l1.q4
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var tired = true;
+      var homeworkDone = false;
+      println(!tired && homeworkDone);
+    choices:
+      A: { text: "true", why: "`!tired` is false, and AND with a false side is false." }
+      B: { text: "false", why: "Correct. `!tired` is false and homeworkDone is false, so AND gives false." }
+      C: { text: "!tired && homeworkDone", why: "The expression is evaluated, not printed as text." }
+      D: { text: "Nothing; it causes an error", why: "Using `!` on a Boolean variable is fine, so the code runs." }
+    answer: B
+
+  - id: u4.l1.q5
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      x ← 10
+      y ← 3
+      DISPLAY((x MOD y = 1) AND (x > y))
+    choices:
+      A: { text: "true", why: "Correct. 10 MOD 3 is 1, so the first part is true, and 10 > 3 is true. AND of two trues is true." }
+      B: { text: "false", why: "Both parts are true: 10 MOD 3 leaves a remainder of 1, and 10 is greater than 3." }
+      C: { text: "1", why: "1 is the value of `x MOD y`, but the code displays the result of the whole Boolean expression." }
+      D: { text: "3", why: "3 is how many times 3 goes into 10. MOD gives the remainder, which is 1." }
+    answer: A
+
+  - id: u4.l1.q6
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "A club accepts students who went to **at least 3 events** and have **fewer than 2 absences**. Which condition matches that rule exactly?"
+    choices:
+      A: { text: "`events > 3 && absences < 2`", why: "`events > 3` leaves out a student with exactly 3 events, but “at least 3” includes 3." }
+      B: { text: "`events >= 3 || absences < 2`", why: "OR would accept a student who meets only one requirement. The rule needs both." }
+      C: { text: "`events >= 3 && absences < 2`", why: "Correct. `>= 3` includes 3, `< 2` means 0 or 1 absences, and AND requires both." }
+      D: { text: "`events >= 3 && absences <= 2`", why: "`absences <= 2` lets in a student with 2 absences, but the rule says fewer than 2." }
+    answer: C
+    verify:
+      program: |
+        const rule = (e, a) => e >= 3 && a < 2;
+        const opts = { A: (e, a) => e > 3 && a < 2, B: (e, a) => e >= 3 || a < 2, C: (e, a) => e >= 3 && a < 2, D: (e, a) => e >= 3 && a <= 2 };
+        const good = Object.keys(opts).filter(L => { for (let e = 0; e <= 8; e++) for (let a = 0; a <= 5; a++) if (opts[L](e, a) !== rule(e, a)) return false; return true; });
+        answer(good);
+
+  - id: u4.l1.q7
+    unit: 4
+    lesson: "4.1"
+    bigIdea: AAP
+    ced: "3.5"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "For which value of `n` is this expression true?"
+    code: |
+      !(n > 5) && n % 2 == 0
+    choices:
+      A: { text: "8", why: "8 is even, but `n > 5` is true, so `!(n > 5)` is false and the AND fails." }
+      B: { text: "4", why: "Correct. `4 > 5` is false, so `!(4 > 5)` is true, and 4 % 2 is 0. Both sides are true." }
+      C: { text: "5", why: "`!(5 > 5)` is true, but 5 % 2 is 1, so the second side is false." }
+      D: { text: "7", why: "`7 > 5` is true, so the NOT makes the first side false." }
+    answer: B
+    verify:
+      program: |
+        const ok = [];
+        for (const L of ['A', 'B', 'C', 'D']) { const n = Number(choices[L].text); if (!(n > 5) && n % 2 == 0) ok.push(L); }
+        answer(ok);

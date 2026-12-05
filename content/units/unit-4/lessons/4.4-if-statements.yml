@@ -1,0 +1,325 @@
+id: "4.4"
+number: "4.4"
+title: If Statements
+blurb: Making decisions with if, if/else and else-if chains.
+bigIdeas: [AAP]
+ced: ["3.6", "3.7"]
+
+summary: |
+  - An `if` runs its block only when its condition is true. When the condition is false, the block is skipped.
+  - `if`/`else` always runs exactly one of its two blocks.
+  - `else if` adds more choices. The computer checks the tests from the top and stops at the **first** true one. Only that block runs.
+  - Order matters: put the highest or most specific test first.
+  - Separate `if` statements are each checked on their own, so more than one of them can run.
+  - AP pseudocode has no `else if`. It puts an `IF` inside the `ELSE` instead, and it uses `=` to test for equal.
+
+terms:
+  - term: If statement
+    def: Runs a block of code only when its condition is true.
+  - term: If/else statement
+    def: Runs one block when the condition is true and the other block when it's false. Exactly one block runs.
+  - term: Else-if
+    def: An extra test chained after an `if`. It's checked only when every test above it was false.
+    short: Extra test checked only when the tests above it were false.
+  - term: Selection
+    def: Using a condition to decide which part of an algorithm runs. If statements are selection.
+  - term: Nested conditional
+    def: An if statement inside another if or else block. AP pseudocode uses these where JavaScript uses else-if.
+  - term: Control structure
+    def: Code that changes the order statements run in, such as an if statement or a loop.
+
+examples:
+  - title: Even or odd
+    intro: "`%` gives the remainder. An even number has no remainder when divided by 2."
+    js: |
+      var num = 7;
+      if (num % 2 == 0) {
+          println("Even");
+      } else {
+          println("Odd");
+      }
+    ap: |
+      num ← 7
+      IF (num MOD 2 = 0)
+      {
+         DISPLAY("Even")
+      }
+      ELSE
+      {
+         DISPLAY("Odd")
+      }
+    output: "Odd"
+    explain: "7 % 2 is 1, so `num % 2 == 0` is false and the else block runs."
+  - title: A grade ladder
+    intro: Each test is checked only if every test above it was false.
+    js: |
+      var score = 85;
+      if (score >= 90) {
+          println("A");
+      } else if (score >= 80) {
+          println("B");
+      } else if (score >= 70) {
+          println("C");
+      } else {
+          println("Below C");
+      }
+    ap: |
+      score ← 85
+      IF (score ≥ 90)
+      {
+         DISPLAY("A")
+      }
+      ELSE
+      {
+         IF (score ≥ 80)
+         {
+            DISPLAY("B")
+         }
+         ELSE
+         {
+            IF (score ≥ 70)
+            {
+               DISPLAY("C")
+            }
+            ELSE
+            {
+               DISPLAY("Below C")
+            }
+         }
+      }
+    output: "B"
+    explain: "85 >= 90 is false, so the computer moves on. 85 >= 80 is true, so it prints B and skips the rest of the chain, even though 85 >= 70 is also true. The AP version nests an IF inside the ELSE instead of writing else-if."
+
+misconceptions:
+  - wrong: "Every true branch in an else-if chain runs."
+    right: "Only the first true branch runs. Once one test is true, the rest of the chain is skipped."
+  - wrong: "The order of the tests in an else-if chain doesn't matter."
+    right: "It does. If `score >= 70` comes first, a score of 95 stops there and never reaches the `>= 90` test, so the A branch can never run."
+  - wrong: "Two separate `if` statements work the same as `if` / `else if`."
+    right: "Separate `if`s are each checked, so both can run. If you're hungry and sleepy, two separate ifs will make you eat **and** nap; an else-if picks one."
+  - wrong: "“At least 48 inches” means `height > 48`."
+    right: "“At least” includes the number itself, so it's `height >= 48`. A rider who is exactly 48 inches tall qualifies."
+
+check:
+  - id: u4.l4.c1
+    prompt: In an if/else statement, can both blocks run in one pass?
+    choices:
+      A: { text: "Yes, when the condition is true", why: "When the condition is true only the if block runs; the else block is skipped." }
+      B: { text: "No, exactly one block runs", why: "Right. If/else always picks one of its two blocks." }
+    answer: B
+  - id: u4.l4.c2
+    prompt: Which condition means “at least 42 inches tall”?
+    choices:
+      A: { text: "`height > 42`", why: "This leaves out a rider who is exactly 42 inches." }
+      B: { text: "`height == 42`", why: "This only accepts exactly 42." }
+      C: { text: "`height >= 42`", why: "Right. 42 counts, and so does anything taller." }
+    answer: C
+  - id: u4.l4.c3
+    prompt: "In an else-if chain where the first two tests are both true, which blocks run?"
+    choices:
+      A: { text: "Only the first one", why: "Right. The chain stops at the first true test." }
+      B: { text: "Both of them", why: "That's what happens with two separate ifs, not an else-if chain." }
+      C: { text: "Only the last one", why: "The computer checks from the top, so it reaches the first true test before any later ones." }
+    answer: A
+
+quiz:
+  - id: u4.l4.q1
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: Each time an if/else statement runs, how many of its two blocks run?
+    choices:
+      A: { text: "Both blocks", why: "The else block runs only when the condition is false, so the two blocks never both run." }
+      B: { text: "Exactly one block", why: "Correct. The if block runs when the condition is true; otherwise the else block runs." }
+      C: { text: "Zero or one block", why: "That describes an if with no else. Adding else guarantees one block runs." }
+      D: { text: "It depends on how many conditions are true", why: "An if/else has one condition and always picks exactly one of its two blocks." }
+    answer: B
+    verify: none
+
+  - id: u4.l4.q2
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "In AP pseudocode, which symbol tests whether two values are **equal**?"
+    choices:
+      A: { text: "`==`", why: "`==` is how JavaScript tests for equal. The AP reference sheet doesn't use it." }
+      B: { text: "`←`", why: "`←` is the AP assignment arrow. It stores a value; it doesn't compare." }
+      C: { text: "`===`", why: "`===` is JavaScript's strict equality. It isn't AP pseudocode." }
+      D: { text: "`=`", why: "Correct. In AP pseudocode `a = b` is a comparison that is true or false, because `←` handles assignment." }
+    answer: D
+    verify: none
+
+  - id: u4.l4.q3
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.7"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var temp = 78;
+      var msg = "cold";
+      if (temp > 90) {
+          msg = "hot";
+      } else if (temp > 75) {
+          msg = "warm";
+      } else if (temp > 60) {
+          msg = "mild";
+      }
+      println(msg);
+    choices:
+      A: { text: "hot", why: "`hot` needs `temp > 90`, and 78 is not greater than 90, so that block is skipped." }
+      B: { text: "warm mild", why: "An else-if chain runs at most one block. Once `temp > 75` is true, the rest of the chain is skipped, even though `78 > 60` is also true." }
+      C: { text: "warm", why: "Correct. `78 > 90` is false, so the next test is checked. `78 > 75` is true, so msg becomes \"warm\" and the remaining tests are skipped." }
+      D: { text: "mild", why: "The chain doesn't keep the last true test; it stops at the first one. mild prints only when temp is 61 to 75." }
+    answer: C
+
+  - id: u4.l4.q4
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: "Riders must be at least 48 inches tall. What does this program print?"
+    inputs: ["48"]
+    code: |
+      var height = readInt("Height in inches: ");
+      if (height >= 48) {
+          println("Ride");
+      } else {
+          println("Too short");
+      }
+    choices:
+      A: { text: "Ride", why: "Correct. `48 >= 48` is true because >= includes equal." }
+      B: { text: "Too short", why: "That would happen with `height > 48`. With `>=`, exactly 48 passes." }
+      C: { text: "Ride Too short", why: "If/else runs only one of its blocks." }
+      D: { text: "Nothing is printed", why: "One of the two blocks always runs in an if/else." }
+    answer: A
+
+  - id: u4.l4.q5
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.7"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      points ← 75
+      IF (points ≥ 80)
+      {
+         DISPLAY("gold")
+      }
+      ELSE
+      {
+         IF (points ≥ 70)
+         {
+            DISPLAY("silver")
+         }
+         ELSE
+         {
+            DISPLAY("bronze")
+         }
+      }
+    choices:
+      A: { text: "gold", why: "`75 ≥ 80` is false, so the outer IF block is skipped." }
+      B: { text: "bronze", why: "bronze needs both tests to be false, but `75 ≥ 70` is true." }
+      C: { text: "silver bronze", why: "The inner IF/ELSE runs only one of its blocks." }
+      D: { text: "silver", why: "Correct. The outer test fails, so the ELSE runs. Inside it, `75 ≥ 70` is true, so silver is displayed." }
+    answer: D
+
+  - id: u4.l4.q6
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var temp = 95;
+      if (temp > 90) {
+          println("hot");
+      }
+      if (temp > 70) {
+          println("warm");
+      } else {
+          println("cool");
+      }
+    choices:
+      A: { text: "hot", why: "These are two separate if statements, so the second one is checked too, and `95 > 70` is true." }
+      B: { out: "hot\nwarm", why: "Correct. The first if prints hot. The second if is a separate statement; `95 > 70` is true, so it prints warm." }
+      C: { out: "hot\nwarm\ncool", why: "The else belongs to the second if. Since `95 > 70` is true, the else is skipped." }
+      D: { text: "warm", why: "The first if is checked too, and `95 > 90` is true." }
+    answer: B
+
+  - id: u4.l4.q7
+    unit: 4
+    lesson: "4.4"
+    bigIdea: AAP
+    ced: "3.6"
+    difficulty: analysis
+    type: selectTwo
+    lang: js
+    prompt: "A program should print **Pass** when `score` is at least 70 and **Retake** otherwise. Which two code segments work for every score?"
+    choices:
+      A:
+        code: |
+          if (score >= 70) {
+              println("Pass");
+          } else {
+              println("Retake");
+          }
+        why: "Correct. 70 and above print Pass; everything else prints Retake."
+      B:
+        code: |
+          if (score > 70) {
+              println("Pass");
+          } else {
+              println("Retake");
+          }
+        why: "A score of exactly 70 prints Retake here, but 70 should pass."
+      C:
+        code: |
+          if (score < 70) {
+              println("Retake");
+          } else {
+              println("Pass");
+          }
+        why: "Correct. It tests the opposite condition first, so the blocks are swapped, and every score still gets the right message."
+      D:
+        code: |
+          if (score >= 70) {
+              println("Pass");
+          }
+          if (score <= 70) {
+              println("Retake");
+          }
+        why: "These are two separate ifs. A score of exactly 70 makes both true, so it prints Pass and Retake."
+    answer: [A, C]
+    verify:
+      program: |
+        const good = [];
+        for (const L of ['A', 'B', 'C', 'D']) {
+          let ok = true;
+          for (let s = 0; s <= 100; s++) {
+            const r = runJS('var score = ' + s + ';\n' + choices[L].code);
+            if (r.out.join('|') !== (s >= 70 ? 'Pass' : 'Retake')) ok = false;
+          }
+          if (ok) good.push(L);
+        }
+        answer(good);

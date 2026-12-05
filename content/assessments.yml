@@ -1,0 +1,34 @@
+# Upcoming tests. "current" picks the one shown on the home page and the Assessment info page.
+# "covers" decides which questions the practice test uses for that test:
+#   units: [1, 2]         every question from those units
+#   lessons: ["4.4"]      every question from those lessons
+#   bigIdeas: [AAP]       every question tagged with those Big Ideas (CRD, DAT, AAP, CSN, IOC)
+# Dates are written YYYY-MM-DD.
+
+current: semester-1
+
+assessments:
+  semester-1:
+    title: Semester Assessment
+    date: 2026-12-14
+    covers:
+      units: [1, 2, 3, 4, 5]
+    summary: |
+      Covers Units 1 to 5: Karel, the katas, JavaScript basics, control structures, and functions with parameters.
+    format: |
+      - About 40 to 50 multiple-choice questions
+      - 1 free-response question (FRQ)
+      - Questions in CodeHS JavaScript, AP pseudocode, Karel, and AP robot style
+    notes: |
+      - No calculators.
+      - Expect to trace code by hand: write down each variable's value as it changes.
+      - The AP pseudocode and robot commands are on the exam reference sheet. Know how they match the JavaScript and Karel you wrote in class.
+
+  ap-exam-2027:
+    title: AP Computer Science Principles Exam
+    date: 2027-05-14
+    covers:
+      bigIdeas: [CRD, DAT, AAP, CSN, IOC]
+    format: |
+      - 70 multiple-choice questions in 120 minutes, including 8 "select two answers" questions
+      - Two written-response questions about your own Create performance task program

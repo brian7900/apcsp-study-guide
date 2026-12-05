@@ -1,0 +1,285 @@
+id: "4.9"
+number: "4.9"
+title: While Loops
+blurb: Repeating while a condition is true, avoiding infinite loops, and AP REPEAT UNTIL.
+bigIdeas: [AAP]
+ced: ["3.8", "3.9"]
+
+summary: |
+  - A **while loop** repeats its block as long as its condition is true. Use it when you don't know ahead of time how many passes you'll need.
+  - The condition is checked before every pass. When it becomes false, the loop ends.
+  - Something inside the loop has to change the condition. If nothing does, the loop runs forever: an **infinite loop**.
+  - You've used while loops with Karel: `while (frontIsClear()) { move(); }`. JavaScript while loops work the same way with numbers and input.
+  - The AP exam uses `REPEAT UNTIL (condition)`, which stops when its condition becomes **true**. That's the opposite of while, so `while (n > 0)` becomes `REPEAT UNTIL (n ≤ 0)`.
+  - The AP robot works like Karel: `MOVE_FORWARD()`, `ROTATE_LEFT()`, `ROTATE_RIGHT()`, and `CAN_MOVE(direction)`, which is true when the square in that direction is open.
+
+terms:
+  - term: While loop
+    def: A loop that repeats its block as long as its condition is true.
+    ap: "`REPEAT UNTIL (condition)`, which repeats until the condition is true"
+  - term: Infinite loop
+    def: A loop whose condition never becomes false, so it never stops.
+    short: A loop that never stops because its condition never changes to false.
+  - term: REPEAT UNTIL
+    def: The AP pseudocode loop that repeats a block until its condition becomes true, checking before each pass.
+  - term: CAN_MOVE
+    def: "AP robot condition. `CAN_MOVE(forward)` is true when the square in front of the robot is open. The directions are forward, backward, left and right."
+  - term: MOVE_FORWARD
+    def: AP robot command that moves the robot one square in the direction it's facing. If that square is blocked or off the grid, the robot stays put and the program ends.
+
+examples:
+  - title: A countdown with while
+    intro: The loop changes n on every pass, so the condition eventually becomes false.
+    js: |
+      var n = 3;
+      while (n > 0) {
+          println(n);
+          n--;
+      }
+      println("Liftoff!");
+    ap: |
+      n ← 3
+      REPEAT UNTIL (n ≤ 0)
+      {
+         DISPLAY(n)
+         n ← n - 1
+      }
+      DISPLAY("Liftoff!")
+    output: "3\n2\n1\nLiftoff!"
+    explain: "While n > 0, print n and subtract 1. The AP version flips the condition: it repeats until n ≤ 0, which is exactly when the while loop would stop."
+  - title: Karel and the AP robot move to a wall
+    intro: The same idea, written for Karel and for the AP robot. The robot faces right.
+    world: |
+      > . . . #
+    who: The robot
+    js: |
+      while (frontIsClear()) {
+          move();
+      }
+    jsLang: karel
+    ap: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+    explain: "Both stop on the square just before the blocked one. Karel checks “keep going while the front is clear”; the robot checks “stop when it can't move forward.”"
+
+misconceptions:
+  - wrong: "`REPEAT UNTIL (x > 5)` keeps going while x is greater than 5."
+    right: "It's the opposite. REPEAT UNTIL stops as soon as `x > 5` is true, so it repeats while x is 5 or less."
+  - wrong: "A while loop always runs at least once."
+    right: "The condition is checked before the first pass. If it's false at the start, the body never runs."
+  - wrong: "If my program freezes, the computer is broken."
+    right: "Usually it's an infinite loop: nothing inside the loop changes the condition. Check that the variable in the condition changes on every pass."
+
+check:
+  - id: u4.l9.c1
+    prompt: "How many times does `while (x < 0) { x++; }` run its body if `x` starts at 4?"
+    choices:
+      A: { text: "0", why: "Right. `4 < 0` is false before the first pass." }
+      B: { text: "1", why: "The condition is checked first, and it's already false." }
+      C: { text: "It never stops", why: "It never starts, because the condition is false from the beginning." }
+    answer: A
+  - id: u4.l9.c2
+    prompt: "`REPEAT UNTIL (done = true)` keeps repeating while done is..."
+    choices:
+      A: { text: "true", why: "When done is true, the UNTIL condition is met and the loop stops." }
+      B: { text: "false", why: "Right. It repeats until done becomes true." }
+    answer: B
+  - id: u4.l9.c3
+    prompt: "The AP robot faces a blocked square. What happens if the program calls `MOVE_FORWARD()`?"
+    choices:
+      A: { text: "The robot moves anyway", why: "The robot can't enter a blocked square." }
+      B: { text: "The robot stays put and the program ends", why: "Right. That's the AP rule for a move into a blocked square or off the grid." }
+      C: { text: "The robot turns around", why: "The robot only turns with ROTATE_LEFT or ROTATE_RIGHT." }
+    answer: B
+
+quiz:
+  - id: u4.l9.q1
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "When does `while (condition) { ... }` stop repeating?"
+    choices:
+      A: { text: "When the condition is false at the start of a pass", why: "Correct. The condition is checked before each pass, and the loop ends the first time it's false." }
+      B: { text: "When the condition becomes true", why: "That's how AP REPEAT UNTIL works. A while loop keeps going while its condition is true." }
+      C: { text: "After 10 passes", why: "A while loop has no built-in limit. It runs as many times as its condition allows." }
+      D: { text: "Only when it reaches a break statement", why: "break is one way out, but a while loop also ends whenever its condition is false." }
+    answer: A
+    verify: none
+
+  - id: u4.l9.q2
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "Which AP pseudocode loop repeats exactly as long as `while (n > 0)` would?"
+    choices:
+      A: { text: "`REPEAT UNTIL (n > 0)`", why: "This stops as soon as n > 0 is true, which is the opposite of what the while loop does." }
+      B: { text: "`REPEAT n TIMES`", why: "This runs a fixed number of times decided at the start. The while loop rechecks n before every pass." }
+      C: { text: "`REPEAT UNTIL (n ≤ 0)`", why: "Correct. REPEAT UNTIL stops when its condition is true, so you flip the while condition: n > 0 becomes n ≤ 0." }
+      D: { text: "`WHILE (n > 0)`", why: "AP pseudocode has no WHILE loop." }
+    answer: C
+    verify: none
+
+  - id: u4.l9.q3
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var n = 20;
+      while (n > 0) {
+          n -= 6;
+      }
+      println(n);
+    choices:
+      A: { text: "2", why: "When n is 2, `2 > 0` is still true, so the loop subtracts 6 one more time." }
+      B: { text: "0", why: "n goes 20, 14, 8, 2, -4. It never equals 0." }
+      C: { text: "-6", why: "n is 2 before the last pass, and 2 - 6 is -4." }
+      D: { text: "-4", why: "Correct. n goes 20, 14, 8, 2, -4. Then `-4 > 0` is false and the loop ends." }
+    answer: D
+
+  - id: u4.l9.q4
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: karel
+    prompt: "Karel starts on the left facing east, standing on a ball. Each number is how many tennis balls are on that square. How many balls does Karel pick up?"
+    world: |
+      >1 1 1 . 1
+    worldCaption: Starting world
+    code: |
+      while (ballsPresent()) {
+          takeBall();
+          move();
+      }
+    choices:
+      A: { text: "4", why: "Karel stops at the empty fourth square, so she never reaches the ball on the fifth." }
+      B: { text: "3", why: "Correct. She takes a ball and moves three times. On the fourth square there's no ball, so the loop ends." }
+      C: { text: "2", why: "Karel starts on a ball, so the first pass picks one up right away. That's three in all." }
+      D: { text: "None, because Karel crashes into a wall", why: "The loop ends on the empty fourth square, before Karel reaches the edge of the world." }
+    answer: B
+    verify:
+      program: |
+        const r = runKarel(q.code, q.world);
+        if (r.error) throw r.error;
+        const left = r.api.world.cells.flat().reduce((s, c) => s + c.balls, 0);
+        answerByText(String(4 - left));
+
+  - id: u4.l9.q5
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: application
+    type: single
+    lang: robot
+    prompt: "The robot (the triangle) starts facing right. Dark squares are blocked. Where does the robot end up?"
+    world: |
+      . . . .
+      > . # .
+    worldCaption: Starting position
+    code: |
+      REPEAT UNTIL (NOT CAN_MOVE(forward))
+      {
+         MOVE_FORWARD()
+      }
+      ROTATE_LEFT()
+      MOVE_FORWARD()
+    choices:
+      A:
+        world: |
+          ^ . . .
+          . . # .
+        why: "The robot moves forward once before the blocked square stops it, so it doesn't turn in the first column."
+      B:
+        world: |
+          . . . .
+          . ^ # .
+        why: "This is where the robot is after ROTATE_LEFT, but the last MOVE_FORWARD takes it up one more square."
+      C:
+        world: |
+          . ^ . .
+          . . # .
+        why: "Correct. It moves one square right, stops because the next square is blocked, turns left to face up, and moves up one square."
+      D:
+        world: |
+          . . ^ .
+          . . # .
+        why: "The robot can't move into the blocked square, so it never reaches the third column."
+    answer: C
+    verify:
+      expect: world
+
+  - id: u4.l9.q6
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.9"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this code runs?
+    code: |
+      var n = 6;
+      var steps = 0;
+      while (n != 1) {
+          if (n % 2 == 0) {
+              n = n / 2;
+          } else {
+              n = 3 * n + 1;
+          }
+          steps++;
+      }
+      println(steps);
+    choices:
+      A: { text: "8", why: "Correct. n goes 6, 3, 10, 5, 16, 8, 4, 2, 1: eight changes." }
+      B: { text: "6", why: "6 is the starting value of n. Count the passes: 6 to 3 is the first, and 2 to 1 is the eighth." }
+      C: { text: "9", why: "That counts all nine values of n, but steps counts changes. The starting 6 isn't a step." }
+      D: { text: "7", why: "Check the odd steps: 3 becomes 10 and 5 becomes 16. Counting carefully gives 8 passes." }
+    answer: A
+
+  - id: u4.l9.q7
+    unit: 4
+    lesson: "4.9"
+    bigIdea: AAP
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: "This loop is meant to print 0 to 4, but it never stops. Which change fixes it?"
+    code: |
+      var i = 0;
+      while (i < 5) {
+          println(i);
+      }
+    choices:
+      A: { text: "Change `i < 5` to `i <= 5`", why: "i still never changes, so the loop still runs forever (and would also print 5)." }
+      B: { text: "Add `i++;` inside the loop, after `println(i);`", why: "Correct. Now i grows by 1 each pass, and the loop stops when i reaches 5." }
+      C: { text: "Change `var i = 0;` to `var i = 1;`", why: "Starting at 1 doesn't help, because i still never changes inside the loop." }
+      D: { text: "Add `i--;` inside the loop", why: "i would move away from 5, so `i < 5` stays true forever." }
+    answer: B
+    verify:
+      program: |
+        const fixes = {
+          A: 'var i = 0;\nwhile (i <= 5) {\n println(i);\n}',
+          B: 'var i = 0;\nwhile (i < 5) {\n println(i);\n i++;\n}',
+          C: 'var i = 1;\nwhile (i < 5) {\n println(i);\n}',
+          D: 'var i = 0;\nwhile (i < 5) {\n println(i);\n i--;\n}',
+        };
+        answer(Object.keys(fixes).filter(L => { const r = runJS(fixes[L]); return !r.timedOut && r.out.join('|') === '0|1|2|3|4'; }));
