@@ -1,0 +1,237 @@
+id: "5.1"
+number: "5.1"
+title: Functions and Parameters
+blurb: Sending values into a function with parameters, and calling it with arguments.
+bigIdeas: [AAP]
+ced: ["3.12", "3.13"]
+
+summary: |
+  - A **function** is a named group of statements that does one job. In Karel, `turnAround()` taught Karel a new word. Now functions can take in values.
+  - Writing a function with parameters is like writing a recipe you can reuse: `makeCake(tiers, flavor)` can make a 3-tier lemon cake or a 4-tier chocolate one.
+  - A **parameter** is a variable listed in the function's definition: `function sum(first, second)`. It's a placeholder for a value that hasn't arrived yet.
+  - An **argument** is the actual value you send when you call the function: `sum(5, 10)`. The first argument goes into the first parameter, the second into the second. **Order matters**; the names don't.
+  - Defining a function doesn't run it. **Calling** it does, and you can call it as many times as you like with different arguments.
+  - A function can have no parameters, parameters only, a return value only, or both (return values are Lesson 5.2).
+  - In AP pseudocode, a function is a **procedure**: `PROCEDURE sum(first, second) { ... }`, called with `sum(5, 10)`.
+
+terms:
+  - term: Function
+    def: A named group of statements that does one job. You define it once and call it whenever you need it.
+    ap: "`PROCEDURE name(parameters)`"
+  - term: Parameter
+    def: A variable in a function's definition that holds a value passed in when the function is called. In `function sum(first, second)`, first and second are parameters.
+    short: Variable in a function definition that receives a value.
+  - term: Argument
+    def: The value passed to a parameter when a function is called. In `sum(5, 10)`, 5 and 10 are arguments.
+    short: The value sent to a parameter in a call, like the 5 in sum(5, 10).
+  - term: Function call
+    def: "A statement that runs a function, such as `sum(5, 10);`. The program jumps into the function, runs it, then comes back."
+  - term: Procedure
+    def: The AP exam's word for a function. Defined with `PROCEDURE` and called by name with arguments.
+  - term: Procedural abstraction
+    def: Using a procedure by knowing what it does, without needing to know how it does it. Parameters let one procedure handle many cases, so the same code is reused instead of copied.
+    short: Using a procedure by knowing what it does, not how.
+
+examples:
+  - title: One function, many calls
+    intro: "`sum` is defined once and called twice with different arguments."
+    js: |
+      function start() {
+          sum(5, 10);
+          var x = 5;
+          var y = 8;
+          sum(x, y);
+      }
+
+      function sum(first, second) {
+          var total = first + second;
+          println(total);
+      }
+    ap: |
+      PROCEDURE sum(first, second)
+      {
+         DISPLAY(first + second)
+      }
+      sum(5, 10)
+      sum(5, 8)
+    output: "15\n13"
+    explain: "In the first call, first gets 5 and second gets 10. In the second call they get the values of x and y, 5 and 8. On the AP exam, both results display on one line: 15 13."
+  - title: Order matters, names don't
+    intro: Arguments go into parameters by position.
+    js: |
+      function start() {
+          describePet("dog", "Rex");
+          describePet("Rex", "dog");
+      }
+
+      function describePet(animal, name) {
+          println(name + " is a " + animal);
+      }
+    output: "Rex is a dog\ndog is a Rex"
+    explain: "In the second call, \"Rex\" goes into animal because it's first, so the sentence comes out backwards. JavaScript doesn't check whether the values make sense."
+
+misconceptions:
+  - wrong: "Parameters and arguments are the same thing."
+    right: "Parameters are the names in the definition. Arguments are the values you pass in the call. The arguments fill the parameters."
+  - wrong: "Arguments are matched to parameters by name."
+    right: "They're matched by position. With `function f(a, b)`, the call `f(b, a)` puts the value of b into a."
+  - wrong: "Defining a function runs it."
+    right: "The definition only describes what the function does. Nothing happens until it's called."
+  - wrong: "The variable you pass in has to have the same name as the parameter."
+    right: "Any value or variable works: `sum(x, y)`, `sum(5, 10)` and `sum(total, 2)` are all fine."
+
+check:
+  - id: u5.l1.c1
+    prompt: "In `function makeCake(tiers, flavor)`, what are tiers and flavor?"
+    choices:
+      A: { text: "Arguments", why: "Arguments are the values sent in a call, like 3 and \"lemon\"." }
+      B: { text: "Parameters", why: "Right. They're the names in the definition that will receive values." }
+    answer: B
+  - id: u5.l1.c2
+    prompt: "With `function sum(first, second)`, what does second get in the call `sum(8, 1)`?"
+    choices:
+      A: { text: "8", why: "8 is the first argument, so it goes into first." }
+      B: { text: "1", why: "Right. The second argument goes into the second parameter." }
+      C: { text: "9", why: "Each parameter gets one argument. Adding them is what the function does next." }
+    answer: B
+  - id: u5.l1.c3
+    prompt: A program defines three functions but calls only one of them. How many of the functions run?
+    choices:
+      A: { text: "One", why: "Right. Only a function that's called runs." }
+      B: { text: "Three", why: "Defining a function doesn't run it." }
+    answer: A
+
+quiz:
+  - id: u5.l1.q1
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.12"
+    prompt: "In `function area(width, height)`, what are width and height?"
+    choices:
+      A: { text: "Arguments", why: "Arguments are the values passed in a call, such as `area(4, 9)`." }
+      B: { text: "Parameters", why: "Correct. They're the variables in the definition that receive the values." }
+      C: { text: "Return values", why: "A return value is what a function sends back. These are what it takes in." }
+      D: { text: "Global variables", why: "Parameters exist only inside the function." }
+    answer: B
+    verify: none
+
+  - id: u5.l1.q2
+    difficulty: recall
+    type: single
+    lang: none
+    ced: "3.12"
+    prompt: "In the call `area(4, 9)`, what are 4 and 9?"
+    choices:
+      A: { text: "Parameters", why: "Parameters are the names in the definition, like width and height." }
+      B: { text: "Return values", why: "These are values going into the function, not coming out." }
+      C: { text: "Arguments", why: "Correct. Arguments are the values passed to the parameters in a call." }
+      D: { text: "Constants", why: "A constant is a named value that never changes, like `MINS_IN_HOUR`." }
+    answer: C
+    verify: none
+
+  - id: u5.l1.q3
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.12"
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var name = "Ana";
+          var times = 3;
+          cheer(times, name);
+      }
+
+      function cheer(name, times) {
+          println(name + " x" + times);
+      }
+    choices:
+      A: { text: "Ana x3", why: "The arguments are matched by position, not by name. times comes first, so 3 goes into name." }
+      B: { text: "name xtimes", why: "name and times aren't in quotes, so their values are printed." }
+      C: { text: "Nothing; it causes an error", why: "Passing arguments in a different order is allowed. It just changes which value goes where." }
+      D: { text: "3 xAna", why: "Correct. The first argument, 3, goes into the first parameter, name, and \"Ana\" goes into times." }
+    answer: D
+
+  - id: u5.l1.q4
+    difficulty: application
+    type: single
+    lang: js
+    ced: "3.12"
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          tripleIt(2);
+          tripleIt(5);
+      }
+
+      function tripleIt(n) {
+          println(n * 3);
+      }
+    choices:
+      A: { out: "6\n15", why: "Correct. The first call gives n the value 2, the second gives it 5." }
+      B: { out: "6", why: "The function is called twice, so it prints twice." }
+      C: { out: "21", why: "Each call runs separately. Nothing adds the results together." }
+      D: { out: "2\n5", why: "The function prints n * 3, not n." }
+    answer: A
+
+  - id: u5.l1.q5
+    difficulty: application
+    type: single
+    lang: ap
+    ced: "3.12"
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      PROCEDURE showDiff(a, b)
+      {
+         DISPLAY(a - b)
+      }
+      showDiff(10, 4)
+      showDiff(4, 10)
+    choices:
+      A: { text: "6 6", why: "In the second call, a is 4 and b is 10, so a - b is -6." }
+      B: { text: "14 14", why: "The procedure subtracts." }
+      C: { text: "6 -6", why: "Correct. First a is 10 and b is 4; then the arguments swap places, so a is 4 and b is 10." }
+      D: { text: "-6 6", why: "The first call has a = 10 and b = 4, so it displays 6 first." }
+    answer: C
+
+  - id: u5.l1.q6
+    difficulty: analysis
+    type: single
+    lang: js
+    ced: "3.12"
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          sayHi(2);
+      }
+
+      function sayHi(times) {
+          for (var i = 0; i < times; i++) {
+              println("Hi");
+          }
+      }
+
+      function sayBye() {
+          println("Bye");
+      }
+    choices:
+      A: { out: "Hi\nHi\nBye", why: "sayBye is defined, but nothing calls it, so it never runs." }
+      B: { out: "Hi", why: "times is 2, so the loop runs twice." }
+      C: { out: "Hi\nBye", why: "The loop runs twice, and sayBye is never called." }
+      D: { out: "Hi\nHi", why: "Correct. start calls sayHi with 2, which prints Hi twice. sayBye is never called." }
+    answer: D
+
+  - id: u5.l1.q7
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    ced: "3.13"
+    prompt: "A program prints the sum of two numbers in five different places. Which **two** are good reasons to write one function, `sum(first, second)`, instead of copying the code five times?"
+    choices:
+      A: { text: "The same code can be reused with different values.", why: "Correct. The parameters let one function handle every pair of numbers." }
+      B: { text: "Functions make the computer add faster.", why: "A function call doesn't speed up the math. The benefit is for the people writing and reading the code." }
+      C: { text: "If there's a bug, it only needs to be fixed in one place.", why: "Correct. Every call uses the same function, so one fix fixes them all." }
+      D: { text: "A program can only print inside a function.", why: "You can print from inside or outside a function. That isn't a reason to write one." }
+    answer: [A, C]
+    verify: none

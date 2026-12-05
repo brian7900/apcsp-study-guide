@@ -1,0 +1,321 @@
+# Free-response practice for Unit 5. Students write one function; start() is given.
+# sample.runWithStarter: the checker runs the starter code together with the sample function.
+# In a sample run, a line that starts with "> " is what the user types.
+
+frqs:
+  - id: u5.frq1
+    title: Gym Membership
+    blurb: Write a function with three parameters that uses if statements to work out and return a price.
+    lessons: ["5.1", "5.2", "5.3"]
+    bigIdea: AAP
+    ced: ["3.12", "3.13", "3.7"]
+    minutes: 20
+    scenario: |
+      Flex Fitness needs a program that tells new members what their membership will cost. The `start` function is already written: it asks for the plan, the number of months and whether the member is a student, calls your function, and prints the result.
+    task: |
+      Write the function `membershipCost` with three parameters, **in this order**: `plan`, `months` and `student`. It **returns** the total cost as a number.
+
+      - **Plan:** `basic` is $20 a month, `plus` is $35 a month, and `premium` is $50 a month. Any other plan is priced as basic.
+      - **Long-term discount:** signing up for **12 or more months** takes $5 off **every** month.
+      - **Student discount:** if `student` is `"yes"`, take $15 off the **total**. Anything else gets no student discount.
+
+      Don't change `start`. Your function shouldn't ask any questions or print anything; it only returns the cost.
+    starter: |
+      function start() {
+          var plan = readLine("Plan (basic, plus, or premium): ");
+          var months = readInt("How many months? ");
+          var student = readLine("Are you a student? (yes or no): ");
+          var cost = membershipCost(plan, months, student);
+          println("Your " + months + "-month " + plan + " plan costs $" + cost);
+      }
+
+      // Write the membershipCost function here.
+    starterCaption: "Given: the start function (don't change it)"
+    runs:
+      - inputs: ["basic", "3", "no"]
+        transcript: |
+          Plan (basic, plus, or premium):
+          > basic
+          How many months?
+          > 3
+          Are you a student? (yes or no):
+          > no
+          Your 3-month basic plan costs $60
+      - inputs: ["premium", "12", "yes"]
+        transcript: |
+          Plan (basic, plus, or premium):
+          > premium
+          How many months?
+          > 12
+          Are you a student? (yes or no):
+          > yes
+          Your 12-month premium plan costs $525
+      - inputs: ["plus", "6", "yes"]
+        transcript: |
+          Plan (basic, plus, or premium):
+          > plus
+          How many months?
+          > 6
+          Are you a student? (yes or no):
+          > yes
+          Your 6-month plus plan costs $195
+      - inputs: ["platinum", "24", "maybe"]
+        transcript: |
+          Plan (basic, plus, or premium):
+          > platinum
+          How many months?
+          > 24
+          Are you a student? (yes or no):
+          > maybe
+          Your 24-month platinum plan costs $360
+    hint: |
+      Work out the price per month first (which part of an if statement catches every other plan?), then take off the long-term discount, then multiply by the months, and only then take off the student discount.
+    rubricNote: Start each part at full points and take points off for what's missing or wrong. A mistake costs points in one part only.
+    rubric:
+      - key: A
+        name: Function setup
+        points: 3
+        levels:
+          - { points: 3, text: "A function named `membershipCost` with three parameters in the order plan, months, student, that **returns** the cost. Other parameter names are fine if the order is right." }
+          - { points: 2, text: "One mistake: parameters out of order or one missing, the function is misnamed, or it prints the cost instead of returning it (start then prints `undefined`)." }
+          - { points: 1, text: "Two of those mistakes, or it asks for input (`readLine` or `readInt`) inside the function." }
+          - { points: 0, text: "No function, or a function with no parameters and no return." }
+      - key: B
+        name: Plan price
+        points: 3
+        levels:
+          - { points: 3, text: "An if / else if / else chain on plan that gives 35 for plus, 50 for premium and 20 for basic and everything else." }
+          - { points: 2, text: "One mistake: a price is wrong, or the `else` is missing, so an unknown plan costs $0." }
+          - { points: 1, text: "Two or more mistakes." }
+          - { points: 0, text: "plan is never checked." }
+      - key: C
+        name: Long-term discount
+        points: 2
+        levels:
+          - { points: 2, text: "Takes $5 off each month when months is 12 or more (`>= 12`)." }
+          - { points: 1, text: "One mistake: `> 12`, so exactly 12 months gets no discount; or $5 comes off the total only once." }
+          - { points: 0, text: "No long-term discount." }
+      - key: D
+        name: Student discount
+        points: 2
+        levels:
+          - { points: 2, text: "Subtracts 15 from the total only when student is `\"yes\"`, after the total is worked out." }
+          - { points: 1, text: "One mistake: $15 comes off every month, or `total = 15` replaces the total instead of subtracting." }
+          - { points: 0, text: "No student discount." }
+      - key: E
+        name: Syntax
+        points: 2
+        levels:
+          - { points: 2, text: "No errors, or one tiny slip such as a missing semicolon." }
+          - { points: 1, text: "Two or three small errors, such as a missing brace or quote, that don't change what the code does." }
+          - { points: 0, text: "Many errors, or code that couldn't run." }
+    sample:
+      runWithStarter: true
+      js: |
+        function membershipCost(plan, months, student) {
+            var perMonth = 0;
+            if (plan == "plus") {
+                perMonth = 35;
+            } else if (plan == "premium") {
+                perMonth = 50;
+            } else {
+                perMonth = 20;
+            }
+            if (months >= 12) {
+                perMonth -= 5;
+            }
+            var total = perMonth * months;
+            if (student == "yes") {
+                total -= 15;
+            }
+            return total;
+        }
+      apNote: "AP pseudocode has no `else if`. Here, perMonth starts at the basic price and two IFs replace it for the other plans. The last line tests it."
+      ap: |
+        PROCEDURE membershipCost(plan, months, student)
+        {
+           perMonth ← 20
+           IF (plan = "plus")
+           {
+              perMonth ← 35
+           }
+           IF (plan = "premium")
+           {
+              perMonth ← 50
+           }
+           IF (months ≥ 12)
+           {
+              perMonth ← perMonth - 5
+           }
+           total ← perMonth * months
+           IF (student = "yes")
+           {
+              total ← total - 15
+           }
+           RETURN(total)
+        }
+        DISPLAY(membershipCost("premium", 12, "yes"))
+      apCheck:
+        - { inputs: [], output: "525" }
+    mistakes:
+      - "Printing the cost instead of returning it. start's println then shows `undefined` instead of the price."
+      - "Leaving off the `else`, so a plan like platinum costs $0 instead of the basic price."
+      - "Taking the $15 student discount off before multiplying, which takes $15 off every month."
+      - "Using `months > 12`. Exactly 12 months should get the discount."
+      - "Asking for input inside the function. start already reads the plan, months and student and passes them in."
+
+  - id: u5.frq2
+    title: Savings Goal
+    blurb: Write a function with a while loop that counts weeks and returns early for special cases.
+    lessons: ["5.2", "5.3"]
+    bigIdea: AAP
+    ced: ["3.12", "3.8"]
+    minutes: 20
+    scenario: |
+      A banking app helps students save up for things they want. The `start` function is already written: it asks for the goal, how much is saved so far and how much will be saved each week, calls your function, and prints a message based on what it returns.
+    task: |
+      Write the function `weeksToGoal` with three parameters, **in this order**: `goal`, `saved` and `perWeek`. It **returns** a whole number:
+
+      - **0** if `saved` is already at least `goal`.
+      - **-1** if the goal isn't reached yet and `perWeek` is 0 or less, because the goal can never be reached.
+      - Otherwise, the number of weeks of adding `perWeek` to `saved` until `saved` is **at least** `goal`.
+
+      Don't change `start`. Your function shouldn't ask any questions or print anything.
+    starter: |
+      function start() {
+          var goal = readInt("Savings goal: $");
+          var saved = readInt("Saved so far: $");
+          var perWeek = readInt("Saving per week: $");
+          var weeks = weeksToGoal(goal, saved, perWeek);
+          if (weeks == 0) {
+              println("You've already reached your goal!");
+          } else if (weeks == -1) {
+              println("At that rate you'll never reach it.");
+          } else {
+              println("You'll reach your goal in " + weeks + " weeks.");
+          }
+      }
+
+      // Write the weeksToGoal function here.
+    starterCaption: "Given: the start function (don't change it)"
+    runs:
+      - inputs: ["200", "50", "25"]
+        transcript: |
+          Savings goal: $
+          > 200
+          Saved so far: $
+          > 50
+          Saving per week: $
+          > 25
+          You'll reach your goal in 6 weeks.
+      - inputs: ["100", "30", "15"]
+        transcript: |
+          Savings goal: $
+          > 100
+          Saved so far: $
+          > 30
+          Saving per week: $
+          > 15
+          You'll reach your goal in 5 weeks.
+      - inputs: ["80", "90", "10"]
+        transcript: |
+          Savings goal: $
+          > 80
+          Saved so far: $
+          > 90
+          Saving per week: $
+          > 10
+          You've already reached your goal!
+      - inputs: ["500", "20", "0"]
+        transcript: |
+          Savings goal: $
+          > 500
+          Saved so far: $
+          > 20
+          Saving per week: $
+          > 0
+          At that rate you'll never reach it.
+    hint: |
+      Handle the two special cases first, each with its own `if` and `return`. Then count weeks with a `while` loop that keeps going while `saved` is less than `goal`. Why must the perWeek check come before the loop?
+    rubricNote: Start each part at full points and take points off for what's missing or wrong. A mistake costs points in one part only.
+    rubric:
+      - key: A
+        name: Function setup
+        points: 3
+        levels:
+          - { points: 3, text: "A function named `weeksToGoal` with three parameters in the order goal, saved, perWeek, that **returns** a number." }
+          - { points: 2, text: "One mistake: parameters out of order or one missing, the function is misnamed, or it prints instead of returning." }
+          - { points: 1, text: "Two of those mistakes, or it asks for input inside the function." }
+          - { points: 0, text: "No function, or a function with no parameters and no return." }
+      - key: B
+        name: Special cases
+        points: 3
+        levels:
+          - { points: 3, text: "Returns 0 when saved is already at least goal, and returns -1 when perWeek is 0 or less, checked **before** the loop so it can't loop forever." }
+          - { points: 2, text: "One special case is missing or wrong, such as `saved > goal`, so exactly reaching the goal isn't 0." }
+          - { points: 1, text: "Both special cases are missing or wrong, but there's an attempt." }
+          - { points: 0, text: "No special cases." }
+      - key: C
+        name: Counting weeks
+        points: 4
+        levels:
+          - { points: 4, text: "A loop that adds perWeek to saved and counts one week per pass until saved is at least goal, then returns the count." }
+          - { points: 3, text: "One mistake: off by one (for example, `saved <= goal`, which counts an extra week when the goal is hit exactly), or the count starts at 1." }
+          - { points: 2, text: "Two mistakes, or the return is inside the loop so it returns after the first pass." }
+          - { points: 1, text: "A loop that never ends, such as one that never changes saved." }
+          - { points: 0, text: "No loop." }
+      - key: D
+        name: Syntax
+        points: 2
+        levels:
+          - { points: 2, text: "No errors, or one tiny slip such as a missing semicolon." }
+          - { points: 1, text: "Two or three small errors, such as a missing brace or parenthesis, that don't change what the code does." }
+          - { points: 0, text: "Many errors, or code that couldn't run." }
+    sample:
+      runWithStarter: true
+      js: |
+        function weeksToGoal(goal, saved, perWeek) {
+            if (saved >= goal) {
+                return 0;
+            }
+            if (perWeek <= 0) {
+                return -1;
+            }
+            var weeks = 0;
+            while (saved < goal) {
+                saved += perWeek;
+                weeks++;
+            }
+            return weeks;
+        }
+      apNote: "The same function in AP pseudocode. REPEAT UNTIL stops when saved is at least goal, the opposite of the while condition. The last line tests it."
+      ap: |
+        PROCEDURE weeksToGoal(goal, saved, perWeek)
+        {
+           IF (saved ≥ goal)
+           {
+              RETURN(0)
+           }
+           IF (perWeek ≤ 0)
+           {
+              RETURN(-1)
+           }
+           weeks ← 0
+           REPEAT UNTIL (saved ≥ goal)
+           {
+              saved ← saved + perWeek
+              weeks ← weeks + 1
+           }
+           RETURN(weeks)
+        }
+        DISPLAY(weeksToGoal(200, 50, 25))
+      apCheck:
+        - { inputs: [], output: "6" }
+      notes: |
+        Changing `saved` inside the function is fine: it's the function's own copy, so start's `saved` doesn't change.
+    mistakes:
+      - "Checking `perWeek <= 0` after the loop. With perWeek at 0, the loop never ends, so the check is never reached."
+      - "Using `while (saved <= goal)`. When saved lands exactly on the goal, the loop runs one extra week."
+      - "Putting `return weeks;` inside the loop, so the function always returns 1."
+      - "Starting `weeks` at 1 instead of 0."
+      - "Using `saved > goal` for the first special case, so someone who has exactly the goal amount isn't told they're done."

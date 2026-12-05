@@ -1,0 +1,262 @@
+id: "5.5"
+number: "5.5"
+title: Local Variables and Scope
+blurb: Where a variable exists, local versus global variables, and what happens when names repeat.
+bigIdeas: [AAP]
+ced: ["3.12", "3.1"]
+
+summary: |
+  - **Scope** is the part of a program where a variable exists and can be used.
+  - A variable you create with `var` **inside a function** is a **local variable**. It's created when the function runs and disappears when the function ends. Code outside the function can't use it: CodeHS stops with an error saying the variable is not defined.
+  - Parameters are local too. They exist only inside their function.
+  - Two functions can each have a variable named `result`. They're completely separate variables that happen to share a name.
+  - A variable declared **outside every function**, usually at the top of the program, is a **global variable**. Every function can use it and change it.
+  - If a function says `var color = "green";` while a global `color` exists, it makes a **new local** color. Inside that function, the local one is used; the global one doesn't change.
+  - Good habits: put constants at the top, use `var` only once for each variable, keep variables inside the function that needs them, and pass values in with parameters and out with `return`.
+  - A note on loops: with `var`, JavaScript keeps a for loop's counter after the loop ends. Many languages, like Java, don't, so it's a good habit to use a loop counter only inside its loop.
+
+terms:
+  - term: Scope
+    def: The part of a program where a variable exists and can be used.
+    short: Where in a program a variable exists.
+  - term: Local variable
+    def: A variable declared inside a function. It exists only while that function runs and can't be used outside it.
+    short: Declared inside a function; exists only there.
+  - term: Global variable
+    def: A variable declared outside every function. Any function in the program can use and change it.
+    short: Declared outside every function; usable everywhere.
+
+examples:
+  - title: Same name, different variables
+    intro: Each function has its own `result`. They don't affect each other.
+    js: |
+      function start() {
+          println("Call 1: " + addTen(5));
+          println("Call 2: " + half(8));
+      }
+
+      function addTen(x) {
+          var result = x + 10;
+          return result;
+      }
+
+      function half(x) {
+          var result = x / 2;
+          return result;
+      }
+    output: "Call 1: 15\nCall 2: 4"
+    explain: "addTen's result is created, returned and gone before half creates its own result. The two x parameters are separate too."
+  - title: Local versus global
+    intro: "`practice` makes its own local level. `levelUp` has no `var`, so it changes the global one."
+    js: |
+      var level = 1;
+
+      function start() {
+          practice();
+          println("In start: " + level);
+          levelUp();
+          println("In start: " + level);
+      }
+
+      function practice() {
+          var level = 7;
+          println("In practice: " + level);
+      }
+
+      function levelUp() {
+          level = level + 1;
+      }
+    output: "In practice: 7\nIn start: 1\nIn start: 2"
+    explain: "The var in practice creates a brand-new local level, so the global stays 1. levelUp has no var, so it updates the global level to 2."
+  - title: Using a local variable outside its function
+    intro: This program has a bug. Try to spot it before you read the explanation.
+    js: |
+      function start() {
+          makeScore();
+          println(score);
+      }
+
+      function makeScore() {
+          var score = 100;
+      }
+    explain: "score is local to makeScore and disappears when makeScore ends. When start tries to print it, CodeHS stops with an error saying score is not defined. The fix: have makeScore `return 100;` and write `var score = makeScore();` in start."
+
+misconceptions:
+  - wrong: "Variables with the same name in different functions are the same variable."
+    right: "Each function's `var` makes its own variable. Changing one has no effect on the other."
+  - wrong: "`var x = 5;` inside a function changes the global x."
+    right: "With `var`, it creates a new local x that hides the global one inside that function. Without `var`, `x = 5;` changes the global."
+  - wrong: "A function can use another function's local variables."
+    right: "It can't. Send values in with parameters and get them back with return."
+  - wrong: "Changing a parameter inside a function changes the variable that was passed in."
+    right: "The parameter gets a copy of the value. The caller's variable stays the same."
+
+check:
+  - id: u5.l5.c1
+    prompt: A variable is declared with `var` inside a function. Where can it be used?
+    choices:
+      A: { text: "Anywhere in the program", why: "That's a global variable, declared outside every function." }
+      B: { text: "Only inside that function", why: "Right. It's a local variable." }
+    answer: B
+  - id: u5.l5.c2
+    prompt: Two different functions each declare `var total`. How many variables named total are there?
+    choices:
+      A: { text: "One, shared by both", why: "Each var inside a function makes its own local variable." }
+      B: { text: "Two separate ones", why: "Right. They share a name but nothing else." }
+      C: { text: "None; it causes an error", why: "Reusing a name in different functions is allowed." }
+    answer: B
+  - id: u5.l5.c3
+    prompt: Where should constants like `MINS_IN_HOUR` be declared?
+    choices:
+      A: { text: "At the top of the program, outside every function", why: "Right. Then every function can use them, and they're easy to find." }
+      B: { text: "Inside each function that uses them", why: "That repeats the same value in many places, which is exactly what a constant avoids." }
+    answer: A
+
+quiz:
+  - id: u5.l5.q1
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: What is a local variable?
+    choices:
+      A: { text: "A variable that every function can use", why: "That's a global variable." }
+      B: { text: "A variable whose value never changes", why: "That's a constant." }
+      C: { text: "A variable that exists only inside the function where it's declared", why: "Correct. It's created when the function runs and disappears when it ends." }
+      D: { text: "The value a function sends back", why: "That's a return value." }
+    answer: C
+    verify: none
+
+  - id: u5.l5.q2
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      var team = "Tigers";
+
+      function start() {
+          rename();
+          println(team);
+      }
+
+      function rename() {
+          var team = "Hawks";
+      }
+    choices:
+      A: { text: "Tigers", why: "Correct. The var in rename makes a new local team. The global team is never changed." }
+      B: { text: "Hawks", why: "Because of `var`, rename has its own local team, which disappears when rename ends." }
+      C: { text: "TigersHawks", why: "Nothing joins the two strings. The local team is separate from the global one." }
+      D: { text: "Nothing; it causes an error", why: "It's allowed to declare a local variable with the same name as a global one." }
+    answer: A
+
+  - id: u5.l5.q3
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What happens when this program runs?
+    code: |
+      function start() {
+          setBonus();
+          println("Bonus: " + bonus);
+      }
+
+      function setBonus() {
+          var bonus = 50;
+          println("Set to " + bonus);
+      }
+    choices:
+      A: { out: "Set to 50\nBonus: 50", why: "bonus is local to setBonus. It no longer exists when start tries to use it." }
+      B: { out: "Bonus: 50", why: "setBonus runs first and prints its line, and start can't see bonus anyway." }
+      C: { out: "Set to 50\nBonus: undefined", why: "A variable that doesn't exist isn't undefined; using it is an error." }
+      D: { text: "It prints Set to 50, then stops with an error because bonus doesn't exist in start", why: "Correct. bonus is local to setBonus, so start can't use it." }
+    answer: D
+    verify:
+      program: |
+        const r = runJS(q.code);
+        if (r.out.join('|') === 'Set to 50' && r.error && /not defined/.test(r.error.message)) answer('D');
+        else answer('none');
+
+  - id: u5.l5.q4
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var n = 4;
+          doubleIt(n);
+          println(n);
+      }
+
+      function doubleIt(n) {
+          n = n * 2;
+          println(n);
+      }
+    choices:
+      A: { out: "8\n8", why: "The parameter n is a separate variable with a copy of 4. Doubling it doesn't change start's n." }
+      B: { out: "8\n4", why: "Correct. doubleIt doubles its own copy and prints 8. start's n is still 4." }
+      C: { out: "4\n4", why: "doubleIt changes its parameter to 8 before printing it." }
+      D: { out: "4\n8", why: "doubleIt prints first (8), then start prints its own n (4)." }
+    answer: B
+
+  - id: u5.l5.q5
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      var score = 0;
+
+      function start() {
+          addPoints(5);
+          addPoints(3);
+          println(score);
+      }
+
+      function addPoints(p) {
+          score = score + p;
+      }
+    choices:
+      A: { text: "8", why: "Correct. score is global and addPoints has no var, so both calls add to the same score: 0 + 5 + 3." }
+      B: { text: "0", why: "addPoints doesn't use var, so it changes the global score." }
+      C: { text: "3", why: "The first call's 5 isn't lost. Both calls add to the same global score." }
+      D: { text: "5", why: "addPoints is called twice, so 3 is added too." }
+    answer: A
+
+  - id: u5.l5.q6
+    difficulty: analysis
+    type: selectTwo
+    lang: none
+    prompt: "Which **two** statements about scope in JavaScript are true?"
+    choices:
+      A: { text: "A parameter can be used anywhere in the program.", why: "A parameter is local to its function." }
+      B: { text: "A variable declared with var inside a function can be used only inside that function.", why: "Correct. That's a local variable." }
+      C: { text: "Declaring var x inside a function changes the global x.", why: "It creates a new local x instead. The global x is unchanged." }
+      D: { text: "Two different functions can each have their own variable named total.", why: "Correct. Each var inside a function makes its own separate variable." }
+    answer: [B, D]
+    verify: none
+
+  - id: u5.l5.q7
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      var x = 1;
+
+      function start() {
+          var x = 2;
+          show(x);
+          println(x);
+      }
+
+      function show(y) {
+          x = x + y;
+          println(x);
+      }
+    choices:
+      A: { out: "4\n4", why: "show can't see start's local x. Inside show, x means the global x, which is 1." }
+      B: { out: "3\n3", why: "show changes the global x to 3, but start prints its own local x, which is still 2." }
+      C: { out: "3\n2", why: "Correct. show gets y = 2 and updates the global x: 1 + 2 = 3. Back in start, x is start's local x, 2." }
+      D: { out: "4\n2", why: "In show, x is the global x (1), not start's local x (2), so 1 + 2 = 3." }
+    answer: C

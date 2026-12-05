@@ -1,0 +1,294 @@
+id: "5.2"
+number: "5.2"
+title: Functions and Return Values
+blurb: Sending an answer back with return, and the difference between printing and returning.
+bigIdeas: [AAP]
+ced: ["3.12", "3.13"]
+
+summary: |
+  - `return` does two things: it **sends a value back** to the place where the function was called, and it **stops the function** right away.
+  - The call is then replaced by the returned value, so you can store it, print it, or use it in a calculation:
+    - `var doubled = doubleNumber(5);` stores 10.
+    - `println(doubleNumber(5));` prints 10.
+    - `5 + addOne(2)` is 8.
+  - A function can return a number, a string, a Boolean, or the result of an expression: `return x + 1;`.
+  - A function returns **one** value at a time.
+  - Code after a `return` in the same block never runs. A `return` inside an if ends the function only when that branch runs.
+  - **Printing is not returning.** A function that only uses `println` shows the value but gives nothing back. Using its call as a value gives `undefined`.
+  - AP pseudocode: `RETURN(expression)` inside a `PROCEDURE`, and `result ← name(arguments)` to keep the value.
+
+terms:
+  - term: Return
+    def: A statement that ends a function and sends a value back to where the function was called.
+    ap: "`RETURN(expression)`"
+  - term: Return value
+    def: The value a function sends back. The function call is replaced by it, so it can be stored, printed or used in an expression.
+    short: The value a function sends back to where it was called.
+  - term: undefined
+    def: What a JavaScript function call gives back when the function has no return statement. Printing it shows the word undefined.
+
+examples:
+  - title: Keeping the result
+    intro: "`doubleNumber` returns its answer instead of printing it, so the program can keep using it."
+    js: |
+      function start() {
+          var num = 5;
+          var doubled = doubleNumber(num);
+          println(doubled);
+          println(doubleNumber(doubled) + 1);
+      }
+
+      function doubleNumber(x) {
+          var doubledX = 2 * x;
+          return doubledX;
+      }
+    ap: |
+      PROCEDURE doubleNumber(x)
+      {
+         RETURN(2 * x)
+      }
+      num ← 5
+      doubled ← doubleNumber(num)
+      DISPLAY(doubled)
+      DISPLAY(doubleNumber(doubled) + 1)
+    output: "10\n21"
+    explain: "The first call returns 10, which is stored in doubled. The second call returns 20, and 20 + 1 is 21."
+  - title: Return stops the function
+    intro: Once a return runs, nothing else in the function happens.
+    js: |
+      function start() {
+          println(grade(95));
+          println(grade(72));
+      }
+
+      function grade(score) {
+          if (score >= 90) {
+              return "A";
+          }
+          if (score >= 70) {
+              return "C or better";
+          }
+          return "Keep studying";
+      }
+    output: "A\nC or better"
+    explain: "For 95, the first return runs and the function ends, so the second if is never checked. For 72, the first test is false and the second return runs."
+  - title: Printing is not returning
+    intro: Both functions show 5 on the screen, but only one gives it back.
+    js: |
+      function start() {
+          var a = addPrint(2, 3);
+          var b = addReturn(2, 3);
+          println("a is " + a);
+          println("b is " + b);
+      }
+
+      function addPrint(x, y) {
+          println(x + y);
+      }
+
+      function addReturn(x, y) {
+          return x + y;
+      }
+    output: "5\na is undefined\nb is 5"
+    explain: "addPrint prints 5 the moment it's called, but it has no return, so a gets undefined. addReturn prints nothing and gives 5 back to b."
+
+misconceptions:
+  - wrong: "`return` prints the value."
+    right: "return sends the value back to the caller. Nothing appears on the screen unless the caller prints it."
+  - wrong: "Code after a `return` still runs."
+    right: "return ends the function immediately. Any lines after it in that block are skipped."
+  - wrong: "A function that prints its answer can be used in a calculation."
+    right: "Without a return, the call gives back undefined, so math with it gives NaN (not a number)."
+  - wrong: "After the call, you can use the function's variables, like `doubledX`."
+    right: "Only the returned value comes back. The function's own variables disappear when it ends (Lesson 5.5)."
+
+check:
+  - id: u5.l2.c1
+    prompt: "After `var y = addOne(5);` with `function addOne(x) { return x + 1; }`, what is y?"
+    choices:
+      A: { text: "5", why: "The function returns x + 1, which is 6." }
+      B: { text: "6", why: "Right. The call is replaced by the value it returns." }
+      C: { text: "x + 1", why: "The expression is evaluated before it's returned." }
+    answer: B
+  - id: u5.l2.c2
+    prompt: What happens to lines after a `return` in the same block?
+    choices:
+      A: { text: "They're skipped", why: "Right. return ends the function right away." }
+      B: { text: "They run after the value is returned", why: "Once return runs, the function is over." }
+    answer: A
+  - id: u5.l2.c3
+    prompt: "A function prints its answer with println but has no return. What does `var x = thatFunction();` store in x?"
+    choices:
+      A: { text: "The printed answer", why: "Printing shows the answer but doesn't send it back." }
+      B: { text: "0", why: "JavaScript doesn't use 0 for a missing return." }
+      C: { text: "undefined", why: "Right. With no return, the call gives back undefined." }
+    answer: C
+
+quiz:
+  - id: u5.l2.q1
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: What two things does a `return` statement do?
+    choices:
+      A: { text: "Prints a value and ends the program", why: "return doesn't print, and it ends only the function, not the whole program." }
+      B: { text: "Sends a value back to where the function was called, and ends the function", why: "Correct. The call is replaced by the returned value, and nothing after the return runs." }
+      C: { text: "Starts the function over with a new value", why: "return ends the function. It doesn't repeat it." }
+      D: { text: "Stores a value in a global variable", why: "The caller decides what to do with the value, such as storing it in a variable." }
+    answer: B
+    verify: none
+
+  - id: u5.l2.q2
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var result = addOne(addOne(3));
+          println(result);
+      }
+
+      function addOne(x) {
+          return x + 1;
+      }
+    choices:
+      A: { text: "4", why: "addOne is called twice. The inner call returns 4, and the outer call adds 1 more." }
+      B: { text: "3", why: "Each call adds 1, so the value changes." }
+      C: { text: "44", why: "The values are numbers, so + adds. Nothing is joined as text." }
+      D: { text: "5", why: "Correct. The inner call returns 4, then addOne(4) returns 5." }
+    answer: D
+
+  - id: u5.l2.q3
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(mystery(7) - mystery(3));
+      }
+
+      function mystery(num) {
+          if (num % 2 == 0) {
+              return num / 2;
+          }
+          return num * 3;
+      }
+    choices:
+      A: { text: "12", why: "Correct. 7 and 3 are both odd, so mystery returns 21 and 9, and 21 - 9 = 12." }
+      B: { text: "30", why: "The two return values are subtracted, not added." }
+      C: { text: "2", why: "7 and 3 are odd, so the first return is skipped and num * 3 is returned." }
+      D: { text: "21", why: "Both calls run before the subtraction: 21 - 9." }
+    answer: A
+
+  - id: u5.l2.q4
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(check(8));
+      }
+
+      function check(n) {
+          return n * 2;
+          println("checked");
+      }
+    choices:
+      A: { out: "checked\n16", why: "The println comes after the return, so it never runs." }
+      B: { out: "16\nchecked", why: "return ends the function, so \"checked\" is never printed." }
+      C: { out: "16", why: "Correct. return sends back 16 and ends the function before the println." }
+      D: { out: "8", why: "The function returns n * 2, which is 16." }
+    answer: C
+
+  - id: u5.l2.q5
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      PROCEDURE combine(a, b)
+      {
+         RETURN(a * 10 + b)
+      }
+      x ← combine(4, 2)
+      y ← combine(x, 1)
+      DISPLAY(y)
+    choices:
+      A: { text: "43", why: "The second call multiplies x by 10 before adding 1: 42 × 10 + 1." }
+      B: { text: "421", why: "Correct. x is 4 × 10 + 2 = 42, and y is 42 × 10 + 1 = 421." }
+      C: { text: "42", why: "That's x. y comes from a second call, combine(42, 1)." }
+      D: { text: "420", why: "Don't forget the + b: the second call adds 1." }
+    answer: B
+
+  - id: u5.l2.q6
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var total = addUp(4, 6);
+          println("Total: " + total);
+      }
+
+      function addUp(a, b) {
+          println(a + b);
+      }
+    choices:
+      A: { out: "Total: 10", why: "addUp prints 10 when it's called, and it has no return, so total doesn't get 10." }
+      B: { out: "10\nTotal: 10", why: "addUp prints 10 but doesn't return it, so total is undefined." }
+      C: { out: "10\nTotal: undefined", why: "Correct. The call prints 10, but with no return, total gets undefined." }
+      D: { out: "Total: undefined", why: "The println inside addUp runs when the function is called, so 10 is printed first." }
+    answer: C
+
+  - id: u5.l2.q7
+    difficulty: analysis
+    type: single
+    lang: js
+    ced: "3.12"
+    prompt: "Which function returns `true` when n is from 1 to 10 (including 1 and 10), and `false` otherwise?"
+    choices:
+      A:
+        code: |
+          function inRange(n) {
+              return n >= 1 && n <= 10;
+          }
+        why: "Correct. The comparison is already true or false, so it can be returned directly."
+      B:
+        code: |
+          function inRange(n) {
+              return n >= 1 || n <= 10;
+          }
+        why: "Every number is at least 1 or at most 10, so this always returns true."
+      C:
+        code: |
+          function inRange(n) {
+              if (n >= 1 && n <= 10) {
+                  println(true);
+              }
+          }
+        why: "This prints true instead of returning it, and for other numbers it returns nothing."
+      D:
+        code: |
+          function inRange(n) {
+              if (n >= 1) {
+                  return true;
+              }
+              if (n <= 10) {
+                  return true;
+              }
+              return false;
+          }
+        why: "For 15, the first test is true and the function returns true right away."
+    answer: A
+    verify:
+      program: |
+        const want = [];
+        for (let n = -2; n <= 13; n++) want.push(n >= 1 && n <= 10);
+        answer(['A', 'B', 'C', 'D'].filter(L => {
+          const r = runJS(choices[L].code + '\nvar got = [];\nfor (var n = -2; n <= 13; n++) { got.push(inRange(n)); }\nprintln(got.join(","));');
+          return !r.error && r.out.at(-1) === want.join(',') && r.out.length === 1;
+        }));

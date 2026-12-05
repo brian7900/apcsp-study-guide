@@ -1,0 +1,347 @@
+# Unit 5 review quiz: mixes every lesson in the unit.
+questions:
+  - id: u5.r1
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      PROCEDURE area(w, h)
+      {
+         RETURN(w * h)
+      }
+      a ← area(3, 4)
+      b ← area(a, 2)
+      DISPLAY(a + b)
+    choices:
+      A: { text: "36", why: "Correct. a is 3 × 4 = 12, b is 12 × 2 = 24, and 12 + 24 = 36." }
+      B: { text: "24", why: "That's b. The DISPLAY adds a and b." }
+      C: { text: "12", why: "That's a. b is a second call, area(12, 2)." }
+      D: { text: "26", why: "area multiplies: area(12, 2) is 24, not 12 + 2." }
+    answer: A
+
+  - id: u5.r2
+    ced: "3.13"
+    difficulty: recall
+    type: single
+    lang: ap
+    prompt: "Which AP pseudocode does the same job as this JavaScript function?"
+    codeLang: js
+    code: |
+      function addOne(x) {
+          return x + 1;
+      }
+    choices:
+      A:
+        code: |
+          PROCEDURE addOne(x)
+          {
+             DISPLAY(x + 1)
+          }
+        why: "This shows x + 1 but doesn't send it back, so a call couldn't be stored or used in math."
+      B:
+        code: |
+          PROCEDURE addOne()
+          {
+             RETURN(x + 1)
+          }
+        why: "Without the parameter x, the procedure has no value to add 1 to."
+      C:
+        code: |
+          PROCEDURE addOne(x)
+          {
+             RETURN(x + 1)
+          }
+        why: "Correct. Same name, same parameter, and RETURN sends back x + 1."
+      D:
+        code: |
+          addOne(x) ← x + 1
+        why: "This isn't how a procedure is defined in AP pseudocode. Definitions start with PROCEDURE."
+    answer: C
+    verify: none
+
+  - id: u5.r3
+    ced: "3.12"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var total = 0;
+          for (var i = 1; i <= 4; i++) {
+              total += points(i);
+          }
+          println(total);
+      }
+
+      function points(n) {
+          if (n % 2 == 0) {
+              return n * 10;
+          }
+          return 1;
+      }
+    choices:
+      A: { text: "100", why: "Odd numbers return 1, not n * 10. Only 2 and 4 are multiplied by 10." }
+      B: { text: "62", why: "Correct. points returns 1, 20, 1 and 40 for i = 1 to 4, which add to 62." }
+      C: { text: "60", why: "Odd numbers still return 1 each, so add 2 more." }
+      D: { text: "22", why: "The loop runs while i <= 4, so i = 4 adds 40 too." }
+    answer: B
+
+  - id: u5.r4
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(canRide(50, 12));
+          println(canRide(46, 15));
+      }
+
+      function canRide(height, age) {
+          return height >= 48 && age >= 10;
+      }
+    choices:
+      A: { out: "true\ntrue", why: "`&&` needs both to be true. 46 is less than 48, so the second call returns false." }
+      B: { out: "false\nfalse", why: "50 >= 48 and 12 >= 10 are both true, so the first call returns true." }
+      C: { out: "false\ntrue", why: "The results are the other way around: the first rider meets both rules, the second doesn't." }
+      D: { out: "true\nfalse", why: "Correct. The first rider passes both tests. The second is too short, so && is false." }
+    answer: D
+
+  - id: u5.r5
+    ced: "3.12"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "In `PROCEDURE greet(name)`, what is name?"
+    choices:
+      A: { text: "A parameter", why: "Correct. It's the variable in the definition that receives a value when greet is called." }
+      B: { text: "An argument", why: "An argument is the value in a call, like the \"Kai\" in greet(\"Kai\")." }
+      C: { text: "A return value", why: "A return value is what a procedure sends back with RETURN." }
+      D: { text: "A global variable", why: "A parameter exists only inside its procedure." }
+    answer: A
+    verify: none
+
+  - id: u5.r6
+    ced: "3.12"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var x = double(3) + double(4);
+          println(x);
+      }
+
+      function double(n) {
+          println(n * 2);
+      }
+    choices:
+      A: { out: "14", why: "double prints its answer each time it's called, so 6 and 8 appear first. And with no return, the sum isn't 14." }
+      B: { out: "6\n8\n14", why: "double prints but has no return, so each call gives back undefined, and undefined + undefined is NaN." }
+      C: { out: "6\n8\nNaN", why: "Correct. Each call prints its value, but neither returns anything, so x is undefined + undefined, which is NaN." }
+      D: { out: "6\n8", why: "start still prints x, and x is NaN." }
+    answer: C
+
+  - id: u5.r7
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      var lives = 3;
+
+      function start() {
+          loseLife();
+          loseLife();
+          println(lives);
+      }
+
+      function loseLife() {
+          var lives = 2;
+          lives--;
+      }
+    choices:
+      A: { text: "1", why: "The var in loseLife makes a new local lives each time, so the global lives is never touched." }
+      B: { text: "3", why: "Correct. loseLife only changes its own local lives. The global lives stays 3." }
+      C: { text: "2", why: "The 2 belongs to loseLife's local variable, which disappears when the function ends." }
+      D: { text: "0", why: "The global lives never changes, so it's still 3." }
+    answer: B
+
+  - id: u5.r8
+    ced: "3.12"
+    difficulty: analysis
+    type: selectTwo
+    lang: js
+    prompt: "`salePrice` returns the price after a percent discount. Which **two** code segments store 45 in sale for a $50 item at 10 percent off?"
+    code: |
+      function salePrice(price, pct) {
+          return price - price * pct / 100;
+      }
+    choices:
+      A:
+        code: |
+          var sale = salePrice(50, 10);
+        why: "Correct. price is 50 and pct is 10, so it returns 50 - 5 = 45."
+      B:
+        code: |
+          var sale = salePrice(10, 50);
+        why: "The arguments are in the wrong order: price gets 10 and pct gets 50, which returns 5."
+      C:
+        code: |
+          salePrice(50, 10);
+          var sale = price;
+        why: "The returned value isn't stored, and price is a parameter that exists only inside salePrice, so this is an error."
+      D:
+        code: |
+          var p = 50;
+          var d = 10;
+          var sale = salePrice(p, d);
+        why: "Correct. The variables' values, 50 and 10, are passed in order and the result is stored."
+    answer: [A, D]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runJS(q.code + '\n' + choices[L].code + '\nprintln(sale);'); return !r.error && r.out.join('|') === '45'; }));
+
+  - id: u5.r9
+    ced: "3.13"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "A programmer uses a procedure `drawStar(size)` that a classmate wrote. She knows what it does but has never looked at the code inside. This is an example of..."
+    choices:
+      A: { text: "Event-driven programming", why: "Event-driven programming is about code that runs when something happens, like a click." }
+      B: { text: "A global variable", why: "This is about using a procedure, not about where a variable lives." }
+      C: { text: "An infinite loop", why: "Nothing here repeats forever." }
+      D: { text: "Procedural abstraction", why: "Correct. She uses the procedure by knowing what it does, not how it does it." }
+    answer: D
+    verify: none
+
+  - id: u5.r10
+    ced: "3.12"
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(findFirst(35));
+      }
+
+      function findFirst(n) {
+          var d = 2;
+          while (n % d != 0) {
+              d++;
+          }
+          return d;
+      }
+    choices:
+      A: { text: "7", why: "5 divides 35 evenly and comes before 7, so the loop stops at 5." }
+      B: { text: "35", why: "The loop stops at the first number that divides 35 evenly, which is 5." }
+      C: { text: "5", why: "Correct. 35 % 2, % 3 and % 4 aren't 0, but 35 % 5 is, so the loop stops and 5 is returned." }
+      D: { text: "2", why: "35 % 2 is 1, not 0, so the loop keeps going past 2." }
+    answer: C
+
+  - id: u5.r11
+    ced: "3.8"
+    difficulty: analysis
+    type: single
+    lang: ap
+    prompt: "Which call to this procedure **never stops**?"
+    code: |
+      PROCEDURE countDown(n)
+      {
+         REPEAT UNTIL (n = 0)
+         {
+            DISPLAY(n)
+            n ← n - 2
+         }
+      }
+    choices:
+      A: { text: "`countDown(5)`", why: "Correct. n goes 5, 3, 1, -1, ... and skips right past 0, so `n = 0` is never true." }
+      B: { text: "`countDown(6)`", why: "n goes 6, 4, 2, 0, and the loop stops at 0." }
+      C: { text: "`countDown(4)`", why: "n goes 4, 2, 0, and the loop stops." }
+      D: { text: "`countDown(0)`", why: "`n = 0` is already true, so the loop body never runs." }
+    answer: A
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => runAP(q.code + '\n' + strip(choices[L].text)).timedOut));
+
+  - id: u5.r12
+    ced: "3.12"
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var a = 3;
+          a = bump(a);
+          a = bump(a);
+          println(a);
+      }
+
+      function bump(x) {
+          return x * 2 - 1;
+      }
+    choices:
+      A: { text: "5", why: "bump is called twice. The second call gets 5 and returns 9." }
+      B: { text: "10", why: "Each call subtracts 1 after doubling: 5 × 2 - 1 = 9." }
+      C: { text: "6", why: "bump doubles and then subtracts 1, and it's called twice." }
+      D: { text: "9", why: "Correct. bump(3) returns 5, and bump(5) returns 9." }
+    answer: D
+
+  - id: u5.r13
+    ced: "3.12"
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "A `return` statement inside an if statement inside a function runs. What happens next?"
+    choices:
+      A: { text: "The rest of the if statement is skipped, then the function keeps going", why: "return ends the whole function, not just the if." }
+      B: { text: "The function ends right away and sends back the value", why: "Correct. Nothing after the return in that function runs." }
+      C: { text: "The whole program ends", why: "Only the function ends. The program continues where the function was called." }
+      D: { text: "The function starts over", why: "return ends the function. It doesn't repeat it." }
+    answer: B
+    verify: none
+
+  - id: u5.r14
+    ced: "3.12"
+    difficulty: application
+    type: selectTwo
+    lang: ap
+    prompt: "Using this procedure, which **two** code segments display 12?"
+    code: |
+      PROCEDURE triple(n)
+      {
+         RETURN(n * 3)
+      }
+    choices:
+      A:
+        code: |
+          DISPLAY(triple(4))
+        why: "Correct. triple(4) returns 12, and DISPLAY shows it."
+      B:
+        code: |
+          x ← triple(2)
+          DISPLAY(x + 6)
+        why: "Correct. x gets 6, and 6 + 6 is 12."
+      C:
+        code: |
+          triple(4)
+        why: "triple returns 12, but nothing displays it, so nothing appears."
+      D:
+        code: |
+          x ← 4
+          triple(x)
+          DISPLAY(x)
+        why: "The returned 12 isn't stored anywhere, and x is still 4, so this displays 4."
+    answer: [A, B]
+    verify:
+      program: |
+        answer(['A', 'B', 'C', 'D'].filter(L => { const r = runAP(q.code + '\n' + choices[L].code); return !r.error && r.out.join('|') === '12'; }));

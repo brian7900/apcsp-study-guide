@@ -43,7 +43,7 @@ export function questionHTML(q, uid) {
   }).join('');
   return `<fieldset class="q-field" aria-labelledby="${uid}-p">
     <div class="q-prompt" id="${uid}-p" tabindex="-1">${md(q.prompt)}</div>
-    ${inputsNote(q)}${worldsHTML(q)}${q.code ? codePanel(q.code, q.lang) : ''}
+    ${inputsNote(q)}${worldsHTML(q)}${q.code ? codePanel(q.code, q.codeLang || q.lang) : ''}
     ${multi ? '<p class="q-hint">Select two answers.</p>' : ''}
     <div class="choices">${choices}</div>
   </fieldset>`;

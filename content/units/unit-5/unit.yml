@@ -1,0 +1,69 @@
+id: 5
+title: Functions and Parameters
+tagline: Functions with parameters and return values, practice tracing them, and where variables live (scope), with AP PROCEDURE for each.
+bigIdeas: [AAP]
+
+overview: |
+  In Unit 1 you wrote functions like `turnAround()` to teach Karel a new word. Those functions did the same thing every time. In this unit, functions get much more useful.
+
+  **Parameters** let you send values into a function, so one function works for many different inputs: `sum(5, 10)`, `sum(8, 1)`. **Return values** let a function send an answer back, so you can store it, print it, or use it in a bigger calculation. Then you practice tracing functions that use if statements and loops, and learn about **scope**: which variables a function can see and change.
+
+why: |
+  Functions are how programmers break a big problem into small, testable pieces, and how they reuse code instead of copying it. The AP exam calls them **procedures**, and you'll trace `PROCEDURE` and `RETURN` code in many multiple-choice questions. Your Create performance task must include a procedure with a parameter that you call from your program.
+
+  Return values are also the heart of most FRQs: you write a function with parameters that returns an answer, and a given `start` function prints it.
+
+objectives:
+  - Define a function with parameters and call it with arguments, matching each argument to a parameter by position.
+  - Explain the difference between a parameter and an argument, and between defining and calling a function.
+  - Use `return` to send a value back, and explain that `return` ends the function right away.
+  - Tell printing a value apart from returning it, and predict when a call gives back `undefined`.
+  - Trace functions that use if statements and loops, and functions that call other functions.
+  - Read and write AP `PROCEDURE` and `RETURN` code.
+  - Explain local and global scope, and predict what happens when a function declares a variable with the same name as a global one.
+
+frq: frq.yml
+
+lessons:
+  - 5.1-functions-and-parameters.yml
+  - 5.2-return-values.yml
+  - 5.3-functions-practice.yml
+  - 5.5-scope.yml
+
+printSheet:
+  ideas:
+    - lesson: "5.1"
+      title: Functions and parameters
+      points:
+        - "**Parameters** are the names in the definition: `function sum(first, second)`. **Arguments** are the values in the call: `sum(5, 10)`."
+        - "Arguments go into parameters **by position**, not by name. Order matters."
+        - "Defining a function doesn't run it. Calling it does, as many times as you like."
+    - lesson: "5.2"
+      title: Return values
+      points:
+        - "`return` sends one value back to where the function was called **and ends the function**."
+        - "Use the result: `var d = doubleNumber(5);`, `println(doubleNumber(5));`, `5 + addOne(2)`."
+        - "Printing isn't returning. A function with no return gives back `undefined`."
+    - lesson: "5.3–5.4"
+      title: Functions practice
+      points:
+        - "Trace a call: write down the parameter values, run the body, replace the call with what it returns."
+        - "Inner calls go first: in `square(addTwo(3))`, addTwo runs first."
+        - "A return inside a loop or if ends the whole function the moment it runs."
+    - lesson: "5.5"
+      title: Scope
+      points:
+        - "A `var` made inside a function is **local**: it exists only while that function runs."
+        - "A variable declared outside every function is **global**: every function can use and change it."
+        - "`var x` inside a function makes a new local x. It doesn't change a global x."
+  syntax:
+    - ["function sum(a, b) {\n    return a + b;\n}", "PROCEDURE sum(a, b)\n{\n   RETURN(a + b)\n}"]
+    - ["var total = sum(3, 4);", "total ← sum(3, 4)"]
+    - ["cheer();", "cheer()"]
+  terms: [Parameter, Argument, Return value, Procedural abstraction, Scope, Local variable, Global variable, Edge case]
+  watchOut:
+    - "Order, not names: with `function f(a, b)`, the call `f(b, a)` puts b's value into a."
+    - "Code after a `return` in the same block never runs."
+    - "`println` inside a function shows a value; it doesn't give it back. Using that call in math gives `NaN`."
+    - "Changing a parameter inside a function doesn't change the caller's variable."
+    - "A local variable can't be used outside its function: you'll get a not-defined error."

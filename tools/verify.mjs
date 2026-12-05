@@ -134,8 +134,10 @@ function checkFRQ(f, where) {
     for (const l of p.levels) if (!l.text) err(`rubric part ${p.key}: a level has no description`);
   }
   if (!pts) err('rubric is worth 0 points');
-  const js = f.sample?.js;
+  // When students write only a function and start() is given, the sample answer runs together with the starter code.
+  const js = f.sample?.js && (f.sample.runWithStarter ? `${f.starter}\n${f.sample.js}` : f.sample.js);
   if (!js) return err('sample.js is missing');
+  if (f.sample.runWithStarter && !f.starter) return err('runWithStarter is set but there is no starter code');
   for (const [n, run] of (f.runs || []).entries()) {
     const r = runJS(js, { inputs: run.inputs || [], echo: true });
     const want = String(run.transcript || '').replace(/\n+$/, '').split('\n').map(x => x.trimEnd());

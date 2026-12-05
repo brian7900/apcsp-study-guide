@@ -23,7 +23,7 @@ units:
   - id: 5
     title: Functions and Parameters
     folder: unit-5
-    ready: false
+    ready: true
 
 # The JavaScript / AP pseudocode cheat sheet page.
 cheatsheet: cheatsheet.yml

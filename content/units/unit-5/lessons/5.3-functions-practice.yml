@@ -1,0 +1,315 @@
+id: "5.3"
+number: "5.3–5.4"
+title: Functions, Parameters and Returns Practice
+blurb: Tracing functions that use if statements and loops, functions that call functions, and testing your own.
+bigIdeas: [AAP]
+ced: ["3.12", "3.13", "3.11"]
+
+summary: |
+  - Writing a function with parameters is like having a friend who just does the job for you: you hand over the values, and you get an answer back.
+  - **To trace a call:** write down each parameter's value, run the function's body with those values, and replace the call with the value it returns.
+  - **Inner calls go first.** In `square(addTwo(3))`, `addTwo(3)` runs and returns 5, then `square(5)` runs.
+  - A function can contain if statements and loops. A `return` inside them ends the whole function the moment it runs, even in the middle of a loop.
+  - A function can return a Boolean, and a call can go straight into an if: `if (canAfford(money, 15)) { ... }`.
+  - `start` is just a function that CodeHS calls for you. It can call your other functions, and they can call each other.
+  - Test a function with several calls, including **edge cases**: values right at the boundary of a rule, like exactly 10 when the rule says "at least 10," or two numbers that are equal.
+
+terms:
+  - term: Trace
+    def: To work through code by hand, step by step, keeping track of each variable's value, to predict what it does.
+  - term: Edge case
+    def: A test value right at the boundary of a rule, such as exactly 10 for "at least 10," or 0, or two equal values. Edge cases are where bugs hide.
+    short: A test value at the boundary of a rule, like exactly 10.
+  - term: Helper function
+    def: A small function that does one part of a job so another function can use it, like `priceOf(item)` inside `totalCost`.
+
+examples:
+  - title: A function that calls a function
+    intro: "`totalCost` uses a helper, `priceOf`, to look up each price."
+    js: |
+      function start() {
+          println(totalCost(3, 2));
+      }
+
+      function totalCost(burgers, drinks) {
+          return priceOf("burger") * burgers + priceOf("drink") * drinks;
+      }
+
+      function priceOf(item) {
+          if (item == "burger") {
+              return 6;
+          }
+          return 2;
+      }
+    output: "22"
+    explain: "priceOf(\"burger\") returns 6 and priceOf(\"drink\") returns 2, so totalCost(3, 2) returns 6 × 3 + 2 × 2 = 22."
+  - title: A loop inside a function
+    intro: The function builds up a string in a loop, then returns it at the end.
+    js: |
+      function start() {
+          println(countDown(4));
+      }
+
+      function countDown(n) {
+          var text = "";
+          while (n > 0) {
+              text += n + " ";
+              n--;
+          }
+          return text + "Go!";
+      }
+    output: "4 3 2 1 Go!"
+    explain: "Each pass adds n and a space, then makes n one smaller. When n reaches 0, the loop ends and the function returns the text with Go! on the end."
+  - title: The same idea in AP pseudocode
+    intro: "`sumTo` adds up 1 + 2 + ... + n with REPEAT n TIMES and returns the total."
+    ap: |
+      PROCEDURE sumTo(n)
+      {
+         total ← 0
+         count ← 1
+         REPEAT n TIMES
+         {
+            total ← total + count
+            count ← count + 1
+         }
+         RETURN(total)
+      }
+      DISPLAY(sumTo(4))
+    output: "10"
+    explain: "With n = 4, the loop adds 1, 2, 3 and 4. RETURN sends back 10, and DISPLAY shows it."
+
+misconceptions:
+  - wrong: "In `square(addTwo(3))`, square runs first because it's on the left."
+    right: "The argument has to be worked out before square can start, so addTwo(3) runs first."
+  - wrong: "A return inside a loop only ends the loop."
+    right: "return ends the whole function, right then. Nothing after it in the function runs."
+  - wrong: "A function that returns true or false needs an if/else with two returns."
+    right: "`return money >= price;` works, because the comparison is already true or false."
+  - wrong: "If a function works for one test call, it works."
+    right: "Try several calls, including edge cases like equal values or exactly the cutoff. That's where `>` vs `>=` bugs show up."
+
+check:
+  - id: u5.l3.c1
+    prompt: "In `println(half(double(6)));`, which function runs first?"
+    choices:
+      A: { text: "half", why: "half needs its argument first, and that argument is double(6)." }
+      B: { text: "double", why: "Right. The inner call is worked out first, then its result goes to half." }
+      C: { text: "println", why: "println prints the final result, so it waits for both calls." }
+    answer: B
+  - id: u5.l3.c2
+    prompt: "A rule says a score of **at least 70** passes. Which test value is an edge case?"
+    choices:
+      A: { text: "70", why: "Right. 70 is exactly at the boundary, which catches a `>` that should be `>=`." }
+      B: { text: "35", why: "35 is far from the boundary, so it won't reveal a `>` vs `>=` mistake." }
+    answer: A
+  - id: u5.l3.c3
+    prompt: A return statement runs in the middle of a for loop inside a function. What happens?
+    choices:
+      A: { text: "The loop finishes, then the function returns", why: "return doesn't wait for the loop." }
+      B: { text: "Only that pass of the loop is skipped", why: "That's not what return does. It ends the whole function." }
+      C: { text: "The function ends right away and sends back the value", why: "Right. Nothing after the return runs." }
+    answer: C
+
+quiz:
+  - id: u5.l3.q1
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(square(addTwo(3)));
+      }
+
+      function addTwo(x) {
+          return x + 2;
+      }
+
+      function square(x) {
+          return x * x;
+      }
+    choices:
+      A: { text: "11", why: "That squares 3 first and adds 2. The inner call, addTwo(3), runs first." }
+      B: { text: "10", why: "square multiplies x by itself: 5 × 5, not 5 × 2." }
+      C: { text: "25", why: "Correct. addTwo(3) returns 5, and square(5) returns 25." }
+      D: { text: "9", why: "square gets the result of addTwo(3), which is 5, not 3." }
+    answer: C
+
+  - id: u5.l3.q2
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(repeatWord("ha", 3));
+      }
+
+      function repeatWord(word, times) {
+          var result = "";
+          for (var i = 0; i < times; i++) {
+              result += word;
+          }
+          return result;
+      }
+    choices:
+      A: { text: "hahaha", why: "Correct. The loop joins \"ha\" onto result three times." }
+      B: { text: "ha", why: "The return comes after the loop, so all three passes finish first." }
+      C: { text: "ha ha ha", why: "Nothing adds a space between the words." }
+      D: { text: "ha3", why: "times controls how many passes the loop makes. It isn't joined to the text." }
+    answer: A
+
+  - id: u5.l3.q3
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          println(firstMultiple(7));
+      }
+
+      function firstMultiple(n) {
+          for (var i = 1; i <= 10; i++) {
+              if (i * n > 30) {
+                  return i;
+              }
+          }
+          return -1;
+      }
+    choices:
+      A: { text: "35", why: "The function returns i, not i * n." }
+      B: { text: "5", why: "Correct. 5 × 7 = 35 is the first product over 30, so the function returns 5 right then." }
+      C: { text: "10", why: "return ends the function as soon as i * n > 30, at i = 5. The loop doesn't finish." }
+      D: { text: "-1", why: "return -1 runs only if the loop finishes without finding a product over 30." }
+    answer: B
+
+  - id: u5.l3.q4
+    difficulty: application
+    type: single
+    lang: ap
+    prompt: What is displayed when this AP pseudocode runs?
+    code: |
+      PROCEDURE bigger(a, b)
+      {
+         IF (a > b)
+         {
+            RETURN(a)
+         }
+         RETURN(b)
+      }
+      DISPLAY(bigger(3, bigger(8, 5)))
+    choices:
+      A: { text: "3", why: "3 is compared with the result of bigger(8, 5), which is 8. 8 is bigger." }
+      B: { text: "5", why: "bigger(8, 5) returns 8, the larger of the two." }
+      C: { text: "3 8", why: "DISPLAY shows one value: the result of the outer call." }
+      D: { text: "8", why: "Correct. bigger(8, 5) returns 8, then bigger(3, 8) returns 8." }
+    answer: D
+
+  - id: u5.l3.q5
+    difficulty: analysis
+    type: selectTwo
+    lang: js
+    prompt: "`isEven(n)` should return `true` when n is even and `false` when it's odd. Which **two** versions work?"
+    choices:
+      A:
+        code: |
+          function isEven(n) {
+              return n % 2 == 0;
+          }
+        why: "Correct. The comparison is true for even numbers and false for odd ones, and it's returned directly."
+      B:
+        code: |
+          function isEven(n) {
+              if (n % 2 == 0) {
+                  return true;
+              } else {
+                  return false;
+              }
+          }
+        why: "Correct. It's longer, but it returns true or false for every number."
+      C:
+        code: |
+          function isEven(n) {
+              if (n % 2 == 0) {
+                  return true;
+              }
+          }
+        why: "For odd numbers there's no return, so the call gives back undefined instead of false."
+      D:
+        code: |
+          function isEven(n) {
+              return n / 2 == 0;
+          }
+        why: "n / 2 is 0 only when n is 0. Use % to check the remainder."
+    answer: [A, B]
+    verify:
+      program: |
+        const want = [];
+        for (let n = 0; n <= 12; n++) want.push(n % 2 === 0);
+        answer(['A', 'B', 'C', 'D'].filter(L => {
+          const r = runJS(choices[L].code + '\nvar got = [];\nfor (var n = 0; n <= 12; n++) { got.push(isEven(n)); }\nprintln(got.join(","));');
+          return !r.error && r.out.join('|') === want.join(',');
+        }));
+
+  - id: u5.l3.q6
+    difficulty: application
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var money = 20;
+          if (canAfford(money, 15)) {
+              money -= 15;
+          }
+          if (canAfford(money, 15)) {
+              money -= 15;
+          }
+          println(money);
+      }
+
+      function canAfford(money, price) {
+          return money >= price;
+      }
+    choices:
+      A: { text: "-10", why: "The second check asks whether 5 is at least 15. It isn't, so the second purchase doesn't happen." }
+      B: { text: "20", why: "The first check, canAfford(20, 15), returns true, so 15 is spent." }
+      C: { text: "5", why: "Correct. The first purchase leaves 5, and canAfford(5, 15) returns false." }
+      D: { text: "0", why: "15 is subtracted once, leaving 5." }
+    answer: C
+
+  - id: u5.l3.q7
+    difficulty: recall
+    type: single
+    lang: none
+    prompt: "A rule says customers who buy **at least 10** items get a discount. Why should you test your function with exactly 10?"
+    choices:
+      A: { text: "Because 10 is an easy number to type", why: "It's chosen because it sits right on the boundary of the rule." }
+      B: { text: "It's an edge case, where a `>` written instead of `>=` would give the wrong answer", why: "Correct. Testing right at the boundary catches the most common comparison bugs." }
+      C: { text: "Functions only work with numbers up to 10", why: "Functions work with any numbers." }
+      D: { text: "Testing exactly 10 makes the function run faster", why: "Testing doesn't change the speed. It checks that the answer is right." }
+    answer: B
+    verify: none
+
+  - id: u5.l3.q8
+    difficulty: analysis
+    type: single
+    lang: js
+    prompt: What is printed when this program runs?
+    code: |
+      function start() {
+          var a = 2;
+          var b = 5;
+          println(digits(b, a));
+      }
+
+      function digits(a, b) {
+          return a * 10 + b;
+      }
+    choices:
+      A: { text: "25", why: "Arguments match parameters by position. b's value, 5, goes into the parameter a." }
+      B: { text: "7", why: "The function returns a * 10 + b, not a + b." }
+      C: { text: "12", why: "With a = 5 and b = 2 inside the function, a * 10 + b is 52." }
+      D: { text: "52", why: "Correct. digits(b, a) sends 5 into a and 2 into b, so it returns 5 × 10 + 2 = 52." }
+    answer: D

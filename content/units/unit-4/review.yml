@@ -80,6 +80,7 @@ questions:
     type: single
     lang: ap
     prompt: "Which AP pseudocode displays the same numbers as this JavaScript?"
+    codeLang: js
     code: |
       var n = 1;
       while (n < 20) {

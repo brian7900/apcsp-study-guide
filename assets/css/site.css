@@ -522,3 +522,4 @@ details.hint[open] summary { margin-bottom: 8px; }
 
 .ex-in { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 4px 0 8px; font-size: 15px; }
 kbd { font: 700 14px var(--mono); padding: 1px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--bg); color: var(--brand); }
+.sheet-tbl code { white-space: pre-wrap; }
