@@ -1,6 +1,6 @@
 # Site settings. Units appear in this order on the home page and the Units page.
 # To publish a new unit: add its folder under content/units/ and set ready: true.
-title: Mr. Diaz's AP CSP Study Guide
+title: Diaz's AP CSP Study Guide
 course: AP Computer Science Principles
 
 units:
